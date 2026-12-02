@@ -38,6 +38,7 @@ ul { padding-left: 22px; }
 :root[data-theme="light"] .log-new { color: #fff; }
 .log-changed { background: #5a564e; }
 .log-fixed { background: #2f7a50; }
+.log-security { background: #8a3a2f; }
 .log-text { line-height: 1.5; }
 @media (max-width: 620px) { .log-title { font-size: 17px; } .log-row { grid-template-columns: 72px 1fr; gap: 0 10px; padding: 10px 12px; } .log-tag { padding: 2px 8px; font-size: 12.5px; } }
 .cta { margin-top: 28px; }

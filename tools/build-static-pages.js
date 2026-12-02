@@ -46,7 +46,7 @@ function page({ slug, title, desc, h1, body, jsonld }) {
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
     <script>if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');</script>
-    <link rel="stylesheet" href="/static.css?v=5">${jsonld ? '\n    <script type="application/ld+json">' + JSON.stringify(jsonld) + '</script>' : ''}
+    <link rel="stylesheet" href="/static.css?v=6">${jsonld ? '\n    <script type="application/ld+json">' + JSON.stringify(jsonld) + '</script>' : ''}
 </head>
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -161,6 +161,7 @@ ul { padding-left: 22px; }
 :root[data-theme="light"] .log-new { color: #fff; }
 .log-changed { background: #5a564e; }
 .log-fixed { background: #2f7a50; }
+.log-security { background: #8a3a2f; }
 .log-text { line-height: 1.5; }
 @media (max-width: 620px) { .log-title { font-size: 17px; } .log-row { grid-template-columns: 72px 1fr; gap: 0 10px; padding: 10px 12px; } .log-tag { padding: 2px 8px; font-size: 12.5px; } }
 .cta { margin-top: 28px; }
