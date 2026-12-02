@@ -1780,7 +1780,7 @@ function renderSteamImport() {
     if (S.notOnSteam.length) {
         html += `<details class="steam-group steam-fold"><summary>In your library as Steam, but not on this account <span class="check-count">${S.notOnSteam.length}</span></summary>
             <p class="steam-sub">Refunded, gifted away, free to play, or written differently on Steam? Click a game to edit it.</p>
-            <ul class="steam-list steam-list-plain">${S.notOnSteam.map(id => { const g = libGame(id); return g ? `<li class="steam-item"><button type="button" class="check-link" onclick="editGameById('${escapeHtml(id)}')">${escapeHtml(g.name)}</button></li>` : ''; }).join('')}</ul></details>`;
+            <ul class="steam-list steam-list-plain">${S.notOnSteam.map(id => { const g = libGame(id); return g ? `<li class="steam-item"><button type="button" class="check-link" data-id="${escapeHtml(id)}" onclick="editGameById(this.dataset.id)">${escapeHtml(g.name)}</button></li>` : ''; }).join('')}</ul></details>`;
     }
     if (!fresh.length && !check.length) html += `<p class="steam-sub">Every game on this Steam account is already in your library.</p>`;
     html += `<p class="hltb-note steam-warn">Steam only shares which games you own. Imported games come in without a purchase date and price, so you will need to add both yourself, game by game. Until you do, they are left out of spending totals and averages.</p>
@@ -4703,9 +4703,12 @@ function copyPublicShareLink() {
 async function initPublicShareIfNeeded() {
     if (!location.hash.startsWith('#share=')) return false;
     const uid = location.hash.slice(7).split('&')[0];
+    // a Firebase account id is letters and digits only; anything else (a path, a quote) is not a share link
+    const validShareId = /^[A-Za-z0-9]{10,128}$/.test(uid);
     document.body.querySelectorAll(':scope > header, :scope > .drawer-overlay, :scope > .drawer, :scope > main').forEach(el => el.style.display = 'none');
     const view = $('publicShareView');
     view.style.display = 'block';
+    if (!validShareId) { $('publicShareBody').innerHTML = '<div class="empty-state">This link is invalid or the library is no longer shared.</div>'; return true; }
     if (!db) { $('publicShareBody').innerHTML = '<div class="empty-state">Could not connect to the database.</div>'; return true; }
     try {
         const doc = await db.collection('shared').doc(uid).get();
@@ -4782,9 +4785,9 @@ async function loadAdminPanel() {
             const tr = document.createElement('tr');
             tr.innerHTML = `<td>${escapeHtml(r.nick)}</td><td style="white-space:nowrap;">${r.registeredLabel}</td><td>${r.uGamesLen}</td><td>${r.userChf.toFixed(2)}</td><td>${r.banned ? 'Banned' : 'Active'}</td>
                 <td style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-                    <button type="button" class="btn-tool" style="width:auto; padding:4px 10px;" onclick="showAdminUserDetail('${r.uid}')"><i class="fa-solid fa-eye"></i></button>
-                    <button type="button" class="btn-tool" style="width:auto; padding:4px 10px;" onclick="${r.banned ? `unbanUser('${r.uid}')` : `openBanModal('${r.uid}')`}">${r.banned ? 'Unban' : 'Ban'}</button>
-                    <button type="button" class="btn-danger-ghost" style="width:auto; padding:4px 10px;" onclick="deleteUserRecords('${r.uid}')"><i class="fa-solid fa-trash"></i></button>
+                    <button type="button" class="btn-tool" style="width:auto; padding:4px 10px;" data-uid="${escapeHtml(r.uid)}" onclick="showAdminUserDetail(this.dataset.uid)"><i class="fa-solid fa-eye"></i></button>
+                    <button type="button" class="btn-tool" style="width:auto; padding:4px 10px;" data-uid="${escapeHtml(r.uid)}" onclick="${r.banned ? 'unbanUser(this.dataset.uid)' : 'openBanModal(this.dataset.uid)'}">${r.banned ? 'Unban' : 'Ban'}</button>
+                    <button type="button" class="btn-danger-ghost" style="width:auto; padding:4px 10px;" data-uid="${escapeHtml(r.uid)}" onclick="deleteUserRecords(this.dataset.uid)"><i class="fa-solid fa-trash"></i></button>
                 </td>`;
             usersTbody.appendChild(tr);
         });
@@ -4882,9 +4885,9 @@ function showAdminUserDetail(uid) {
         </div>
         <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
             ${banned
-                ? `<button type="button" class="btn-tool" onclick="unbanUser('${uid}'); closeAdminUserModal();">Unban account</button>`
-                : `<button type="button" class="btn-danger-ghost" onclick="closeAdminUserModal(); openBanModal('${uid}');">Ban account</button>`}
-            <button type="button" class="btn-danger-ghost" onclick="deleteUserRecords('${uid}')"><i class="fa-solid fa-trash"></i> Delete all account data</button>
+                ? `<button type="button" class="btn-tool" data-uid="${escapeHtml(uid)}" onclick="unbanUser(this.dataset.uid); closeAdminUserModal();">Unban account</button>`
+                : `<button type="button" class="btn-danger-ghost" data-uid="${escapeHtml(uid)}" onclick="closeAdminUserModal(); openBanModal(this.dataset.uid);">Ban account</button>`}
+            <button type="button" class="btn-danger-ghost" data-uid="${escapeHtml(uid)}" onclick="deleteUserRecords(this.dataset.uid)"><i class="fa-solid fa-trash"></i> Delete all account data</button>
         </div>
     `;
     $('adminUserModal').style.display = 'block';

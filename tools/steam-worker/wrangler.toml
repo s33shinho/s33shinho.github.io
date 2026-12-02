@@ -10,3 +10,12 @@ keep_vars = true
 routes = [
   { pattern = "backlogwallet.com/api/steam*", zone_name = "backlogwallet.com" }
 ]
+
+# at most 10 imports a minute from one address, so nobody can use up the Steam API key's quota
+[[ratelimits]]
+name = "STEAM_LIMIT"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60

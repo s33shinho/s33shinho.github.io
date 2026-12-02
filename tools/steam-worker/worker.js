@@ -25,6 +25,16 @@ export default {
         if (!ALLOWED_ORIGINS.includes(origin)) return reply({ error: 'forbidden' }, 403);
         if (!env.STEAM_KEY) return reply({ error: 'not_configured' }, 503);
 
+        // Origin can be faked outside a browser, so also cap how often one address may ask
+        // (binding STEAM_LIMIT in wrangler.toml; if it is missing the worker runs without the cap)
+        if (env.STEAM_LIMIT) {
+            const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+            try {
+                const { success } = await env.STEAM_LIMIT.limit({ key: ip });
+                if (!success) return reply({ error: 'busy' }, 429);
+            } catch (e) { /* the limiter itself failed: do not block the import */ }
+        }
+
         let body;
         try { body = await request.json(); } catch (e) { return reply({ error: 'bad_input' }, 400); }
         const target = parseProfile(String((body && body.profile) || '').trim().slice(0, 200));
