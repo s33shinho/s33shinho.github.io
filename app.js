@@ -221,6 +221,34 @@ function showView(view) {
     if (view === 'achievements') renderAchievements();
     if (view === 'roulette') { $('rouletteResult').innerHTML = ''; rouletteLastPickIdx = -1; clearInterval(rouletteSpinTimer); renderOldestBacklog(); }
     if (view === 'admin' && isAdmin()) loadAdminPanel();
+    syncTabbar(view);
+}
+
+// phone tab bar (signed in) and the round actions under the balance
+function syncTabbar(view) {
+    document.querySelectorAll('#tabbar [data-tab]').forEach(b => {
+        const on = b.dataset.tab === view;
+        b.classList.toggle('on', on);
+        if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+}
+function tabGo(tab) {
+    if (tab === 'more') { toggleDrawer(true); return; }
+    if (tab === 'spending') {
+        if (!$('view-home').classList.contains('active')) showView('home');
+        const c = $('statsCard');
+        if (c) setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+        return;
+    }
+    showView(tab);
+}
+function homeAction(kind) {
+    if (kind === 'steam') { openSteamImport(); return; }
+    if (kind === 'receipt') { openReceipt('all'); return; }
+    if (kind === 'paste') firstRunStart('paste');
+    else { toggleAddForm(true); setTimeout(() => { const n = $('gameName'); if (n) n.focus({ preventScroll: true }); }, 160); }
+    const card = document.querySelector('.add-card');
+    if (card) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 }
 
 
@@ -1165,10 +1193,10 @@ function deleteFromEdit() {
     deleteGame(i);
 }
 
-// on phones a game in the list opens for editing when tapped; the checkbox and status keep their own job
+// a game in the list opens for editing when clicked or tapped; the checkbox, status and buttons keep their own job
 document.addEventListener('click', (e) => {
-    const row = e.target.closest && e.target.closest('#gamesTable tbody tr[data-idx]');
-    if (!row || !window.matchMedia('(max-width: 760px)').matches) return;
+    const row = e.target.closest && e.target.closest('#gameList tbody tr[data-idx]');
+    if (!row) return;
     if (e.target.closest('input, button, a, select, label')) return;
     editGame(parseInt(row.dataset.idx, 10));
 });
@@ -1274,6 +1302,7 @@ function updateBulkEditBar() {
     if (!bar) return;
     const n = selectedGames.size;
     bar.style.display = n > 0 ? 'flex' : 'none';
+    if ($('gameList')) $('gameList').classList.toggle('has-selection', n > 0);   // checkboxes stay visible while picking
     const countEl = $('bulkSelectedCount');
     if (countEl) countEl.textContent = t('bulkBarSelected').replace('{n}', n);
     const selectAllCb = $('selectAllCb');
@@ -1918,7 +1947,7 @@ function toggleListHidden() {
 let listExpanded = false;
 // phones show the first rows of the list and a "Show all" button below it, instead of a box that
 // scrolls inside the page (a finger moving through the list would scroll the list, not the page)
-const PHONE_LIST_ROWS = 10;
+const LIST_ROWS = 12;
 function toggleListExpand(fromMoreBtn) {
     listExpanded = !listExpanded;
     $('tableWrapper').classList.toggle('expanded', listExpanded);
@@ -1933,8 +1962,8 @@ function toggleListExpand(fromMoreBtn) {
 function updateListMoreBtn() {
     const btn = $('listMoreBtn');
     if (!btn) return;
-    const rows = document.querySelectorAll('#gamesTable tbody tr:not(.empty-row)').length;
-    btn.hidden = rows <= PHONE_LIST_ROWS;
+    const rows = document.querySelectorAll('#gameList tbody tr[data-idx]').length;
+    btn.hidden = rows <= LIST_ROWS;
     btn.textContent = listExpanded ? 'Show fewer' : `Show all ${rows} games`;
 }
 
@@ -2271,7 +2300,7 @@ function hashStringToHue(str) {
     return hash % 360;
 }
 
-const CANVAS_SANS = '"Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+const CANVAS_SANS = '"Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
 const CANVAS_MONO = '"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace';   // receipt only
 const CANVAS_NUM = CANVAS_SANS;
 
@@ -2279,9 +2308,9 @@ let canvasFontsReady = false;
 function ensureCanvasFonts() {
     if (canvasFontsReady || !document.fonts || !document.fonts.load) return Promise.resolve();
     return Promise.all([
-        document.fonts.load('400 14px "Source Sans 3"'),
-        document.fonts.load('600 14px "Source Sans 3"'),
-        document.fonts.load('700 40px "Source Sans 3"'),
+        document.fonts.load('400 14px "Onest"'),
+        document.fonts.load('600 14px "Onest"'),
+        document.fonts.load('700 40px "Onest"'),
         document.fonts.load('500 26px "IBM Plex Mono"'),
         document.fonts.load('700 64px "IBM Plex Mono"')
     ]).then(() => { canvasFontsReady = true; }, () => {});
@@ -2469,13 +2498,13 @@ function dismissOnThisDay() {
 }
 
 function renderTable() {
-    const tbody = document.querySelector('#gamesTable tbody');
+    const tbody = document.querySelector('#gameList tbody');
     tbody.innerHTML = '';
     globalTotalChf = 0;
     document.body.classList.toggle('lib-empty', libraryReady && games.length === 0);
     // when every game was bought in the currency on screen, "Value in" would only repeat the price
     const curNow = getDisplayCurrency();
-    $('gamesTable').classList.toggle('one-currency', games.length > 0 && games.every(g => g.currency === curNow));
+    $('gameList').classList.toggle('one-currency', games.length > 0 && games.every(g => g.currency === curNow));
     renderBacklogHealth();
     renderOnThisDay();
     renderSteamTip();
@@ -2525,31 +2554,50 @@ function renderTable() {
     } else if (visible.length === 0) {
         tbody.innerHTML = `<tr class="empty-row"><td colspan="9"><div class="empty-state">${t('noResults')}</div></td></tr>`;
     } else {
+        // a list like a bank statement: newest first is grouped by month, with the month's total
+        const money = (chf, cur) => amt((chf / (rates[cur] || 1)).toLocaleString(currentLang, { style: 'currency', currency: cur, minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+        const paid = (g) => amt((Number(g.price) || 0).toLocaleString(currentLang, { style: 'currency', currency: g.currency || 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+        const byMonth = sortKey === 'date';
+        const monthOf = (g) => hasDate(g) ? g.date.slice(0, 7) : 'none';
+        const monthName = (k) => k === 'none' ? 'No date' : new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+        const monthTotals = {};
+        if (byMonth) visible.forEach(({ g }) => { if (hasPrice(g)) monthTotals[monthOf(g)] = (monthTotals[monthOf(g)] || 0) + gameChf(g, filterCur); });
+        let lastMonth = null;
         visible.forEach(({ g, i }, rowNum) => {
-            const srcRaw = g.source || "Steam";
-            const meta = platformMeta(srcRaw);
-            const srcClass = meta.cls;
+            const extra = rowNum >= LIST_ROWS;
+            if (byMonth && monthOf(g) !== lastMonth) {
+                lastMonth = monthOf(g);
+                const mh = document.createElement('tr');
+                mh.className = 'tx-month' + (extra ? ' is-extra' : '');
+                mh.innerHTML = `<td colspan="9"><div class="tx-month-in"><span>${escapeHtml(monthName(lastMonth))}</span><span class="tx-month-sum">${monthTotals[lastMonth] ? money(monthTotals[lastMonth], filterCur) : ''}</span></div></td>`;
+                tbody.appendChild(mh);
+            }
+            const meta = platformMeta(g.source || 'Steam');
             const srcDisplay = meta.label();
             const own = g.ownership || 'digital';
-            const ownIcon = own === 'physical' ? 'fa-solid fa-compact-disc' : 'fa-solid fa-cloud';
-            const ownLabel = own === 'physical' ? t('ownPhysical') : t('ownDigital');
             const st = statusButtonInfo(g.status);
+            const sub = [escapeHtml(srcDisplay)];
+            if (own === 'physical') sub.push(t('ownPhysical'));
+            sub.push(hasDate(g) ? `<time datetime="${escapeHtml(g.date)}">${escapeHtml(humanDate(g.date))}</time>` : '<span class="cell-missing">No date</span>');
+            const amount = hasPrice(g)
+                ? `<b>${money(gameChf(g, filterCur), filterCur)}</b>${g.currency && g.currency !== filterCur ? `<small>${paid(g)}</small>` : ''}`
+                : '<span class="cell-missing">No price</span>';
             const tr = document.createElement('tr');
             tr.dataset.idx = i;
-            if (g.__flash) tr.className = 'row-new';
-            tr.innerHTML = `
-                <td style="text-align:left;"><input type="checkbox" class="row-select-cb" aria-label="Select ${escapeHtml(g.name)}" data-idx="${i}" onchange="toggleSelectGame(${i}, this.checked)" ${selectedGames.has(i) ? 'checked' : ''}></td>
-                <td style="color:var(--text-dim);">${rowNum + 1}</td>
-                <td class="name-cell" style="color:var(--text-white);" title="${escapeHtml(g.name)}"><span class="name-text">${escapeHtml(g.name)}</span><button type="button" class="pill pill-${escapeHtml(g.status || 'none')}" onclick="cycleStatus(${i})" title="${t('statusToggleHint')}" aria-label="${escapeHtml(g.name)}: ${g.status ? st.label : 'no status'} (${t('statusToggleHint')})">${g.status ? st.label : 'No status'}</button></td>
-                <td data-label="${t('colPlatform')}"><span class="source-txt ${srcClass}">${srcDisplay}</span></td>
-                <td data-label="${t('fldOwnership')}"><span class="own-chip" data-own="${own}"><i class="${ownIcon}"></i>${ownLabel}</span></td>
-                <td data-label="${t('purchaseDate')}">${hasDate(g) ? `<time datetime="${escapeHtml(g.date)}">${escapeHtml(humanDate(g.date))}</time>` : `<span class="cell-missing">No date</span>`}</td>
-                <td data-label="${t('colOrigPrice')}">${hasPrice(g) ? `${amt((Number(g.price) || 0).toFixed(2))} <span style="font-size:12px; color:var(--text-dim);">${escapeHtml(g.currency || "")}</span>` : `<span class="cell-missing">No price</span>`}</td>
-                <td data-label="${valueColLabel(filterCur)}" class="value-cell${g.currency === filterCur ? ' value-same' : ''}">${hasPrice(g) ? `${amt((gameChf(g, filterCur) / (rates[filterCur] || 1)).toFixed(2))} <span style="font-size:12px;">${filterCur}</span>` : `<span class="cell-missing">-</span>`}</td>
-                <td class="action-icons">
+            tr.className = 'tx-row' + (g.__flash ? ' row-new' : '') + (extra ? ' is-extra' : '');
+            tr.innerHTML = `<td colspan="9"><div class="tx-in">
+                <input type="checkbox" class="row-select-cb" aria-label="Select ${escapeHtml(g.name)}" data-idx="${i}" onchange="toggleSelectGame(${i}, this.checked)" ${selectedGames.has(i) ? 'checked' : ''}>
+                <span class="tx-logo ${meta.cls}" aria-hidden="true">${escapeHtml(srcDisplay.charAt(0).toUpperCase())}</span>
+                <div class="tx-main">
+                    <div class="tx-title"><span class="name-text" title="${escapeHtml(g.name)}">${escapeHtml(g.name)}</span><button type="button" class="pill pill-${escapeHtml(g.status || 'none')}" onclick="cycleStatus(${i})" title="${t('statusToggleHint')}" aria-label="${escapeHtml(g.name)}: ${g.status ? st.label : 'no status'} (${t('statusToggleHint')})">${g.status ? st.label : 'No status'}</button></div>
+                    <div class="tx-sub">${sub.join(' · ')}</div>
+                </div>
+                <div class="tx-amt">${amount}</div>
+                <div class="tx-acts action-icons">
                     <button class="edit" onclick="editGame(${i})" aria-label="Edit ${escapeHtml(g.name)}"><i class="fa-solid fa-pen"></i></button>
                     <button class="del" onclick="deleteGame(${i})" aria-label="Delete ${escapeHtml(g.name)}"><i class="fa-solid fa-trash"></i></button>
-                </td>`;
+                </div>
+            </div></td>`;
             tbody.appendChild(tr);
         });
     }
@@ -2628,8 +2676,16 @@ function updateTotalDisplay() {
     if (currency !== 'CHF' && rates[currency]) {
         total = globalTotalChf / rates[currency];
     }
-    $('totalAmount').textContent = amt(total.toLocaleString(currentLang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-    $('totalAmount').classList.toggle('masked', amountsHidden);
+    // the cents are set smaller, like a balance in a banking app
+    const txt = total.toLocaleString(currentLang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const el = $('totalAmount');
+    if (amountsHidden) el.textContent = AMOUNT_MASK;
+    else {
+        const m = /^(.*)([.,]\d{2})$/.exec(txt);
+        el.textContent = m ? m[1] : txt;
+        if (m) { const c = document.createElement('small'); c.className = 'cents'; c.textContent = m[2]; el.appendChild(c); }
+    }
+    el.classList.toggle('masked', amountsHidden);
 }
 
 function onTotalCurrencyChange() {
@@ -2999,7 +3055,7 @@ function updateStats() {
 function applyChartDefaults() {
     if (typeof Chart === 'undefined') return;
     Chart.defaults.color = cssVar('--text-dim') || '#8f897e';
-    Chart.defaults.font.family = '"Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+    Chart.defaults.font.family = '"Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
     Chart.defaults.plugins.tooltip.cornerRadius = 4;
 }
 
@@ -3658,7 +3714,9 @@ document.addEventListener('keydown', (e) => {
     box.focus();
 });
 
-function initTheme() { applyTheme(localStorage.getItem('theme') || 'dark', false); }
+// no saved choice: follow the system setting
+function systemTheme() { return (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark'; }
+function initTheme() { applyTheme(localStorage.getItem('theme') || systemTheme(), false); }
 
 function updateHomeGate() {
     const logged = !!currentUser;
@@ -3751,7 +3809,7 @@ function applyProfile() {
     const nick = (userProfile && userProfile.nickname) ? userProfile.nickname : '';
     if ($('profNickname')) $('profNickname').value = nick;
     if ($('profCurrency')) $('profCurrency').value = (userProfile && userProfile.currency) || $('totalCurrency').value;
-    const th = (userProfile && userProfile.theme) ? userProfile.theme : (localStorage.getItem('theme') || 'dark');
+    const th = (userProfile && userProfile.theme) ? userProfile.theme : (localStorage.getItem('theme') || systemTheme());
     applyTheme(th, false);
     localStorage.setItem('theme', th);
     if ($('loggedEmail') && currentUser) $('loggedEmail').textContent = nick || currentUser.email;

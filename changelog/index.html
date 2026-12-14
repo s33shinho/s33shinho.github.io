@@ -13,17 +13,18 @@
     <meta property="og:url" content="https://backlogwallet.com/changelog/">
     <meta property="og:image" content="https://backlogwallet.com/icons/og-banner.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#121110">
+    <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f1f2f6" media="(prefers-color-scheme: light)">
     <link rel="icon" type="image/png" href="/icons/icon-192.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
-    <script>if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');</script>
-    <link rel="stylesheet" href="/static.css?v=6">
+    <script>try { var th = localStorage.getItem('theme'); if (th === 'light' || (!th && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
+    <link rel="stylesheet" href="/static.css?v=7">
 </head>
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-head">
-        <a class="brand" href="/"><span class="brand-mark">B</span> Backlog Wallet</a>
+        <a class="brand" href="/"><svg class="bw-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" class="bw-mark-bg"/><path d="M9 12.5a3 3 0 0 1 3-3h10.5v3.5" class="bw-mark-ln"/><path d="M9 12.5v8a3 3 0 0 0 3 3h12v-11H12a3 3 0 0 1-3-3" class="bw-mark-ln"/><circle cx="20.5" cy="18" r="1.4" class="bw-mark-dot"/></svg>Backlog Wallet</a>
         <nav aria-label="Main">
             <a href="/">App</a>
             <a href="/features/">Features</a>
@@ -35,6 +36,7 @@
     </header>
     <main id="content" tabindex="-1">
         <h1>Changelog</h1>
+        <div class='log-entry'><div class='log-head'><h3 class='log-title'>1.8.0 | Dec 14, 2026</h3><span class='log-rule'></span></div><div class='log-table'><div class='log-row'><span class='log-tag log-new'>New</span><span class='log-text'>A new look. Your library value sits in the middle with quick actions under it, the game list reads like a bank statement grouped by month, computers get a sidebar and phones a tab bar.</span></div><div class='log-row'><span class='log-tag log-changed'>Changed</span><span class='log-text'>Light or dark follows your system until you pick one yourself.</span></div><div class='log-row'><span class='log-tag log-changed'>Changed</span><span class='log-text'>New app icon.</span></div></div></div>
         <div class='log-entry'><div class='log-head'><h3 class='log-title'>1.7.3 | Dec 2, 2026</h3><span class='log-rule'></span></div><div class='log-table'><div class='log-row'><span class='log-tag log-fixed'>Fixed</span><span class='log-text'>Security fixes.</span></div></div></div>
         <div class='log-entry'><div class='log-head'><h3 class='log-title'>1.7.2 | Nov 27, 2026</h3><span class='log-rule'></span></div><div class='log-table'><div class='log-row'><span class='log-tag log-new'>New</span><span class='log-text'>Undo last import removes every game added by your last Steam import in one go, right after the import or later from the import panel.</span></div><div class='log-row'><span class='log-tag log-fixed'>Fixed</span><span class='log-text'>When Import from Steam fails, the message now says why instead of always saying Steam did not answer.</span></div></div></div>
         <div class='log-entry'><div class='log-head'><h3 class='log-title'>1.7.1 | Nov 25, 2026</h3><span class='log-rule'></span></div><div class='log-table'><div class='log-row'><span class='log-tag log-new'>New</span><span class='log-text'>A new account starts on a welcome page that suggests importing from Steam, explains how the import works and that prices and dates stay yours to change.</span></div><div class='log-row'><span class='log-tag log-new'>New</span><span class='log-text'>Import from Steam is in the main menu, next to Add a game and in the account menu.</span></div><div class='log-row'><span class='log-tag log-new'>New</span><span class='log-text'>Libraries that were never compared with Steam get a one-time note about the import, which can be closed.</span></div><div class='log-row'><span class='log-tag log-changed'>Changed</span><span class='log-text'>The import catches more titles written differently, such as Tom Clancy's Rainbow Six Siege and Rainbow Six Siege, and lists them under Check these.</span></div></div></div>

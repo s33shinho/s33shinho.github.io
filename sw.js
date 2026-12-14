@@ -19,7 +19,7 @@
 // <script>/<link> tags in index.html (the paths in APP_SHELL below must match
 // them exactly, otherwise the precache grabs the old version).
 
-const CACHE_VERSION = 'v107';
+const CACHE_VERSION = 'v108';
 const CACHE_NAME = `backlog-wallet-${CACHE_VERSION}`;
 
 // Our own files - they must always match what is actually deployed.
@@ -27,10 +27,10 @@ const CACHE_NAME = `backlog-wallet-${CACHE_VERSION}`;
 const APP_SHELL = [
   '/',
   '/index.html',
-  '/styles.css?v=107',
-  '/app.js?v=107',
+  '/styles.css?v=108',
+  '/app.js?v=108',
   '/manifest.json',
-  '/static.css?v=6',
+  '/static.css?v=7',
   '/features/',
   '/faq/',
   '/changelog/',
@@ -38,7 +38,8 @@ const APP_SHELL = [
   '/terms/',
   '/vendor/fontawesome/webfonts/fa-solid-900.woff2',
   '/vendor/fontawesome/webfonts/fa-regular-400.woff2',
-  '/vendor/fonts/SourceSans3-var.woff',
+  '/vendor/fonts/Onest-latin-var.woff2',
+  '/vendor/fonts/Onest-latin-ext-var.woff2',
   '/vendor/fonts/IBMPlexMono-Regular.woff',
   '/vendor/fonts/IBMPlexMono-Medium.woff',
   '/vendor/fonts/IBMPlexMono-SemiBold.woff',
