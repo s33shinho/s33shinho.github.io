@@ -27,13 +27,14 @@
     <meta name="twitter:title" content="Backlog Wallet">
     <meta name="twitter:description" content="Track your game purchases, monitor spending over time, and see how your library grows. Free, with 20+ currencies.">
     <meta name="twitter:image" content="https://backlogwallet.com/icons/og-banner.png">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121110'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ff6b3d'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d5afe'/%3E%3Cpath d='M9 12.5a3 3 0 0 1 3-3h10.5v3.5M9 12.5v8a3 3 0 0 0 3 3h12v-11H12a3 3 0 0 1-3-3' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='20.5' cy='18' r='1.5' fill='%23fff'/%3E%3C/svg%3E">
 
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Backlog Wallet", "url": "https://backlogwallet.com/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A ledger for the games you buy: track purchases, spending in 20+ currencies and backlog progress.", "image": "https://backlogwallet.com/icons/og-banner.png"}</script>
 
     <!-- PWA: instalowalna aplikacja z ikona i dzialaniem offline -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#121110">
+    <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f1f2f6" media="(prefers-color-scheme: light)">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -41,7 +42,9 @@
 <script>
 (function () {
     // set the theme before first paint so the page does not flash dark on a light setting
-    if (localStorage.getItem("theme") === "light") document.documentElement.setAttribute("data-theme", "light");
+    var th = localStorage.getItem("theme");
+    // no choice saved yet: follow the system (light or dark)
+    if (th === "light" || (!th && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches)) document.documentElement.setAttribute("data-theme", "light");
     // do not run inside someone else's frame (clickjacking)
     try { if (window.top !== window.self) window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = "none"; }
     // signed in last time: show the account view straight away while the login is checked in the background
@@ -50,7 +53,7 @@
 </script>
 
     <meta name="referrer" content="strict-origin">
-    <link rel="preload" href="vendor/fonts/SourceSans3-var.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="vendor/fonts/Onest-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="vendor/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -60,7 +63,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 
-    <link rel="stylesheet" href="styles.css?v=107">
+    <link rel="stylesheet" href="styles.css?v=108">
 </head>
 <body class="auth-pending">
     <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -68,7 +71,7 @@
     <header class="topbar">
         <button class="hamburger" id="menuBtn" aria-label="Menu" aria-controls="drawer" aria-expanded="false" onclick="toggleDrawer(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg></button>
         <h1 id="logoTitle">
-            <a href="/" title="Backlog Wallet home" onclick="event.preventDefault(); showView('home'); window.scrollTo({top:0});"><span>Backlog</span> <span class="wm-light">Wallet</span></a>
+            <a href="/" title="Backlog Wallet home" onclick="event.preventDefault(); showView('home'); window.scrollTo({top:0});"><svg class="bw-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" class="bw-mark-bg"/><path d="M9 12.5a3 3 0 0 1 3-3h10.5v3.5" class="bw-mark-ln"/><path d="M9 12.5v8a3 3 0 0 0 3 3h12v-11H12a3 3 0 0 1-3-3" class="bw-mark-ln"/><circle cx="20.5" cy="18" r="1.4" class="bw-mark-dot"/></svg><span>Backlog</span> <span class="wm-light">Wallet</span></a>
         </h1>
         <span class="tb-spacer"></span>
         <span id="syncBadge" class="sync-badge offline tb-r tb-desktop" role="status"></span>
@@ -111,7 +114,8 @@
     <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true" onclick="toggleDrawer(false)"></div>
     <aside class="drawer" id="drawer" aria-hidden="true">
         <div class="drawer-head">
-            <span data-i18n="menu">Menu</span>
+            <a class="drawer-brand" href="/" onclick="event.preventDefault(); showView('home'); window.scrollTo({top:0});"><svg class="bw-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" class="bw-mark-bg"/><path d="M9 12.5a3 3 0 0 1 3-3h10.5v3.5" class="bw-mark-ln"/><path d="M9 12.5v8a3 3 0 0 0 3 3h12v-11H12a3 3 0 0 1-3-3" class="bw-mark-ln"/><circle cx="20.5" cy="18" r="1.4" class="bw-mark-dot"/></svg>Backlog Wallet</a>
+            <span class="drawer-title" data-i18n="menu">Menu</span>
             <button class="drawer-close" onclick="toggleDrawer(false)" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <nav>
@@ -372,6 +376,13 @@
                     <div><span class="summary-num"><b id="statYear">0</b></span><small data-i18n="statThisYear">This year</small></div>
                     <div><span class="summary-num"><b id="statSpentMonth">0</b> <span class="trend" id="statSpentMonthTrend"></span></span><small data-i18n="statSpentThisMonth">Spent this month</small></div>
                 </div>
+            </div>
+
+            <div class="home-actions" role="group" aria-label="Quick actions">
+                <button type="button" class="home-act primary" onclick="homeAction('add')"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span>Add</span></button>
+                <button type="button" class="home-act" onclick="homeAction('steam')"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><span>Import</span></button>
+                <button type="button" class="home-act" onclick="homeAction('paste')"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h4"/></svg></i><span>Paste list</span></button>
+                <button type="button" class="home-act" onclick="homeAction('receipt')"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i><span>Receipt</span></button>
             </div>
 
             <section class="first-run" id="firstRun" aria-labelledby="firstRunTitle">
@@ -652,7 +663,7 @@
                 </div>
                 <div class="missing-bar" id="missingBar" hidden><span id="missingBarText"></span><span class="missing-bar-actions"><button type="button" class="btn-chip" id="missingUndoBtn" onclick="undoSteamImport()" hidden>Undo last import</button><button type="button" class="btn-chip" onclick="setOnlyMissing(false)">Show all games</button></span></div>
                 <div class="table-container" id="tableWrapper">
-                    <table id="gamesTable">
+                    <table id="gameList" class="tx-table">
                         <thead>
                             <tr>
                                 <th scope="col" style="width:34px; text-align:left;"><input type="checkbox" id="selectAllCb" aria-label="Select all games" onchange="toggleSelectAll(this.checked)"></th>
@@ -673,7 +684,7 @@
                 </div>
             </div>
 
-            <div class="card stats-card">
+            <div class="card stats-card" id="statsCard">
                 <div class="card-head">
                     <span><span data-i18n="chartsTitle">Statistics</span></span>
                     <div class="chart-controls">
@@ -1300,6 +1311,14 @@
         </section>
 
     
+<nav class="tabbar" id="tabbar" aria-label="Main">
+    <button type="button" data-tab="home" onclick="tabGo('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+    <button type="button" data-tab="shelf" onclick="tabGo('shelf')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><path d="M16.5 5.5l3.5 1-3.5 13-3.4-1"/></svg><span>Shelf</span></button>
+    <button type="button" data-tab="spending" onclick="tabGo('spending')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-11"/></svg><span>Spending</span></button>
+    <button type="button" data-tab="roulette" onclick="tabGo('roulette')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r=".8"/><circle cx="17.5" cy="13.5" r=".8"/></svg><span>Play next</span></button>
+    <button type="button" data-tab="more" onclick="tabGo('more')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>More</span></button>
+</nav>
+
 <footer class="site-footer" id="siteFooter">
     <div class="footer-links">
         <a href="/features/">Features</a>
@@ -1313,7 +1332,7 @@
         <div class="footer-note" data-i18n="footerNote">Built by one person, updated when I get to it.</div>
     </div>
     <div class="footer-meta">
-        <span class="footer-build">v1.7.3, build 2026-12-02 11:49 UTC+1</span>
+        <span class="footer-build">v1.8.0, build 2026-12-14 17:30 UTC+1</span>
     </div>
 </footer>
 
@@ -1366,7 +1385,7 @@
         <button type="button" class="btn-primary" id="cookieAcceptBtn" onclick="dismissStorageNotice()"></button>
     </div>
 
-    <script src="app.js?v=107" defer></script>
+    <script src="app.js?v=108" defer></script>
     <script>
         // PWA: register the service worker. It blocks nothing if it fails
         // (e.g. an older browser) - the app works normally, just without offline mode.
