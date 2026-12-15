@@ -232,6 +232,8 @@ function syncTabbar(view) {
         if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
 }
+// the view that is open when the page loads (Home, or one from a link) is marked in the tab bar too
+syncTabbar(((document.querySelector('.view.active') || {}).id || 'view-home').replace('view-', ''));
 function tabGo(tab) {
     if (tab === 'more') { toggleDrawer(true); return; }
     if (tab === 'spending') {
