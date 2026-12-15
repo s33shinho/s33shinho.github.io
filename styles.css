@@ -2886,3 +2886,27 @@ body.lib-empty .home-actions, body.lib-empty .summary { display: none !important
     .table-tools select { flex: 1 1 calc(50% - 4px) !important; min-width: 0 !important; }
     .table-tools #priceSort { flex-basis: 100% !important; }
 }
+
+/* ---------- 1.8.1 fixes ---------- */
+/* forms: columns may shrink (1fr alone lets a wide field push its column out), labels sit on one
+   baseline per row and every field lines up at the bottom of its cell */
+#addGameForm.form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+@container (min-width: 520px) { #addGameForm.form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (min-width: 880px) { #addGameForm.form-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.form-grid > .input-group { min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.form-grid > .input-group > label { line-height: 1.3; }
+/* iOS Safari gives date fields their own minimum width and centred text, so they ran past the card */
+input[type=date] { display: block; width: 100%; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; text-align: left; min-height: 44px; line-height: 44px; }
+input[type=date]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+input[type=date]::-webkit-calendar-picker-indicator { margin-left: auto; }
+
+/* stat tiles under the balance: always number, then label, then the small note, centred */
+.summary-stats > div { display: flex !important; flex-direction: column; align-items: center !important; justify-content: flex-start; text-align: center !important; gap: 2px !important; padding: 12px 14px !important; }
+.summary-stats .summary-num { display: contents !important; }
+.summary-stats .summary-num b { order: 1; white-space: nowrap; font-size: 19px !important; line-height: 1.2; }
+.summary-stats small { order: 2; line-height: 1.3; }
+.summary-stats .trend { order: 3; display: block !important; margin: 2px 0 0 !important; font-size: 12px !important; line-height: 1.3; white-space: normal; }
+.summary-stats .trend i { font-size: 10px; margin-right: 2px; }
+@media (min-width: 860px) { .summary-stats > div { min-width: 140px; } }
+/* every field in a form row has the same height, so labels and fields line up */
+.form-grid input:not([type=checkbox]):not([type=radio]), .form-grid select { height: 44px !important; min-height: 44px; box-sizing: border-box; }
