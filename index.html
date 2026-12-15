@@ -63,7 +63,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 
-    <link rel="stylesheet" href="styles.css?v=112">
+    <link rel="stylesheet" href="styles.css?v=113">
 </head>
 <body class="auth-pending">
     <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -248,7 +248,7 @@
                                     <span class="story-eyebrow">Backlog</span>
                                     <div class="story-pct" id="storyPct">45%</div>
                                     <h3>of what you spent sits in games you never finished.</h3>
-                                    <p>In this example that is <b id="storyDead">393.16 EUR</b> in games with no status, not completed, or set to won't play.</p>
+                                    <p>In this example that is <b id="storyDead">393.16 EUR</b> in games with no status, or marked Will play or Won't play.</p>
                                 </div>
                                 <div class="story-tiles" id="storyTiles"></div>
                             </div>
@@ -477,7 +477,7 @@
                             <select id="gameStatus">
                                 <option value="" data-i18n-opt="statusNone">- not set -</option>
                                 <option value="completed" data-i18n-opt="statusCompleted">Completed</option>
-                                <option value="not_completed" data-i18n-opt="statusNotCompleted">Not completed</option>
+                                <option value="not_completed" data-i18n-opt="statusNotCompleted">Will play</option>
                                 <option value="in_progress" data-i18n-opt="statusInProgress">In progress</option>
                                 <option value="endless" data-i18n-opt="statusEndless">Endless game</option>
                                 <option value="wont_play" data-i18n-opt="statusWontPlay">Won't play</option>
@@ -639,7 +639,7 @@
                     <select id="bulkStatusSelect" aria-label="Set status for selected games" style="width:auto; min-width:160px;">
                         <option value="" data-i18n-opt="bulkNoChange">— no change —</option>
                         <option value="completed" data-i18n-opt="statusCompleted">Completed</option>
-                        <option value="not_completed" data-i18n-opt="statusNotCompleted">Not completed</option>
+                        <option value="not_completed" data-i18n-opt="statusNotCompleted">Will play</option>
                         <option value="in_progress" data-i18n-opt="statusInProgress">In progress</option>
                         <option value="endless" data-i18n-opt="statusEndless">Endless game</option>
                         <option value="wont_play" data-i18n-opt="statusWontPlay">Won't play</option>
@@ -1160,7 +1160,7 @@
             <div class="card" id="oldestCard">
                 <div class="card-head"><span>Waiting the longest</span></div>
                 <div class="card-body">
-                    <p class="auth-note" style="margin-bottom:12px;">Games you bought longest ago and have not started yet (status Not completed or not set).</p>
+                    <p class="auth-note" style="margin-bottom:12px;">Games you bought longest ago and have not started yet (status Will play or not set).</p>
                     <div id="oldestList"></div>
                 </div>
             </div>
@@ -1335,7 +1335,7 @@
     </div>
     <div class="footer-meta">
         <span class="footer-note" data-i18n="footerNote">Built by one person, updated when I get to it.</span>
-        <span class="footer-build">v1.8.4, build 2026-12-15 16:46 UTC+1</span>
+        <span class="footer-build">v1.8.4, build 2026-12-15 16:51 UTC+1</span>
     </div>
 </footer>
 
@@ -1388,7 +1388,7 @@
         <button type="button" class="btn-primary" id="cookieAcceptBtn" onclick="dismissStorageNotice()"></button>
     </div>
 
-    <script src="app.js?v=112" defer></script>
+    <script src="app.js?v=113" defer></script>
     <script>
         // PWA: register the service worker. It blocks nothing if it fails
         // (e.g. an older browser) - the app works normally, just without offline mode.
