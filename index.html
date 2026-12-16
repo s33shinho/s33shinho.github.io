@@ -63,7 +63,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 
-    <link rel="stylesheet" href="styles.css?v=115">
+    <link rel="stylesheet" href="styles.css?v=116">
 </head>
 <body class="auth-pending">
     <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -509,6 +509,12 @@
                         </div>
                         <div id="smartImportPanel" class="add-panel" role="tabpanel" style="display:none;">
                             <p class="add-panel-text" data-i18n="smartImportHint">Paste your Steam purchase history (or any order list/receipt) below. One purchase per line works best. Steam doesn't offer an official export, so this is a best-effort reader: it tries to find a date, a price and a title on each line. Nothing gets added until you review and confirm the results below.</p>
+                            <div class="ocr-pick">
+                                <label class="btn-primary ocr-btn" for="smartImportImage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg>Photo or screenshot</label>
+                                <input type="file" id="smartImportImage" class="sr-only" accept="image/*" onchange="smartImportFromImage(this)">
+                                <span class="ocr-or">or paste the text below</span>
+                            </div>
+                            <p class="ocr-status" id="smartOcrStatus" role="status" aria-live="polite" hidden></p>
                             <textarea id="smartImportTextarea" aria-label="Paste text to import games from" rows="6" style="height:auto; padding:10px; resize:vertical; font-family:var(--font-mono); font-size:12px; line-height:1.5;" placeholder="12 Mar, 2024   Hollow Knight   $14.99"></textarea>
                             <div style="display:flex; gap:8px; margin-top:10px;">
                                 <button type="button" class="btn-primary" style="width:auto; padding:0 16px;" onclick="runSmartImportParse()"><span data-i18n="smartImportParseBtn">Find purchases</span></button>
@@ -1334,7 +1340,7 @@
     </div>
     <div class="footer-meta">
         <span class="footer-note" data-i18n="footerNote">Built by one person, updated when I get to it.</span>
-        <span class="footer-build">v1.8.6, build 2026-12-16 12:26 UTC+1</span>
+        <span class="footer-build">v1.9.0, build 2026-12-16 12:33 UTC+1</span>
     </div>
 </footer>
 
@@ -1387,7 +1393,7 @@
         <button type="button" class="btn-primary" id="cookieAcceptBtn" onclick="dismissStorageNotice()"></button>
     </div>
 
-    <script src="app.js?v=115" defer></script>
+    <script src="app.js?v=116" defer></script>
     <script>
         // PWA: register the service worker. It blocks nothing if it fails
         // (e.g. an older browser) - the app works normally, just without offline mode.

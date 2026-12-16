@@ -2974,3 +2974,13 @@ input[type=date]::-webkit-calendar-picker-indicator { margin-left: auto; }
 .add-card .card-head > span:first-child { display: block !important; }
 .add-card #addFormBody { margin-top: 0 !important; padding: 6px 22px 22px !important; background: none !important; border-radius: 0 !important; }
 @media (max-width: 859px) { .add-card #addFormBody { padding: 6px 16px 18px !important; } }
+
+/* ---------- 1.9.0: Smart import from a photo or screenshot ---------- */
+.ocr-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 14px; }
+.ocr-btn { display: inline-flex !important; align-items: center; gap: 9px; height: 46px; padding: 0 22px !important; cursor: pointer; font-size: 15px; width: auto !important; }
+.ocr-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ocr-btn.is-busy { opacity: 0.6; pointer-events: none; }
+#smartImportImage:focus-visible + .ocr-or, .ocr-pick:focus-within .ocr-btn { outline: 3px solid var(--accent-line); outline-offset: 2px; }
+.ocr-or { font-size: 13.5px; color: var(--text-dim); }
+.ocr-status { margin: -4px 0 12px !important; padding: 10px 14px; border-radius: 14px; background: var(--accent-soft); color: var(--text-white); font-size: 14px; line-height: 1.45; }
+@media (max-width: 480px) { .ocr-btn { flex: 1 1 100%; justify-content: center; } .ocr-or { flex: 1 1 100%; text-align: center; } }
