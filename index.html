@@ -63,7 +63,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 
-    <link rel="stylesheet" href="styles.css?v=117">
+    <link rel="stylesheet" href="styles.css?v=118">
 </head>
 <body class="auth-pending">
     <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -380,8 +380,8 @@
 
             <div class="home-actions" role="group" aria-label="Quick actions">
                 <button type="button" class="home-act primary" onclick="homeAction('add')"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span>Add</span></button>
-                <button type="button" class="home-act" onclick="homeAction('steam')"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><span>Import</span></button>
-                <button type="button" class="home-act" onclick="homeAction('paste')"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h4"/></svg></i><span>Paste list</span></button>
+                <button type="button" class="home-act" onclick="homeAction('photo')" aria-label="Add from a photo or screenshot"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg></i><span>Photo</span></button>
+                <button type="button" class="home-act" onclick="homeAction('steam')" aria-label="Import from Steam"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><span>Steam</span></button>
             </div>
 
             <section class="first-run" id="firstRun" aria-labelledby="firstRunTitle">
@@ -415,8 +415,8 @@
                 <div class="card-body" id="addFormBody" style="display:none;">
                     <div class="add-modes" role="tablist" aria-label="How to add games">
                         <button type="button" role="tab" class="on" data-mode="one" aria-selected="true" aria-controls="addGameForm" onclick="setAddMode('one')">One game</button>
+                        <button type="button" role="tab" data-mode="receipt" aria-selected="false" aria-controls="smartImportPanel" onclick="setAddMode('receipt')">Photo</button>
                         <button type="button" role="tab" data-mode="steam" aria-selected="false" aria-controls="steamImportPanel" onclick="setAddMode('steam')">Steam</button>
-                        <button type="button" role="tab" data-mode="receipt" aria-selected="false" aria-controls="smartImportPanel" onclick="setAddMode('receipt')">Receipt</button>
                         <button type="button" role="tab" data-mode="bulk" aria-selected="false" aria-controls="bulkAddPanel" onclick="setAddMode('bulk')">Bulk</button>
                     </div>
                     <form id="addGameForm" class="form-grid">
@@ -1340,7 +1340,7 @@
     </div>
     <div class="footer-meta">
         <span class="footer-note" data-i18n="footerNote">Built by one person, updated when I get to it.</span>
-        <span class="footer-build">v1.9.1, build 2026-12-16 12:39 UTC+1</span>
+        <span class="footer-build">v1.9.2, build 2026-12-16 12:43 UTC+1</span>
     </div>
 </footer>
 
@@ -1393,7 +1393,7 @@
         <button type="button" class="btn-primary" id="cookieAcceptBtn" onclick="dismissStorageNotice()"></button>
     </div>
 
-    <script src="app.js?v=117" defer></script>
+    <script src="app.js?v=118" defer></script>
     <script>
         // PWA: register the service worker. It blocks nothing if it fails
         // (e.g. an older browser) - the app works normally, just without offline mode.

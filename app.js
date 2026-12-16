@@ -246,6 +246,16 @@ function tabGo(tab) {
 }
 function homeAction(kind) {
     if (kind === 'steam') { openSteamImport(); return; }
+    if (kind === 'photo') {
+        // open the photo tab and the camera / photo picker in the same tap (phones only allow it then)
+        toggleAddForm(true);
+        setAddMode('receipt');
+        const pick = $('smartImportImage');
+        if (pick) pick.click();
+        const c = document.querySelector('.add-card');
+        if (c) setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        return;
+    }
     if (kind === 'receipt') { openReceipt('all'); return; }
     if (kind === 'paste') firstRunStart('paste');
     else { toggleAddForm(true); setTimeout(() => { const n = $('gameName'); if (n) n.focus({ preventScroll: true }); }, 160); }
