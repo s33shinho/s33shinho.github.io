@@ -88,8 +88,8 @@ fldStatus: "Completion status (optional)", statusNone: "- not set -", statusComp
         authErrInvalid: "Wrong e-mail or password.", authErrInUse: "This e-mail is already registered.", authErrWeak: "Password must be at least 8 characters.", authErrNoUser: "No account found with this e-mail.", authErrGeneric: "Something went wrong, try again.", authErrEmailOnly: "Log in with the e-mail address you registered with.", accRegisteredSince: "Registered", importDataBtn: "Import data (JSON)", importDataNote: "Import a JSON file previously downloaded with \"Download my data\" (e.g. from another account or as a backup restore). Games are added to your current library. Games with a name that is already there are skipped.", importInvalidFile: "That file can't be read. Choose a JSON file downloaded with \"Download my data\".", importResult: "Games imported: {added} (invalid lines skipped: {skipped}, duplicates: {dup}).", importTooBig: "That file is too large to import (limit 2 MB).", libraryFull: "Library limit reached (3000 games).", banGateTitle: "This account has been suspended", banGateReasonLabel: "Reason", banGateNoReason: "The administrator did not provide a reason.", banGatePermanent: "This is a permanent suspension.", banGateUntilPrefix: "Suspended until:", banGateContact: "If you believe this is a mistake, please get in touch through Feedback & contact (linked in the footer).", banGateBackBtn: "Back to home page", authErrTooFast: "That was filled in too quickly. Try again in a moment.", authErrTooSoon: "Too many sign-ups in a short time. Try again in a minute.", healthLabel: "Backlog health", healthGradeExemplary: "Exemplary backlog", healthGradeGood: "In good shape", healthGradeAverage: "Average", healthGradeGrowing: "Growing debt", healthGradeOverwhelmed: "Backlog took over", healthGradeUnknown: "Unknown", healthMsgExemplary: "You're keeping up with your games. Nicely done.", healthMsgGood: "Your backlog is under control, keep it up.", healthMsgAverage: "A few games have piled up, but that's normal.", healthMsgGrowing: "Your backlog is growing faster than you're clearing it.", healthMsgOverwhelmed: "Maybe it's time to buy less and play more?", healthNoStatusMsg: "Set a status (Completed/Will play) on your games to see your score.", healthEmptyMsg: "Add your first game to see your score.", sideStoreTitle: "Where you spent", sideCostTitle: "What it cost you", sideHabitsTitle: "Your buying habits", costPerCompleted: "Spent per completed game", costDead: "Dead backlog value", costDeadShare: "Share of library value", costThisYear: "Spent this year", costSamePeriod: "Same period last year", costChange: "Change", costHint: "Dead backlog = games with no status, Will play or Won't play. Set statuses on your games to make it accurate.", chartOptYoy: "Spending, year over year", chartYoyTitle: "Spent so far in each year ({cur})", chartDownloadPng: "Download PNG", yrAllTime: "All time", yrTotalSpentAll: "Spent in total", yrWrappedIntroAll: "Your whole library", yrWrappedOutroAll: "That was your whole library so far. Keep going.", sideInfoTitle: "Your library in numbers", sideEmpty: "Nothing to show yet.", infoFirst: "First purchase", infoLast: "Latest purchase", infoAvg: "Average price", infoMax: "Most expensive", infoFormats: "Digital / physical", infoTracked: "With a status",
         firebaseNotConfigured: "Firebase is not configured. Paste your config in the file (FIREBASE CONFIG section).",
         syncCloud: "Cloud", syncSyncing: "Syncing...", syncErr: "Sync error", retryBtn: "Retry", libraryLoadError: "Couldn't load your library. Check your connection and try again.",
-        savedCloud: "Saved", itemDeleted: "Item deleted", itemsDeleted: "{n} games deleted", bulkDeleteBtn: "Delete selected", savePending: "Not saved yet. Will retry automatically.", syncMerged: "Merged changes from your other device", syncRefreshed: "Updated from your other device", syncRestored: "Restored unsaved changes from this device", navFeedback: "Feedback & contact", feedbackDesc: "Got an idea for improving Backlog Wallet? Send it here.", feedbackSubject: "Subject", feedbackMessage: "Message", feedbackSend: "Send", feedbackSending: "Sending...", feedbackOk: "Thanks! Your message was sent.", feedbackFail: "Could not send the message. Please try again later.", feedbackWait: "Please wait a moment before sending another message.", feedbackNote: "Messages are delivered by email through Web3Forms. Please don't include sensitive personal data.", undoBtn: "Undo", smartImportBtn: "Smart import (Steam & more)", smartImportHint: "Paste your Steam purchase history (or any order list/receipt) below. One purchase per line works best. Steam doesn't offer an official export, so this is a best-effort reader: it tries to find a date, a price and a title on each line. Nothing gets added until you review and confirm the results below.", smartImportParseBtn: "Find purchases", smartImportPreviewNote: "Check each row and untick anything that isn't a game. Wallet top-ups and refunds are already unticked. Every field can be edited.", smartImportCommitBtn: "Add checked games", smartImportFlag: "Looks like a top-up or refund, not a game", onThisDayLabel: "On this day", onThisDayText: "{years} today, you bought {name}", onThisDayExtra: " (and {n} more)", yrHeatmapHeading: "Purchase activity", yrHeatmapLess: "Less", yrHeatmapMore: "More", yrWrappedBtn: "View as Wrapped", yrWrappedIntro: "Your year in games", yrWrappedOutro: "That was {year}. See you next year.", yrFirstGame: "First game bought", yrHeatmapDayCount: "{date}: {count} bought", yrHeatmapDayNone: "{date}: nothing bought",
-        emptyLib: "No games yet. Add the first one with the form above.", bulkAddBtn: "Add multiple games", bulkAddHint: "Paste one game per line, in the format: Title;Price;Currency;Source;Date (YYYY-MM-DD). Currency, Source and Date are optional: without them your default currency and store and today's date are used.", bulkAddSubmit: "Add all", bulkAddResult: "Games added: {added} (skipped invalid lines: {skipped})", bulkAddNone: "No valid entries found to add.", hideList: "Hide list", showList: "Show list", expandList: "Expand list", collapseList: "Collapse list", filterAllSources: "All sources", navRates: "Exchange rates", ratesColCurrency: "Currency", ratesColRate: "Rate per 1 EUR", ratesBaseNote: "All rates are shown relative to 1 EUR (base currency).", ratesUpdated: "Updated", scrollTopTitle: "Back to top", changePasswordBtn: "Change password", currentPassword: "Current password", newPassword: "New password", newPasswordConfirm: "Confirm new password", changePasswordSubmit: "Change password", passwordMismatch: "The passwords do not match.", passwordChanged: "Password updated.",
+        savedCloud: "Saved", itemDeleted: "Item deleted", itemsDeleted: "{n} games deleted", bulkDeleteBtn: "Delete selected", savePending: "Not saved yet. Will retry automatically.", syncMerged: "Merged changes from your other device", syncRefreshed: "Updated from your other device", syncRestored: "Restored unsaved changes from this device", navFeedback: "Feedback & contact", feedbackDesc: "Got an idea for improving Backlog Wallet? Send it here.", feedbackSubject: "Subject", feedbackMessage: "Message", feedbackSend: "Send", feedbackSending: "Sending...", feedbackOk: "Thanks! Your message was sent.", feedbackFail: "Could not send the message. Please try again later.", feedbackWait: "Please wait a moment before sending another message.", feedbackNote: "Messages are delivered by email through Web3Forms. Please don't include sensitive personal data.", undoBtn: "Undo", smartImportBtn: "Smart import (Steam & more)", smartImportHint: "Paste your Steam purchase history or any receipt, one purchase per line. Backlog Wallet picks out the title, price and date, and you check every row before anything is added.", smartImportParseBtn: "Find purchases", smartImportPreviewNote: "Check each row and untick anything that isn't a game. Wallet top-ups and refunds are already unticked. Every field can be edited.", smartImportCommitBtn: "Add checked games", smartImportFlag: "Looks like a top-up or refund, not a game", onThisDayLabel: "On this day", onThisDayText: "{years} today, you bought {name}", onThisDayExtra: " (and {n} more)", yrHeatmapHeading: "Purchase activity", yrHeatmapLess: "Less", yrHeatmapMore: "More", yrWrappedBtn: "View as Wrapped", yrWrappedIntro: "Your year in games", yrWrappedOutro: "That was {year}. See you next year.", yrFirstGame: "First game bought", yrHeatmapDayCount: "{date}: {count} bought", yrHeatmapDayNone: "{date}: nothing bought",
+        emptyLib: "No games yet. Add the first one with the form above.", bulkAddBtn: "Add multiple games", bulkAddHint: "One game per line: Title;Price;Currency;Source;Date (YYYY-MM-DD). Only the title and price are required.", bulkAddSubmit: "Add all", bulkAddResult: "Games added: {added} (skipped invalid lines: {skipped})", bulkAddNone: "No valid entries found to add.", hideList: "Hide list", showList: "Show list", expandList: "Expand list", collapseList: "Collapse list", filterAllSources: "All sources", navRates: "Exchange rates", ratesColCurrency: "Currency", ratesColRate: "Rate per 1 EUR", ratesBaseNote: "All rates are shown relative to 1 EUR (base currency).", ratesUpdated: "Updated", scrollTopTitle: "Back to top", changePasswordBtn: "Change password", currentPassword: "Current password", newPassword: "New password", newPasswordConfirm: "Confirm new password", changePasswordSubmit: "Change password", passwordMismatch: "The passwords do not match.", passwordChanged: "Password updated.",
         confirmDuplicate: "A game with this name is already in your library. Add it again anyway?", advFiltersToggle: "Advanced filters", priceMin: "Price from", priceMax: "Price to", dateFrom: "Date from", dateTo: "Date to", resetFilters: "Clear filters", bulkAddResultDup: "Games added: {added} (invalid lines: {skipped}, duplicates: {dup})", bulkAddAllDup: "All pasted games ({dup}) are already in your library, so nothing was added.", navAchievements: "Achievements", achievementsDesc: "Unlock badges as you grow your game library.", achUnlocked: "Unlocked", achLocked: "Locked", achMaxLevel: "Max level!", achLevel: "Level {level}/{max}", achFirstGameT: "First Step", achFirstGameD: "Add your first game to the library.", achCollectorT: "Collector", achCollectorD: "Own {target} games in your library.", achDiversityT: "Multi-Platform", achDiversityD: "Own games from {target} different platforms.", achFinisherT: "Finisher", achFinisherD: "Complete {target} games from your library.", achPhysicalT: "Box Collector", achPhysicalD: "Own {target} physical games.", achInvestorT: "Big Investor", achInvestorD: "Reach a library value of {target}.", achDreamT: "Dream Fulfilled", achDreamD: "Reach at least one savings goal.", achCurrenciesT: "Multi-Currency", achCurrenciesD: "Buy games in {target} different currencies.", achVeteranT: "Collection Veteran", achVeteranD: "Keep your library going for {target}.", achBalancedT: "Balanced Collection", achBalancedD: "Own both digital and physical games in your library.", navRoulette: "What to play?", rouletteDesc: "Can't decide what to play tonight? Roll the dice on your backlog.", rouletteBtn: "Pick a game", rouletteRerollBtn: "Pick another", rouletteEmptyLib: "No games to pick from yet. Add a few first.", rouletteAllDone: "No games are marked Will play. Give some games that status and there will be something to pick from.", roulettePlatformAll: "All sources", navSectionLibrary: "Your library", navSectionTools: "More",
         navTerms: "Terms & Conditions", navPrivacy: "Privacy Policy", rememberMe: "Remember me", footerContact: "Contact", cookieConsentText: "No tracking or ad cookies. Your login and settings are kept in this browser.", cookieMoreInfo: "More information", cookieAcceptBtn: "OK",
         faqHtml: "<h3>Is it free?</h3><p>Yes. It is a hobby project. You need an account to use it, and the account is free.</p><h3>Can I import my Steam purchases?</h3><p>Two ways. Import from Steam reads the games on your Steam account (the profile and its game details must be public), but Steam does not share purchase dates or prices, so you add those yourself. Smart import lets you paste your Steam purchase history (or any order list) and picks out titles, prices and dates. Either way you review the result before anything is added.</p><h3>I buy in different currencies. Does that work?</h3><p>Yes. Each game keeps the price and currency you paid in. Totals are converted with live rates from open.er-api.com, and if that service is down the app falls back to saved rates.</p><h3>Where is my data stored?</h3><p>In Firebase (Google Cloud), behind access rules, so only your account can read your library. You can download everything as JSON at any time.</p><h3>What happens if I delete my account?</h3><p>Everything is removed. The app downloads a backup of your data first, so you can import it again later if you change your mind.</p><h3>Can I switch between light and dark?</h3><p>Yes, with the moon/sun button at the top. You can also set your nickname and preferred currency in your account.</p><h3>Can I cheat the ranking?</h3><p>Not easily, but it is not impossible either. Your entry is worked out from your own library in your browser, and obviously broken values are rejected, but a determined person could still fake one. It is a ranking for fun, and entries that look fake can be removed.</p><h3>I found a bug or have an idea.</h3><p>Use Feedback &amp; contact in the footer. The e-mail address is on that page too.</p>",
@@ -1157,6 +1157,9 @@ function firstRunStart(mode) {
 
 function editGame(index) {
     toggleAddForm(true);
+    setAddMode('one');
+    const addCard = document.querySelector('.add-card'); if (addCard) addCard.classList.add('editing');
+    const addTitle = document.querySelector('.add-card .card-head [data-i18n="addGame"]'); if (addTitle) addTitle.textContent = 'Edit game';
     const game = games[index];
     $('gameName').value = game.name;
     $('gamePrice').value = game.price;
@@ -1177,6 +1180,8 @@ function editGame(index) {
 
 function cancelEdit() {
     editingIndex = -1;
+    const addCard = document.querySelector('.add-card'); if (addCard) addCard.classList.remove('editing');
+    const addTitle = document.querySelector('.add-card .card-head [data-i18n="addGame"]'); if (addTitle) addTitle.textContent = t('addGame');
     form.reset();
     applyGameFormDefaults();
     $('submitBtn').querySelector('span').textContent = t('addBtn');
@@ -1347,15 +1352,35 @@ function toggleAddForm(force) {
     if ($('addFormToggleText')) $('addFormToggleText').textContent = show ? t('addFormHide') : t('addFormShow');
     if ($('addFormToggleBtn')) { $('addFormToggleBtn').classList.toggle('is-open', show); $('addFormToggleBtn').setAttribute('aria-expanded', show ? 'true' : 'false'); }
     const card = body.closest('.add-card'); if (card) card.classList.toggle('form-open', show);
+    if (!show && typeof setAddMode === 'function') setAddMode('one');
     if (show && force === undefined) setTimeout(() => $('gameName') && $('gameName').focus({ preventScroll: true }), 60);
 }
 
-function toggleBulkAdd(force) {
+function toggleBulkAdd(force, fromMode) {
     const panel = $('bulkAddPanel');
     const show = (force !== undefined) ? force : (panel.style.display === 'none');
+    if (!fromMode) { setAddMode(show ? 'bulk' : 'one'); return; }
     panel.style.display = show ? 'block' : 'none';
-    if (show) $('bulkAddTextarea').focus();
+    if (show) $('bulkAddTextarea').focus({ preventScroll: true });
     else $('bulkAddTextarea').value = '';
+}
+
+// The add card shows one way of adding at a time: one game (the form), Steam, a receipt or a bulk list
+function setAddMode(mode) {
+    const ADD_PANELS = { steam: ['steamImportPanel', (on) => toggleSteamImport(on, true)], receipt: ['smartImportPanel', (on) => toggleSmartImport(on, true)], bulk: ['bulkAddPanel', (on) => toggleBulkAdd(on, true)] };
+    if (!ADD_PANELS[mode]) mode = 'one';
+    Object.entries(ADD_PANELS).forEach(([m, [id, toggle]]) => {
+        const open = $(id) && $(id).style.display !== 'none';
+        if (m !== mode && open) toggle(false);
+        if (m === mode && !open) toggle(true);
+    });
+    const form = $('addGameForm');
+    if (form) form.hidden = mode !== 'one';
+    document.querySelectorAll('.add-modes [data-mode]').forEach(b => {
+        const on = b.dataset.mode === mode;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
 }
 
 function showToastText(msg) {
@@ -1560,9 +1585,10 @@ function commitSmartImport() {
     toggleSmartImport(false);
 }
 
-function toggleSmartImport(forceState) {
+function toggleSmartImport(forceState, fromMode) {
     const panel = $('smartImportPanel');
     const show = forceState !== undefined ? forceState : panel.style.display === 'none';
+    if (!fromMode) { setAddMode(show ? 'receipt' : 'one'); return; }
     panel.style.display = show ? 'block' : 'none';
     if (!show) {
         $('smartImportTextarea').value = '';
@@ -1649,10 +1675,11 @@ function dismissSteamTip() {
     renderSteamTip();
 }
 
-function toggleSteamImport(forceState) {
+function toggleSteamImport(forceState, fromMode) {
     const panel = $('steamImportPanel');
     if (!panel) return;
     const show = forceState !== undefined ? forceState : panel.style.display === 'none';
+    if (!fromMode) { setAddMode(show ? 'steam' : 'one'); return; }
     panel.style.display = show ? 'block' : 'none';
     if (show) {
         const inp = $('steamProfileInput');
