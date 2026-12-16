@@ -63,7 +63,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 
-    <link rel="stylesheet" href="styles.css?v=113">
+    <link rel="stylesheet" href="styles.css?v=114">
 </head>
 <body class="auth-pending">
     <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -414,6 +414,12 @@
                     <button type="button" class="btn-chip" id="steamHeadBtn" onclick="openSteamImport()">Import from Steam</button></span>
                 </div>
                 <div class="card-body" id="addFormBody" style="display:none;">
+                    <div class="add-modes" role="tablist" aria-label="How to add games">
+                        <button type="button" role="tab" class="on" data-mode="one" aria-selected="true" aria-controls="addGameForm" onclick="setAddMode('one')">One game</button>
+                        <button type="button" role="tab" data-mode="steam" aria-selected="false" aria-controls="steamImportPanel" onclick="setAddMode('steam')">Steam</button>
+                        <button type="button" role="tab" data-mode="receipt" aria-selected="false" aria-controls="smartImportPanel" onclick="setAddMode('receipt')">Receipt</button>
+                        <button type="button" role="tab" data-mode="bulk" aria-selected="false" aria-controls="bulkAddPanel" onclick="setAddMode('bulk')">Bulk</button>
+                    </div>
                     <form id="addGameForm" class="form-grid">
                         <div class="input-group span-2">
                             <label for="gameName" data-i18n="gameTitle">Game title</label>
@@ -490,15 +496,9 @@
                         </div>
                     </form>
 
-                    <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
-                        <button type="button" class="btn-chip" id="bulkAddToggleBtn" onclick="toggleBulkAdd()"><span data-i18n="bulkAddBtn">Add multiple games</span>
-                        </button>
-                        <button type="button" class="btn-chip" id="smartImportToggleBtn" onclick="toggleSmartImport()" style="margin-left:8px;"><span data-i18n="smartImportBtn">Smart import (Steam &amp; more)</span>
-                        </button>
-                        <button type="button" class="btn-chip" id="steamImportToggleBtn" onclick="toggleSteamImport()" style="margin-left:8px;">Import from Steam</button>
-                        <div id="steamImportPanel" class="steam-import" style="display:none; margin-top:10px;">
-                            <p class="steam-intro">Paste the link to your Steam profile, your custom URL name or your SteamID. Your profile and its Game details need to be set to Public in Steam's privacy settings.</p>
-                            <p class="hltb-note">Steam does not share when you bought a game or what you paid, so imported games come in without a purchase date and price. You will need to add those yourself.</p>
+                    <div class="add-panels">
+                        <div id="steamImportPanel" class="steam-import add-panel" role="tabpanel" style="display:none;">
+                            <p class="add-panel-text">Paste your Steam profile link, custom URL name or SteamID. The profile and its game details need to be public in Steam's privacy settings. Steam doesn't share prices or purchase dates, so you add those afterwards.</p>
                             <p class="steam-undo" id="steamUndoNote" hidden><span id="steamUndoText"></span> <button type="button" class="btn-chip" onclick="undoSteamImport()">Undo that import</button></p>
                             <form class="steam-form" onsubmit="loadSteamGames(); return false;">
                                 <input type="text" id="steamProfileInput" aria-label="Steam profile link or SteamID" placeholder="steamcommunity.com/id/yourname" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200">
@@ -508,8 +508,8 @@
                             <p class="steam-status" id="steamImportStatus" role="status" aria-live="polite" hidden></p>
                             <div id="steamImportResult" hidden></div>
                         </div>
-                        <div id="smartImportPanel" style="display:none; margin-top:10px;">
-                            <p style="font-size:12px; color:var(--text-dim); margin-bottom:8px; line-height:1.5;" data-i18n="smartImportHint">Paste your Steam purchase history (or any order list/receipt) below. One purchase per line works best. Steam doesn't offer an official export, so this is a best-effort reader: it tries to find a date, a price and a title on each line. Nothing gets added until you review and confirm the results below.</p>
+                        <div id="smartImportPanel" class="add-panel" role="tabpanel" style="display:none;">
+                            <p class="add-panel-text" data-i18n="smartImportHint">Paste your Steam purchase history (or any order list/receipt) below. One purchase per line works best. Steam doesn't offer an official export, so this is a best-effort reader: it tries to find a date, a price and a title on each line. Nothing gets added until you review and confirm the results below.</p>
                             <textarea id="smartImportTextarea" aria-label="Paste text to import games from" rows="6" style="height:auto; padding:10px; resize:vertical; font-family:var(--font-mono); font-size:12px; line-height:1.5;" placeholder="12 Mar, 2024   Hollow Knight   $14.99"></textarea>
                             <div style="display:flex; gap:8px; margin-top:10px;">
                                 <button type="button" class="btn-primary" style="width:auto; padding:0 16px;" onclick="runSmartImportParse()"><span data-i18n="smartImportParseBtn">Find purchases</span></button>
@@ -534,8 +534,8 @@
                                 <button type="button" class="btn-primary" style="width:auto; padding:0 16px; margin-top:12px;" onclick="commitSmartImport()"><span data-i18n="smartImportCommitBtn">Add checked games</span></button>
                             </div>
                         </div>
-                        <div id="bulkAddPanel" style="display:none; margin-top:10px;">
-                            <p style="font-size:12px; color:var(--text-dim); margin-bottom:8px; line-height:1.5;" id="bulkAddHintText" data-i18n="bulkAddHint">Paste one game per line, in the format: Title;Price;Currency;Source;Date (YYYY-MM-DD). Currency, Source and Date are optional: without them your default currency and store and today's date are used.</p>
+                        <div id="bulkAddPanel" class="add-panel" role="tabpanel" style="display:none;">
+                            <p class="add-panel-text" id="bulkAddHintText" data-i18n="bulkAddHint">Paste one game per line, in the format: Title;Price;Currency;Source;Date (YYYY-MM-DD). Currency, Source and Date are optional: without them your default currency and store and today's date are used.</p>
                             <textarea id="bulkAddTextarea" aria-label="Paste one game per line" rows="6" style="height:auto; padding:10px; resize:vertical; font-family:var(--font-mono); font-size:12px; line-height:1.5;" placeholder="Hollow Knight;54.99;PLN;Steam;2024-03-12"></textarea>
                             <div style="display:flex; gap:8px; margin-top:10px;">
                                 <button type="button" class="btn-primary" style="width:auto; padding:0 16px;" onclick="submitBulkAdd()"><span data-i18n="bulkAddSubmit">Add all</span></button>
@@ -1335,7 +1335,7 @@
     </div>
     <div class="footer-meta">
         <span class="footer-note" data-i18n="footerNote">Built by one person, updated when I get to it.</span>
-        <span class="footer-build">v1.8.4, build 2026-12-15 16:51 UTC+1</span>
+        <span class="footer-build">v1.8.5, build 2026-12-16 11:58 UTC+1</span>
     </div>
 </footer>
 
@@ -1388,7 +1388,7 @@
         <button type="button" class="btn-primary" id="cookieAcceptBtn" onclick="dismissStorageNotice()"></button>
     </div>
 
-    <script src="app.js?v=113" defer></script>
+    <script src="app.js?v=114" defer></script>
     <script>
         // PWA: register the service worker. It blocks nothing if it fails
         // (e.g. an older browser) - the app works normally, just without offline mode.

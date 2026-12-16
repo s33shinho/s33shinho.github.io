@@ -2943,3 +2943,34 @@ input[type=date]::-webkit-calendar-picker-indicator { margin-left: auto; }
     .site-footer .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; width: 100%; }
     .site-footer .footer-meta { flex-direction: column !important; gap: 2px; }
 }
+
+/* ---------- 1.8.5: the add card, one way of adding at a time ---------- */
+.add-card .card-head { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; }
+.add-card #steamHeadBtn { display: none !important; }
+.add-card .add-head-actions { display: flex; }
+.add-card #addFormToggleBtn { width: 36px !important; height: 36px !important; min-height: 0; padding: 0 !important; border-radius: 50% !important; background: var(--bg-input) !important; color: var(--text-white) !important; font-size: 0 !important; justify-content: center; box-shadow: none !important; }
+.add-card #addFormToggleBtn::before { content: "\00d7" !important; font-size: 22px !important; line-height: 1; margin: -2px 0 0 !important; }
+.add-card #addFormToggleBtn:hover { background: var(--bg-input-hover) !important; }
+.add-card #addFormToggleBtn span, .add-card #addFormToggleBtn i { display: none !important; }
+.add-modes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; margin: 2px 0 18px; border-radius: var(--r-pill); background: var(--bg-input); }
+.add-modes button { height: 38px !important; min-height: 0; padding: 0 6px !important; border: 0 !important; border-radius: var(--r-pill) !important; background: none; color: var(--text-dim); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: none !important; cursor: pointer; }
+.add-modes button:hover { color: var(--text-white); }
+.add-modes button.on { background: var(--bg-panel); color: var(--text-white); box-shadow: 0 1px 3px rgba(0,0,0,0.12) !important; }
+.add-modes button:focus-visible { outline: 2px solid var(--steam-blue); outline-offset: 1px; }
+.add-card.editing .add-modes { display: none; }
+#addGameForm[hidden] { display: none !important; }
+.add-panels { margin: 0; padding: 0; border: 0; }
+.add-panel { margin: 0 !important; }
+.add-panel-text { margin: 0 0 12px !important; font-size: 14px !important; line-height: 1.5 !important; color: var(--text-dim) !important; max-width: 62ch; }
+.add-panel textarea { border-radius: 14px !important; padding: 12px 14px !important; font-family: var(--font-body) !important; font-size: 14px !important; }
+.add-panel .steam-form { display: flex; flex-wrap: wrap; gap: 8px; }
+.add-panel .steam-form input { flex: 1 1 240px; min-width: 0; height: 46px; }
+.add-panel .steam-form .btn-primary, .add-panel .steam-form .btn-tool { height: 46px; padding: 0 20px; flex: 0 0 auto; }
+.add-panel > div[style*="display:flex"] .btn-primary, .add-panel > div[style*="display:flex"] .btn-tool { height: 44px; padding: 0 20px !important; }
+@media (max-width: 480px) {
+    .add-modes button { font-size: 13px; }
+    .add-panel .steam-form .btn-primary { flex: 1 1 auto; }
+}
+.add-card .card-head > span:first-child { display: block !important; }
+.add-card #addFormBody { margin-top: 0 !important; padding: 6px 22px 22px !important; background: none !important; border-radius: 0 !important; }
+@media (max-width: 859px) { .add-card #addFormBody { padding: 6px 16px 18px !important; } }
