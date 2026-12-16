@@ -88,7 +88,7 @@ fldStatus: "Completion status (optional)", statusNone: "- not set -", statusComp
         authErrInvalid: "Wrong e-mail or password.", authErrInUse: "This e-mail is already registered.", authErrWeak: "Password must be at least 8 characters.", authErrNoUser: "No account found with this e-mail.", authErrGeneric: "Something went wrong, try again.", authErrEmailOnly: "Log in with the e-mail address you registered with.", accRegisteredSince: "Registered", importDataBtn: "Import data (JSON)", importDataNote: "Import a JSON file previously downloaded with \"Download my data\" (e.g. from another account or as a backup restore). Games are added to your current library. Games with a name that is already there are skipped.", importInvalidFile: "That file can't be read. Choose a JSON file downloaded with \"Download my data\".", importResult: "Games imported: {added} (invalid lines skipped: {skipped}, duplicates: {dup}).", importTooBig: "That file is too large to import (limit 2 MB).", libraryFull: "Library limit reached (3000 games).", banGateTitle: "This account has been suspended", banGateReasonLabel: "Reason", banGateNoReason: "The administrator did not provide a reason.", banGatePermanent: "This is a permanent suspension.", banGateUntilPrefix: "Suspended until:", banGateContact: "If you believe this is a mistake, please get in touch through Feedback & contact (linked in the footer).", banGateBackBtn: "Back to home page", authErrTooFast: "That was filled in too quickly. Try again in a moment.", authErrTooSoon: "Too many sign-ups in a short time. Try again in a minute.", healthLabel: "Backlog health", healthGradeExemplary: "Exemplary backlog", healthGradeGood: "In good shape", healthGradeAverage: "Average", healthGradeGrowing: "Growing debt", healthGradeOverwhelmed: "Backlog took over", healthGradeUnknown: "Unknown", healthMsgExemplary: "You're keeping up with your games. Nicely done.", healthMsgGood: "Your backlog is under control, keep it up.", healthMsgAverage: "A few games have piled up, but that's normal.", healthMsgGrowing: "Your backlog is growing faster than you're clearing it.", healthMsgOverwhelmed: "Maybe it's time to buy less and play more?", healthNoStatusMsg: "Set a status (Completed/Will play) on your games to see your score.", healthEmptyMsg: "Add your first game to see your score.", sideStoreTitle: "Where you spent", sideCostTitle: "What it cost you", sideHabitsTitle: "Your buying habits", costPerCompleted: "Spent per completed game", costDead: "Dead backlog value", costDeadShare: "Share of library value", costThisYear: "Spent this year", costSamePeriod: "Same period last year", costChange: "Change", costHint: "Dead backlog = games with no status, Will play or Won't play. Set statuses on your games to make it accurate.", chartOptYoy: "Spending, year over year", chartYoyTitle: "Spent so far in each year ({cur})", chartDownloadPng: "Download PNG", yrAllTime: "All time", yrTotalSpentAll: "Spent in total", yrWrappedIntroAll: "Your whole library", yrWrappedOutroAll: "That was your whole library so far. Keep going.", sideInfoTitle: "Your library in numbers", sideEmpty: "Nothing to show yet.", infoFirst: "First purchase", infoLast: "Latest purchase", infoAvg: "Average price", infoMax: "Most expensive", infoFormats: "Digital / physical", infoTracked: "With a status",
         firebaseNotConfigured: "Firebase is not configured. Paste your config in the file (FIREBASE CONFIG section).",
         syncCloud: "Cloud", syncSyncing: "Syncing...", syncErr: "Sync error", retryBtn: "Retry", libraryLoadError: "Couldn't load your library. Check your connection and try again.",
-        savedCloud: "Saved", itemDeleted: "Item deleted", itemsDeleted: "{n} games deleted", bulkDeleteBtn: "Delete selected", savePending: "Not saved yet. Will retry automatically.", syncMerged: "Merged changes from your other device", syncRefreshed: "Updated from your other device", syncRestored: "Restored unsaved changes from this device", navFeedback: "Feedback & contact", feedbackDesc: "Got an idea for improving Backlog Wallet? Send it here.", feedbackSubject: "Subject", feedbackMessage: "Message", feedbackSend: "Send", feedbackSending: "Sending...", feedbackOk: "Thanks! Your message was sent.", feedbackFail: "Could not send the message. Please try again later.", feedbackWait: "Please wait a moment before sending another message.", feedbackNote: "Messages are delivered by email through Web3Forms. Please don't include sensitive personal data.", undoBtn: "Undo", smartImportBtn: "Smart import (Steam & more)", smartImportHint: "Paste your Steam purchase history or any receipt, one purchase per line. Backlog Wallet picks out the title, price and date, and you check every row before anything is added.", smartImportParseBtn: "Find purchases", smartImportPreviewNote: "Check each row and untick anything that isn't a game. Wallet top-ups and refunds are already unticked. Every field can be edited.", smartImportCommitBtn: "Add checked games", smartImportFlag: "Looks like a top-up or refund, not a game", onThisDayLabel: "On this day", onThisDayText: "{years} today, you bought {name}", onThisDayExtra: " (and {n} more)", yrHeatmapHeading: "Purchase activity", yrHeatmapLess: "Less", yrHeatmapMore: "More", yrWrappedBtn: "View as Wrapped", yrWrappedIntro: "Your year in games", yrWrappedOutro: "That was {year}. See you next year.", yrFirstGame: "First game bought", yrHeatmapDayCount: "{date}: {count} bought", yrHeatmapDayNone: "{date}: nothing bought",
+        savedCloud: "Saved", itemDeleted: "Item deleted", itemsDeleted: "{n} games deleted", bulkDeleteBtn: "Delete selected", savePending: "Not saved yet. Will retry automatically.", syncMerged: "Merged changes from your other device", syncRefreshed: "Updated from your other device", syncRestored: "Restored unsaved changes from this device", navFeedback: "Feedback & contact", feedbackDesc: "Got an idea for improving Backlog Wallet? Send it here.", feedbackSubject: "Subject", feedbackMessage: "Message", feedbackSend: "Send", feedbackSending: "Sending...", feedbackOk: "Thanks! Your message was sent.", feedbackFail: "Could not send the message. Please try again later.", feedbackWait: "Please wait a moment before sending another message.", feedbackNote: "Messages are delivered by email through Web3Forms. Please don't include sensitive personal data.", undoBtn: "Undo", smartImportBtn: "Smart import (Steam & more)", smartImportHint: "Photograph a receipt, pick a screenshot (your Steam purchase history, for example) or paste the text. You check every row before anything is added. Pictures are read on your device and never uploaded.", smartImportParseBtn: "Find purchases", smartImportPreviewNote: "Check each row and untick anything that isn't a game. Wallet top-ups and refunds are already unticked. Every field can be edited.", smartImportCommitBtn: "Add checked games", smartImportFlag: "Probably not a game (a top-up, total or bag)", onThisDayLabel: "On this day", onThisDayText: "{years} today, you bought {name}", onThisDayExtra: " (and {n} more)", yrHeatmapHeading: "Purchase activity", yrHeatmapLess: "Less", yrHeatmapMore: "More", yrWrappedBtn: "View as Wrapped", yrWrappedIntro: "Your year in games", yrWrappedOutro: "That was {year}. See you next year.", yrFirstGame: "First game bought", yrHeatmapDayCount: "{date}: {count} bought", yrHeatmapDayNone: "{date}: nothing bought",
         emptyLib: "No games yet. Add the first one with the form above.", bulkAddBtn: "Add multiple games", bulkAddHint: "One game per line: Title;Price;Currency;Source;Date (YYYY-MM-DD). Only the title and price are required.", bulkAddSubmit: "Add all", bulkAddResult: "Games added: {added} (skipped invalid lines: {skipped})", bulkAddNone: "No valid entries found to add.", hideList: "Hide list", showList: "Show list", expandList: "Expand list", collapseList: "Collapse list", filterAllSources: "All sources", navRates: "Exchange rates", ratesColCurrency: "Currency", ratesColRate: "Rate per 1 EUR", ratesBaseNote: "All rates are shown relative to 1 EUR (base currency).", ratesUpdated: "Updated", scrollTopTitle: "Back to top", changePasswordBtn: "Change password", currentPassword: "Current password", newPassword: "New password", newPasswordConfirm: "Confirm new password", changePasswordSubmit: "Change password", passwordMismatch: "The passwords do not match.", passwordChanged: "Password updated.",
         confirmDuplicate: "A game with this name is already in your library. Add it again anyway?", advFiltersToggle: "Advanced filters", priceMin: "Price from", priceMax: "Price to", dateFrom: "Date from", dateTo: "Date to", resetFilters: "Clear filters", bulkAddResultDup: "Games added: {added} (invalid lines: {skipped}, duplicates: {dup})", bulkAddAllDup: "All pasted games ({dup}) are already in your library, so nothing was added.", navAchievements: "Achievements", achievementsDesc: "Unlock badges as you grow your game library.", achUnlocked: "Unlocked", achLocked: "Locked", achMaxLevel: "Max level!", achLevel: "Level {level}/{max}", achFirstGameT: "First Step", achFirstGameD: "Add your first game to the library.", achCollectorT: "Collector", achCollectorD: "Own {target} games in your library.", achDiversityT: "Multi-Platform", achDiversityD: "Own games from {target} different platforms.", achFinisherT: "Finisher", achFinisherD: "Complete {target} games from your library.", achPhysicalT: "Box Collector", achPhysicalD: "Own {target} physical games.", achInvestorT: "Big Investor", achInvestorD: "Reach a library value of {target}.", achDreamT: "Dream Fulfilled", achDreamD: "Reach at least one savings goal.", achCurrenciesT: "Multi-Currency", achCurrenciesD: "Buy games in {target} different currencies.", achVeteranT: "Collection Veteran", achVeteranD: "Keep your library going for {target}.", achBalancedT: "Balanced Collection", achBalancedD: "Own both digital and physical games in your library.", navRoulette: "What to play?", rouletteDesc: "Can't decide what to play tonight? Roll the dice on your backlog.", rouletteBtn: "Pick a game", rouletteRerollBtn: "Pick another", rouletteEmptyLib: "No games to pick from yet. Add a few first.", rouletteAllDone: "No games are marked Will play. Give some games that status and there will be something to pick from.", roulettePlatformAll: "All sources", navSectionLibrary: "Your library", navSectionTools: "More",
         navTerms: "Terms & Conditions", navPrivacy: "Privacy Policy", rememberMe: "Remember me", footerContact: "Contact", cookieConsentText: "No tracking or ad cookies. Your login and settings are kept in this browser.", cookieMoreInfo: "More information", cookieAcceptBtn: "OK",
@@ -1463,9 +1463,29 @@ function smartTryParsePrice(text) {
 function smartLooksLikeNonGame(title) {
     return /wallet|top.?up|refund|gift card|subscription|dlc bundle only/i.test(title);
 }
+// lines on a shop receipt that are not something you bought
+function smartLooksLikeReceiptLine(title) {
+    return /\b(suma|total|razem|subtotal|sub total|vat|tax|ptu|got[oó]wka|cash|karta|card|reszta|change|rabat|discount|torba|bag|paragon|receipt|nip)\b/i.test(title);
+}
 
-function parseSmartImport(rawText) {
-    const lines = rawText.split(/\n+/).map(l => l.trim()).filter(Boolean);
+// Text read from a picture mixes up letters and digits in dates: "3 Jun" comes out as "33un",
+// "31 Oct" as "310ct". Month names are matched loosely and the date is written back cleanly.
+const OCR_LOOK_ALIKE = { o: '[o0]', j: '[j3]', l: '[l1i]', i: '[i1l]', s: '[s5]', b: '[b8]', g: '[g9]' };
+function smartFixOcrDates(text) {
+    Object.keys(SMART_MONTHS).forEach(mon => {
+        const loose = mon.split('').map(c => OCR_LOOK_ALIKE[c] || c).join('');
+        const name = mon.charAt(0).toUpperCase() + mon.slice(1);
+        text = text.replace(new RegExp(`(^|[^\\d])(\\d{1,2}?)\\s?${loose}[a-z]*\\.?,?\\s*((?:19|20)\\d{2})\\b`, 'gim'),
+            (all, pre, day, year) => (+day >= 1 && +day <= 31) ? `${pre}${+day} ${name}, ${year}` : all);
+    });
+    return text;
+}
+
+// opts.fromImage: the text came from a photo or screenshot, so lines with neither a price nor a
+// date (headers, the shop's address) are noise and are left out
+function parseSmartImport(rawText, opts) {
+    opts = opts || {};
+    const lines = smartFixOcrDates(rawText).split(/\n+/).map(l => l.trim()).filter(Boolean);
     const results = [];
 
     for (const line of lines) {
@@ -1490,26 +1510,128 @@ function parseSmartImport(rawText) {
                 .replace(/(^|[^\p{L}])zł(?!\p{L})/giu, '$1');
         }
         title = title.replace(/[|;,\-–—]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
-        if (!title || title.length < 2) continue;
+        // Steam's purchase history has a "type" column (Purchase, Gift Purchase, Wallet funds...)
+        title = title.replace(/\s*\+?\s*(gift purchase|in-game purchase|purchase|wallet funds|market transaction)\s*\+?$/i, (m, type) => (/wallet|market/i.test(type) ? ' (' + type + ')' : '')).trim();
+        // a line with only a date (and a word like "Purchase") is kept for a moment: it belongs to the line next to it
+        if ((!title || title.length < 2) && !date) continue;
+        if (!title || title.length < 2) title = '';
 
         results.push({
             name: title,
             date: date || '',
             price: priceInfo ? priceInfo.amount : null,
             currency: priceInfo ? priceInfo.currency : null,
-            flagged: smartLooksLikeNonGame(title)
+            flagged: smartLooksLikeNonGame(title) || smartLooksLikeReceiptLine(title)
         });
     }
-    return results;
+    return smartJoinRows(results, opts);
+}
+
+// Screenshots and receipts spread one purchase over several lines. Put them back together.
+function smartJoinRows(rows, opts) {
+    const priced = (r) => r.price !== null && r.price !== undefined;
+    const dateOnly = (r) => r.date && !priced(r);
+    // a receipt: one date at the top for every item, and the currency on the total line
+    const withBoth = rows.filter(r => r.date && priced(r)).length;
+    const dates = rows.filter(dateOnly);
+    const undated = rows.filter(r => priced(r) && !r.date);
+    if (!withBoth && dates.length === 1 && undated.length >= 2) {
+        undated.forEach(r => { r.date = dates[0].date; });
+        rows = rows.filter(r => r !== dates[0]);
+        const cur = (rows.find(r => smartLooksLikeReceiptLine(r.name) && r.currency) || {}).currency;
+        if (cur) rows.forEach(r => { if (priced(r) && !r.currency) r.currency = cur; });
+    } else {
+        // purchase lists: "title  price" with "date  type" on the line below it (or above it)
+        const used = new Set();
+        rows.forEach((r, i) => {
+            if (used.has(i) || !priced(r) || r.date) return;
+            const below = rows[i + 1], above = rows[i - 1];
+            const pick = (n, j) => { r.date = n.date; used.add(j); if (smartLooksLikeNonGame(n.name)) r.flagged = true; };
+            if (below && dateOnly(below) && !used.has(i + 1)) pick(below, i + 1);
+            else if (above && dateOnly(above) && !used.has(i - 1)) pick(above, i - 1);
+        });
+        rows = rows.filter((r, i) => !used.has(i));
+    }
+    if (opts && opts.fromImage) rows = rows.filter(r => priced(r) || r.date);
+    return rows.filter(r => r.name);
 }
 
 let smartImportRows = [];
 
 function runSmartImportParse() {
-    const raw = ($('smartImportTextarea').value || '').trim();
+    const ta = $('smartImportTextarea');
+    const raw = (ta.value || '').trim();
     if (!raw) return;
-    smartImportRows = parseSmartImport(raw);
+    smartImportRows = parseSmartImport(raw, { fromImage: ta.dataset.fromImage === '1' });
     renderSmartImportPreview();
+}
+
+// ---- Smart import from a photo or a screenshot ----
+// The text is read in the browser with Tesseract.js (vendor/tesseract, about 7 MB, loaded only the
+// first time someone picks a picture and then cached by the browser). The picture never leaves the device.
+let tesseractLoading = null;
+function loadTesseract() {
+    if (window.Tesseract) return Promise.resolve();
+    if (!tesseractLoading) tesseractLoading = new Promise((resolve, reject) => {
+        const sc = document.createElement('script');
+        sc.src = '/vendor/tesseract/tesseract.min.js';
+        sc.onload = resolve;
+        sc.onerror = () => { tesseractLoading = null; reject(new Error('tesseract')); };
+        document.head.appendChild(sc);
+    });
+    return tesseractLoading;
+}
+// big phone photos are scaled down first: faster, and the text is still large enough to read
+async function smartImageForOcr(file) {
+    const MAX = 2400;
+    let bmp;
+    try { bmp = await createImageBitmap(file); }
+    catch (e) {
+        bmp = await new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = URL.createObjectURL(file); });
+    }
+    const w = bmp.width, h = bmp.height, k = Math.min(1, MAX / Math.max(w, h));
+    const c = document.createElement('canvas');
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return c;
+}
+async function smartImportFromImage(input) {
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    const status = $('smartOcrStatus'), btn = document.querySelector('.ocr-btn');
+    const say = (msg) => { status.hidden = !msg; status.textContent = msg || ''; };
+    if (btn) btn.classList.add('is-busy');
+    say(window.Tesseract ? 'Reading the picture...' : 'Getting the text reader ready (the first time only, about 7 MB)...');
+    let worker = null;
+    try {
+        await loadTesseract();
+        const picture = await smartImageForOcr(file);
+        worker = await Tesseract.createWorker('eng', 1, {
+            workerPath: '/vendor/tesseract/worker.min.js', corePath: '/vendor/tesseract/core', langPath: '/vendor/tesseract/lang',
+            workerBlobURL: false, gzip: true,
+            logger: (m) => { if (m.status === 'recognizing text') say(`Reading the picture... ${Math.round((m.progress || 0) * 100)}%`); }
+        });
+        const { data } = await worker.recognize(picture);
+        const text = ((data && data.text) || '').trim();
+        if (!text) { say("No text found in that picture. Try a sharper photo, or a screenshot."); return; }
+        const ta = $('smartImportTextarea');
+        ta.value = text;
+        ta.dataset.fromImage = '1';
+        smartImportRows = parseSmartImport(text, { fromImage: true });
+        renderSmartImportPreview();
+        const n = smartImportRows.length;
+        say(n ? `Found ${n} ${n === 1 ? 'line' : 'lines'}. Check them below. If a title or price is off, fix it in the list, or edit the text above and press Find purchases.`
+              : 'The text was read, but no prices or dates were found in it. You can fix the text above and press Find purchases.');
+        const wrap = $('smartImportPreviewWrap');
+        if (n && wrap) setTimeout(() => wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    } catch (e) {
+        console.warn('ocr', e);
+        say("Couldn't read the picture. The first time this needs an internet connection; please try again.");
+    } finally {
+        if (worker) { try { await worker.terminate(); } catch (e) {} }
+        if (btn) btn.classList.remove('is-busy');
+    }
 }
 
 function renderSmartImportPreview() {
@@ -1592,6 +1714,8 @@ function toggleSmartImport(forceState, fromMode) {
     panel.style.display = show ? 'block' : 'none';
     if (!show) {
         $('smartImportTextarea').value = '';
+        delete $('smartImportTextarea').dataset.fromImage;
+        if ($('smartOcrStatus')) { $('smartOcrStatus').hidden = true; $('smartOcrStatus').textContent = ''; }
         smartImportRows = [];
         renderSmartImportPreview();
     }
