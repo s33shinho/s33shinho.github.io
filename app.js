@@ -1406,6 +1406,39 @@ function getFullCurrencyList() {
     return [...document.querySelectorAll('#gameCurrency option')].map(o => o.value);
 }
 
+// month names as they appear on receipts and store pages: English, and Polish in both forms
+// ("grudzień" and "13 grudnia"), with and without Polish letters
+const SMART_MONTH_WORDS = (() => {
+    const m = {};
+    const add = (i, words) => words.forEach(w => { m[w] = i; m[w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l')] = i; });
+    [['january', 'jan', 'styczeń', 'stycznia'], ['february', 'feb', 'luty', 'lutego'], ['march', 'mar', 'marzec', 'marca'],
+     ['april', 'apr', 'kwiecień', 'kwietnia'], ['may', 'maj', 'maja'], ['june', 'jun', 'czerwiec', 'czerwca'],
+     ['july', 'jul', 'lipiec', 'lipca'], ['august', 'aug', 'sierpień', 'sierpnia'], ['september', 'sep', 'sept', 'wrzesień', 'września'],
+     ['october', 'oct', 'październik', 'października'], ['november', 'nov', 'listopad', 'listopada'], ['december', 'dec', 'grudzień', 'grudnia']]
+        .forEach((words, i) => add(i, words));
+    return m;
+})();
+function smartMonthIndex(word) {
+    const w = (word || '').toLowerCase().replace(/\.$/, '');
+    return SMART_MONTH_WORDS[w] !== undefined ? SMART_MONTH_WORDS[w] : SMART_MONTH_WORDS[w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l')];
+}
+// a date without a year ("13 grudnia", "Dec 13") is the most recent such day that is not in the future
+function smartGuessYear(month, day) {
+    const now = new Date();
+    const y = now.getFullYear();
+    return new Date(y, month, day) > now ? y - 1 : y;
+}
+// finds a date in a line and also returns the text it was written as, so it can be cut out of the title
+function smartFindDate(text) {
+    const L = '[A-Za-zÀ-žŁłĄąĘęŚśŹźŻżŃńÓóĆć]';
+    const valid = (y, mo, d) => mo >= 0 && mo <= 11 && d >= 1 && d <= 31;
+    let m = text.match(new RegExp(`\\b(\\d{1,2})\\.?\\s+(${L}{3,12}\\.?)[,]?(?:\\s+(\\d{4}))?(?!\\d)`));
+    if (m) { const mo = smartMonthIndex(m[2]), d = +m[1]; if (mo !== undefined && valid(0, mo, d)) { const y = m[3] ? +m[3] : smartGuessYear(mo, d); return { date: `${y}-${smartPad(mo + 1)}-${smartPad(d)}`, text: m[0] }; } }
+    m = text.match(new RegExp(`(${L}{3,12}\\.?)\\s+(\\d{1,2})(?:[,]?\\s+(\\d{4}))?\\b`));
+    if (m) { const mo = smartMonthIndex(m[1]), d = +m[2]; if (mo !== undefined && valid(0, mo, d)) { const y = m[3] ? +m[3] : smartGuessYear(mo, d); return { date: `${y}-${smartPad(mo + 1)}-${smartPad(d)}`, text: m[0] }; } }
+    return null;
+}
+
 function smartTryParseDate(text) {
     let m = text.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
     if (m) return `${m[1]}-${m[2]}-${m[3]}`;
@@ -1427,7 +1460,8 @@ function smartTryParseDate(text) {
         const mon = SMART_MONTHS[m[1].slice(0,3).toLowerCase()];
         if (mon !== undefined) return `${m[3]}-${smartPad(mon+1)}-${smartPad(parseInt(m[2],10))}`;
     }
-    return null;
+    const loose = smartFindDate(text);
+    return loose ? loose.date : null;
 }
 
 const SMART_CURRENCY_SYMBOLS = { '$':'USD', '€':'EUR', '£':'GBP', 'Fr':'CHF', 'Fr.':'CHF' };
@@ -1450,6 +1484,9 @@ function smartTryParsePrice(text) {
 
     m = text.match(new RegExp(`(${SMART_NUM})\\s?zł`, 'i'));
     if (m) return { amount: smartNormalizeNum(m[1]), currency: 'PLN' };
+    // text read from a picture often turns "zł" into "zt", "zl" or "z1"
+    m = text.match(new RegExp(`(${SMART_NUM})\\s?z[lt1|](?![\\p{L}])`, 'iu'));
+    if (m) return { amount: smartNormalizeNum(m[1]), currency: 'PLN' };
 
     m = text.match(new RegExp(`zł\\s?(${SMART_NUM})`, 'i'));
     if (m) return { amount: smartNormalizeNum(m[1]), currency: 'PLN' };
@@ -1465,7 +1502,7 @@ function smartLooksLikeNonGame(title) {
 }
 // lines on a shop receipt that are not something you bought
 function smartLooksLikeReceiptLine(title) {
-    return /\b(suma|total|razem|subtotal|sub total|vat|tax|ptu|got[oó]wka|cash|karta|card|reszta|change|rabat|discount|torba|bag|paragon|receipt|nip)\b/i.test(title);
+    return /(^|[^\p{L}])(suma|total|razem|subtotal|sub total|vat|tax|ptu|podatek|got[oó]wka|cash|karta|card|reszta|change|rabat|discount|zni[żz]ka|[łlt][aą]cznie|torba|bag|paragon|receipt|nip|cz[eę][sś]ciowa|id transakcji|transaction id)(?![\p{L}])/iu.test(title);
 }
 
 // Text read from a picture mixes up letters and digits in dates: "3 Jun" comes out as "33un",
@@ -1491,6 +1528,9 @@ function parseSmartImport(rawText, opts) {
     for (const line of lines) {
         const date = smartTryParseDate(line);
         const priceInfo = smartTryParsePrice(line);
+        const looseDate = date ? smartFindDate(line) : null;
+        // "-155,25 zł" or "(-91%)" is a discount, not a purchase
+        const discountLine = /(^|\s)[-−]\d|\d\s?%/.test(line);   // a minus stuck to the number, not "Title - 17,25"
 
         let title = line;
         if (date) {
@@ -1499,6 +1539,7 @@ function parseSmartImport(rawText, opts) {
                 .replace(/\b\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{4}\b/, '')
                 .replace(/\b\d{1,2}\s+[A-Za-z]{3,9}[,]?\s+\d{4}\b/, '')
                 .replace(/\b[A-Za-z]{3,9}\s+\d{1,2}[,]?\s+\d{4}\b/, '');
+            if (looseDate) title = title.replace(looseDate.text, '');
         }
         if (priceInfo) {
             const stripNum = new RegExp(SMART_NUM, 'g');
@@ -1507,7 +1548,8 @@ function parseSmartImport(rawText, opts) {
                 .replace(stripNum, '')
                 .replace(/\b(USD|EUR|GBP|PLN|CHF|JPY|CAD|AUD|SEK|NOK|DKK|CZK|HUF)\b/gi, '')
                 // "zł" ends in a non-ASCII letter, so \b never matches after it: strip it on its own.
-                .replace(/(^|[^\p{L}])zł(?!\p{L})/giu, '$1');
+                .replace(/(^|[^\p{L}])z[łlt1|](?!\p{L})/giu, '$1')
+                .replace(/\(\s*[-−]?\s*\d+\s?%\s*\)/g, '');
         }
         title = title.replace(/[|;,\-–—]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
         // Steam's purchase history has a "type" column (Purchase, Gift Purchase, Wallet funds...)
@@ -1521,7 +1563,7 @@ function parseSmartImport(rawText, opts) {
             date: date || '',
             price: priceInfo ? priceInfo.amount : null,
             currency: priceInfo ? priceInfo.currency : null,
-            flagged: smartLooksLikeNonGame(title) || smartLooksLikeReceiptLine(title)
+            flagged: smartLooksLikeNonGame(title) || smartLooksLikeReceiptLine(title) || discountLine
         });
     }
     return smartJoinRows(results, opts);
@@ -1602,12 +1644,12 @@ async function smartImportFromImage(input) {
     const status = $('smartOcrStatus'), btn = document.querySelector('.ocr-btn');
     const say = (msg) => { status.hidden = !msg; status.textContent = msg || ''; };
     if (btn) btn.classList.add('is-busy');
-    say(window.Tesseract ? 'Reading the picture...' : 'Getting the text reader ready (the first time only, about 7 MB)...');
+    say(window.Tesseract ? 'Reading the picture...' : 'Getting the text reader ready (the first time only, about 10 MB)...');
     let worker = null;
     try {
         await loadTesseract();
         const picture = await smartImageForOcr(file);
-        worker = await Tesseract.createWorker('eng', 1, {
+        worker = await Tesseract.createWorker(['eng', 'pol'], 1, {
             workerPath: '/vendor/tesseract/worker.min.js', corePath: '/vendor/tesseract/core', langPath: '/vendor/tesseract/lang',
             workerBlobURL: false, gzip: true,
             logger: (m) => { if (m.status === 'recognizing text') say(`Reading the picture... ${Math.round((m.progress || 0) * 100)}%`); }
