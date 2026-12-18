@@ -1421,10 +1421,20 @@ function getFullCurrencyList() {
 const SMART_MONTH_WORDS = (() => {
     const m = {};
     const add = (i, words) => words.forEach(w => { m[w] = i; m[w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l')] = i; });
-    [['january', 'jan', 'styczeń', 'stycznia'], ['february', 'feb', 'luty', 'lutego'], ['march', 'mar', 'marzec', 'marca'],
-     ['april', 'apr', 'kwiecień', 'kwietnia'], ['may', 'maj', 'maja'], ['june', 'jun', 'czerwiec', 'czerwca'],
-     ['july', 'jul', 'lipiec', 'lipca'], ['august', 'aug', 'sierpień', 'sierpnia'], ['september', 'sep', 'sept', 'wrzesień', 'września'],
-     ['october', 'oct', 'październik', 'października'], ['november', 'nov', 'listopad', 'listopada'], ['december', 'dec', 'grudzień', 'grudnia']]
+    // English, Polish, German, French, Spanish, Italian, Portuguese, Dutch. Short forms that are also
+    // everyday words ("out", "ago", "set", "gen", "mag") are left out on purpose.
+    [['january', 'jan', 'styczeń', 'stycznia', 'januar', 'jänner', 'janvier', 'janv', 'enero', 'ene', 'gennaio', 'janeiro', 'januari'],
+     ['february', 'feb', 'luty', 'lutego', 'februar', 'février', 'févr', 'fevr', 'febrero', 'febbraio', 'fevereiro', 'fev', 'februari'],
+     ['march', 'mar', 'marzec', 'marca', 'märz', 'maerz', 'mär', 'mars', 'marzo', 'março', 'maart', 'mrt'],
+     ['april', 'apr', 'kwiecień', 'kwietnia', 'avril', 'avr', 'abril', 'abr', 'aprile'],
+     ['may', 'maj', 'maja', 'mai', 'mayo', 'maggio', 'maio', 'mei'],
+     ['june', 'jun', 'czerwiec', 'czerwca', 'juni', 'juin', 'junio', 'giugno', 'giu', 'junho'],
+     ['july', 'jul', 'lipiec', 'lipca', 'juli', 'juillet', 'juil', 'julio', 'luglio', 'lug', 'julho'],
+     ['august', 'aug', 'sierpień', 'sierpnia', 'août', 'aout', 'agosto', 'augustus'],
+     ['september', 'sep', 'sept', 'wrzesień', 'września', 'septembre', 'septiembre', 'setiembre', 'settembre', 'sett', 'setembro'],
+     ['october', 'oct', 'październik', 'października', 'oktober', 'okt', 'octobre', 'octubre', 'ottobre', 'ott', 'outubro'],
+     ['november', 'nov', 'listopad', 'listopada', 'novembre', 'noviembre', 'novembro'],
+     ['december', 'dec', 'grudzień', 'grudnia', 'dezember', 'dez', 'décembre', 'déc', 'diciembre', 'dic', 'dicembre', 'dezembro']]
         .forEach((words, i) => add(i, words));
     return m;
 })();
@@ -1440,9 +1450,9 @@ function smartGuessYear(month, day) {
 }
 // finds a date in a line and also returns the text it was written as, so it can be cut out of the title
 function smartFindDate(text) {
-    const L = '[A-Za-zÀ-žŁłĄąĘęŚśŹźŻżŃńÓóĆć]';
+    const L = '[A-Za-zÀ-žŁłĄąĘęŚśŹźŻżŃńÓóĆćÄäÖöÜüßÉéÈèÊêÇçÑñÛûÔôÎîÍíÚúÃãÕõ]';
     const valid = (y, mo, d) => mo >= 0 && mo <= 11 && d >= 1 && d <= 31;
-    let m = text.match(new RegExp(`\\b(\\d{1,2})\\.?\\s+(${L}{3,12}\\.?)[,]?(?:\\s+(\\d{4}))?(?!\\d)`));
+    let m = text.match(new RegExp(`\\b(\\d{1,2})\\.?\\s+(?:de\\s+)?(${L}{3,12}\\.?)[,]?(?:\\s+(?:de\\s+|del\\s+)?(\\d{4}))?(?!\\d)`));
     if (m) { const mo = smartMonthIndex(m[2]), d = +m[1]; if (mo !== undefined && valid(0, mo, d)) { const y = m[3] ? +m[3] : smartGuessYear(mo, d); return { date: `${y}-${smartPad(mo + 1)}-${smartPad(d)}`, text: m[0] }; } }
     m = text.match(new RegExp(`(${L}{3,12}\\.?)\\s+(\\d{1,2})(?:[,]?\\s+(\\d{4}))?\\b`));
     if (m) { const mo = smartMonthIndex(m[1]), d = +m[2]; if (mo !== undefined && valid(0, mo, d)) { const y = m[3] ? +m[3] : smartGuessYear(mo, d); return { date: `${y}-${smartPad(mo + 1)}-${smartPad(d)}`, text: m[0] }; } }
@@ -1482,14 +1492,37 @@ const SMART_NUM = String.raw`\d{1,4}(?:[ ,.]\d{3})*[.,]\d{2}`;
 
 function smartNormalizeNum(str) { return parseFloat(str.replace(/\s/g, '').replace(',', '.')); }
 
+// symbols with more than one character first: "R$" is not dollars
+const SMART_SYMBOLS = [['CA$', 'CAD'], ['C$', 'CAD'], ['AU$', 'AUD'], ['A$', 'AUD'], ['NZ$', 'NZD'], ['HK$', 'HKD'], ['S$', 'SGD'], ['R$', 'BRL'],
+    ['US$', 'USD'], ['$', 'USD'], ['€', 'EUR'], ['£', 'GBP'], ['₹', 'INR'], ['₺', 'TRY'], ['Kč', 'CZK'], ['Ft', 'HUF'], ['CHF', 'CHF'], ['Fr.', 'CHF']];
+const SMART_SYM_RE = SMART_SYMBOLS.map(([s]) => s.replace(/[$.]/g, '\\$&')).join('|');
 function smartTryParsePrice(text) {
-    let m = text.match(new RegExp(`([$€£])\\s?(${SMART_NUM})`));
-    if (m) return { amount: smartNormalizeNum(m[2]), currency: SMART_CURRENCY_SYMBOLS[m[1]] };
+    const sym = (s) => (SMART_SYMBOLS.find(([k]) => k.toLowerCase() === s.toLowerCase()) || [])[1] || null;
+    // yen and won have no decimals: ¥1,980  ₩12,000  1 980 円
+    let m = text.match(/([¥₩])\s?(\d{1,3}(?:[ ,.]\d{3})+|\d{2,7})(?![\d.,]\d)/);
+    if (m) return { amount: parseFloat(m[2].replace(/[ ,.]/g, '')), currency: m[1] === '₩' ? 'KRW' : 'JPY' };
+    m = text.match(/(\d{1,3}(?:[ ,.]\d{3})+|\d{2,7})\s?(円|원)/);
+    if (m) return { amount: parseFloat(m[1].replace(/[ ,.]/g, '')), currency: m[2] === '원' ? 'KRW' : 'JPY' };
+    // forints are usually written without decimals: "2 999 Ft"
+    m = text.match(/(?:^|[^\d.,])(\d{1,3}(?:[ .]\d{3})+|\d{2,7})\s?Ft(?![\p{L}])/u);
+    if (m) return { amount: parseFloat(m[1].replace(/[ .]/g, '')), currency: 'HUF' };
+    // "kr" is Swedish, Norwegian or Danish crowns: the device language decides, otherwise the user does
+    m = text.match(new RegExp(`(${SMART_NUM})\\s?kr\\.?(?![\\p{L}])|(?:^|[^\\p{L}])kr\\.?\\s?(${SMART_NUM})`, 'iu'));
+    if (m) {
+        const lang = String(navigator.language || '').slice(0, 2).toLowerCase();
+        return { amount: smartNormalizeNum(m[1] || m[2]), currency: { sv: 'SEK', nb: 'NOK', nn: 'NOK', no: 'NOK', da: 'DKK' }[lang] || null };
+    }
+    // "$17.25", "R$ 17,25" and "17,25 €", "17,25€", "17,25 Kč"
+    // a symbol is never the end of a word ("Minecraft 23,95" is not forints) and keeps its case
+    m = text.match(new RegExp(`(?:^|[^\\p{L}])(${SMART_SYM_RE})\\s?(${SMART_NUM})`, 'u'));
+    if (m) return { amount: smartNormalizeNum(m[2]), currency: sym(m[1]) };
+    m = text.match(new RegExp(`(${SMART_NUM})\\s?(${SMART_SYM_RE})(?![\\p{L}])`, 'u'));
+    if (m) return { amount: smartNormalizeNum(m[1]), currency: sym(m[2]) };
 
-    m = text.match(new RegExp(`\\b(${SMART_NUM})\\s?(USD|EUR|GBP|PLN|CHF|JPY|CAD|AUD|SEK|NOK|DKK|CZK|HUF)\\b`, 'i'));
+    m = text.match(new RegExp(`\\b(${SMART_NUM})\\s?(USD|EUR|GBP|PLN|CHF|JPY|CAD|AUD|NZD|SEK|NOK|DKK|CZK|HUF|CNY|HKD|SGD|KRW|INR|TRY|BRL)\\b`, 'i'));
     if (m) return { amount: smartNormalizeNum(m[1]), currency: m[2].toUpperCase() };
 
-    m = text.match(new RegExp(`\\b(USD|EUR|GBP|PLN|CHF|JPY|CAD|AUD|SEK|NOK|DKK|CZK|HUF)\\s?(${SMART_NUM})\\b`, 'i'));
+    m = text.match(new RegExp(`\\b(USD|EUR|GBP|PLN|CHF|JPY|CAD|AUD|NZD|SEK|NOK|DKK|CZK|HUF|CNY|HKD|SGD|KRW|INR|TRY|BRL)\\s?(${SMART_NUM})\\b`, 'i'));
     if (m) return { amount: smartNormalizeNum(m[2]), currency: m[1].toUpperCase() };
 
     m = text.match(new RegExp(`(${SMART_NUM})\\s?zł`, 'i'));
@@ -1508,11 +1541,11 @@ function smartTryParsePrice(text) {
 }
 
 function smartLooksLikeNonGame(title) {
-    return /wallet|top.?up|refund|gift card|subscription|dlc bundle only/i.test(title);
+    return /wallet|top.?up|refund|gift card|subscription|dlc bundle only|guthaben|geldbörse|portemonnaie|portefeuille|cartera|portafoglio|carteira|portemonnee|tegoed|portfel|zwrot|rückerstattung|remboursement|reembolso|rimborso/i.test(title);
 }
 // lines on a shop receipt that are not something you bought
 function smartLooksLikeReceiptLine(title) {
-    return /(^|[^\p{L}])(suma|total|razem|subtotal|sub total|vat|tax|ptu|podatek|got[oó]wka|cash|karta|card|reszta|change|rabat|discount|zni[żz]ka|[łlt][aą]cznie|torba|bag|paragon|receipt|nip|cz[eę][sś]ciowa|id transakcji|transaction id)(?![\p{L}])/iu.test(title);
+    return /(^|[^\p{L}])(suma|total|razem|subtotal|sub total|vat|tax|ptu|podatek|got[oó]wka|cash|karta|card|reszta|change|rabat|discount|zni[żz]ka|[łlt][aą]cznie|torba|bag|paragon|receipt|nip|cz[eę][sś]ciowa|id transakcji|transaction id|zwischensumme|summe|gesamt|gesamtsumme|gesamtbetrag|mwst|ust|steuer|rabatt|sous total|remise|r[ée]duction|tva|taxe|montant|descuento|impuesto|iva|totale|subtotale|sconto|imposta|desconto|imposto|subtotaal|totaal|korting|btw|belasting|transaktions id|id de transaction|id de transacci[oó]n|id transazione|id da transa[cç][aã]o)(?![\p{L}])/iu.test(title);
 }
 
 // Text read from a picture mixes up letters and digits in dates: "3 Jun" comes out as "33un",
@@ -1554,16 +1587,19 @@ function parseSmartImport(rawText, opts) {
         if (priceInfo) {
             const stripNum = new RegExp(SMART_NUM, 'g');
             title = title
-                .replace(/[$€£]/g, '')
+                .replace(/[¥₩]\s?(\d{1,3}(?:[ ,.]\d{3})+|\d{2,7})|(\d{1,3}(?:[ ,.]\d{3})+|\d{2,7})\s?(円|원)/g, '')
+                .replace(/(\d{1,3}(?:[ .]\d{3})+|\d{2,7})\s?Ft(?![\p{L}])/gu, '')
+                .replace(/(^|[^\p{L}])kr\.?(?![\p{L}])/giu, '$1')
+                .replace(new RegExp(`(^|[^\\p{L}])(${SMART_SYM_RE})(?![\\p{L}])`, 'gu'), '$1').replace(/[$€£¥₩₹₺円원]/g, '')
                 .replace(stripNum, '')
-                .replace(/\b(USD|EUR|GBP|PLN|CHF|JPY|CAD|AUD|SEK|NOK|DKK|CZK|HUF)\b/gi, '')
+                .replace(/\b(USD|EUR|GBP|PLN|CHF|JPY|CAD|AUD|NZD|SEK|NOK|DKK|CZK|HUF|CNY|HKD|SGD|KRW|INR|TRY|BRL)\b/gi, '')
                 // "zł" ends in a non-ASCII letter, so \b never matches after it: strip it on its own.
                 .replace(/(^|[^\p{L}])z[łlt1|](?!\p{L})/giu, '$1')
                 .replace(/\(\s*[-−]?\s*\d+\s?%\s*\)/g, '');
         }
         title = title.replace(/[|;,\-–—]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
         // Steam's purchase history has a "type" column (Purchase, Gift Purchase, Wallet funds...)
-        title = title.replace(/\s*\+?\s*(gift purchase|in-game purchase|purchase|wallet funds|market transaction)\s*\+?$/i, (m, type) => (/wallet|market/i.test(type) ? ' (' + type + ')' : '')).trim();
+        title = title.replace(/\s*\+?\s*(gift purchase|in-game purchase|purchase|wallet funds|market transaction|geschenkkauf|kauf|achat|achat de cadeau|compra|acquisto|aankoop|zakup)\s*\+?$/i, (m, type) => (/wallet|market/i.test(type) ? ' (' + type + ')' : '')).trim();
         // a line with only a date (and a word like "Purchase") is kept for a moment: it belongs to the line next to it
         if ((!title || title.length < 2) && !date) continue;
         if (!title || title.length < 2) title = '';
@@ -1622,6 +1658,16 @@ function runSmartImportParse() {
 // The text is read in the browser with Tesseract.js (vendor/tesseract, about 7 MB, loaded only the
 // first time someone picks a picture and then cached by the browser). The picture never leaves the device.
 let tesseractLoading = null;
+// English always; plus the language of the phone or browser, if there is a model for it in vendor/tesseract/lang
+const OCR_LANG_FILES = { de: 'deu', fr: 'fra', es: 'spa', it: 'ita', pt: 'por', nl: 'nld', pl: 'pol' };
+function ocrLanguages() {
+    const out = ['eng'];
+    for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])) {
+        const f = OCR_LANG_FILES[String(l).slice(0, 2).toLowerCase()];
+        if (f) { out.push(f); break; }
+    }
+    return out;
+}
 function loadTesseract() {
     if (window.Tesseract) return Promise.resolve();
     if (!tesseractLoading) tesseractLoading = new Promise((resolve, reject) => {
@@ -1654,12 +1700,12 @@ async function smartImportFromImage(input) {
     const status = $('smartOcrStatus'), btn = document.querySelector('.ocr-btn');
     const say = (msg) => { status.hidden = !msg; status.textContent = msg || ''; };
     if (btn) btn.classList.add('is-busy');
-    say(window.Tesseract ? 'Reading the picture...' : 'Getting the text reader ready (the first time only, about 10 MB)...');
+    say(window.Tesseract ? 'Reading the picture...' : 'Getting the text reader ready (the first time only, up to 10 MB)...');
     let worker = null;
     try {
         await loadTesseract();
         const picture = await smartImageForOcr(file);
-        worker = await Tesseract.createWorker(['eng', 'pol'], 1, {
+        worker = await Tesseract.createWorker(ocrLanguages(), 1, {
             workerPath: '/vendor/tesseract/worker.min.js', corePath: '/vendor/tesseract/core', langPath: '/vendor/tesseract/lang',
             workerBlobURL: false, gzip: true,
             logger: (m) => { if (m.status === 'recognizing text') say(`Reading the picture... ${Math.round((m.progress || 0) * 100)}%`); }
