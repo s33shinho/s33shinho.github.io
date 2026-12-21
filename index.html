@@ -63,7 +63,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 
-    <link rel="stylesheet" href="styles.css?v=124">
+    <link rel="stylesheet" href="styles.css?v=125">
 </head>
 <body class="auth-pending">
     <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -663,7 +663,7 @@
                 </div>
                 <div class="library-load-error" id="libraryLoadError" style="display:none;">
                     <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span id="libraryLoadErrorText" data-i18n="libraryLoadError">Couldn't load your library. Check your connection and try again.</span>
+                    <span id="libraryLoadErrorText" data-i18n="libraryLoadError">Couldn't load your library. Your games are safe in your account. Check your connection and try again.</span>
                     <button type="button" class="btn-tool" onclick="retryLoadCloudData()"><span data-i18n="retryBtn">Retry</span></button>
                 </div>
                 <div class="missing-bar" id="missingBar" hidden><span id="missingBarText"></span><span class="missing-bar-actions"><button type="button" class="btn-chip" id="missingUndoBtn" onclick="undoSteamImport()" hidden>Undo last import</button><button type="button" class="btn-chip" onclick="setOnlyMissing(false)">Show all games</button></span></div>
@@ -1340,7 +1340,7 @@
     </div>
     <div class="footer-meta">
         <span class="footer-note" data-i18n="footerNote">Built by one person, updated when I get to it.</span>
-        <span class="footer-build">v1.9.8, build 2026-12-21 14:48 UTC+1</span>
+        <span class="footer-build">v1.9.9, build 2026-12-21 21:35 UTC+1</span>
     </div>
 </footer>
 
@@ -1393,7 +1393,7 @@
         <button type="button" class="btn-primary" id="cookieAcceptBtn" onclick="dismissStorageNotice()"></button>
     </div>
 
-    <script src="app.js?v=124" defer></script>
+    <script src="app.js?v=125" defer></script>
     <script>
         // PWA: register the service worker. It blocks nothing if it fails
         // (e.g. an older browser) - the app works normally, just without offline mode.

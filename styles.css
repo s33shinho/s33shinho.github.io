@@ -2810,3 +2810,11 @@ input[type=date]::-webkit-calendar-picker-indicator { margin-left: auto; }
 .ocr-or { font-size: 13.5px; color: var(--text-dim); }
 .ocr-status { margin: -4px 0 12px !important; padding: 10px 14px; border-radius: 14px; background: var(--accent-soft); color: var(--text-white); font-size: 14px; line-height: 1.45; }
 @media (max-width: 480px) { .ocr-btn { flex: 1 1 100%; justify-content: center; } .ocr-or { flex: 1 1 100%; text-align: center; } }
+
+/* 1.9.9: the library could not be loaded. Zeros and "add your first game" would be wrong, so only the message shows */
+body.lib-failed .summary, body.lib-failed .home-actions, body.lib-failed .stats-card, body.lib-failed .home-more,
+body.lib-failed .home-side, body.lib-failed #steamTip, body.lib-failed .add-card:not(.form-open), body.lib-failed .lib-card .card-head > div,
+body.lib-failed #libraryListBody > :not(#libraryLoadError):not(#tableSkeleton) { display: none !important; }
+body.lib-failed .home-grid { display: block; }
+body.lib-failed .library-load-error { margin: 0 20px; }
+body.lib-failed .lib-card { padding-bottom: 20px; }

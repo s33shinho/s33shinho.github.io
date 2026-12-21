@@ -87,7 +87,7 @@ fldStatus: "Completion status (optional)", statusNone: "- not set -", statusComp
         loginOk: "Logged in.", logoutOk: "Logged out.",
         authErrInvalid: "Wrong e-mail or password.", authErrInUse: "This e-mail is already registered.", authErrWeak: "Password must be at least 8 characters.", authErrNoUser: "No account found with this e-mail.", authErrGeneric: "Something went wrong, try again.", authErrEmailOnly: "Log in with the e-mail address you registered with.", accRegisteredSince: "Registered", importDataBtn: "Import data (JSON)", importDataNote: "Import a JSON file previously downloaded with \"Download my data\" (e.g. from another account or as a backup restore). Games are added to your current library. Games with a name that is already there are skipped.", importInvalidFile: "That file can't be read. Choose a JSON file downloaded with \"Download my data\".", importResult: "Games imported: {added} (invalid lines skipped: {skipped}, duplicates: {dup}).", importTooBig: "That file is too large to import (limit 2 MB).", libraryFull: "Library limit reached (3000 games).", banGateTitle: "This account has been suspended", banGateReasonLabel: "Reason", banGateNoReason: "The administrator did not provide a reason.", banGatePermanent: "This is a permanent suspension.", banGateUntilPrefix: "Suspended If you believe this is a mistake, please get in touch through Feedback & contact (linked in the footer).", banGateBackBtn: "Back to home page", authErrTooFast: "That was filled in too quickly. Try again in a moment.", authErrTooSoon: "Too many sign-ups in a short time. Try again in a minute.", healthLabel: "Backlog health", healthGradeExemplary: "Exemplary backlog", healthGradeGood: "In good shape", healthGradeAverage: "Average", healthGradeGrowing: "Growing debt", healthGradeOverwhelmed: "Backlog took over", healthGradeUnknown: "Unknown", healthMsgExemplary: "You're keeping up with your games. Nicely done.", healthMsgGood: "Your backlog is under control, keep it up.", healthMsgAverage: "A few games have piled up, but that's normal.", healthMsgGrowing: "Your backlog is growing faster than you're clearing it.", healthMsgOverwhelmed: "Maybe it's time to buy less and play more?", healthNoStatusMsg: "Set a status (Completed/Will play) on your games to see your score.", healthEmptyMsg: "Add your first game to see your score.", sideStoreTitle: "Where you spent", sideCostTitle: "What it cost you", sideHabitsTitle: "Your buying habits", chartOptYoy: "Spending, year over year", chartYoyTitle: "Spent so far in each year ({cur})", chartDownloadPng: "Download PNG", yrAllTime: "All time", yrTotalSpentAll: "Spent in total", yrWrappedIntroAll: "Your whole library", yrWrappedOutroAll: "That was your whole library so far. Keep going.", sideInfoTitle: "Your library in numbers", sideEmpty: "Nothing to show yet.", 
         firebaseNotConfigured: "Firebase is not configured. Paste your config in the file (FIREBASE CONFIG section).",
-        syncCloud: "Cloud", syncSyncing: "Syncing...", syncErr: "Sync error", retryBtn: "Retry", libraryLoadError: "Couldn't load your library. Check your connection and try again.",
+        syncCloud: "Cloud", syncSyncing: "Syncing...", syncErr: "Sync error", retryBtn: "Retry", libraryLoadError: "Couldn't load your library. Your games are safe in your account. Check your connection and try again.",
         savedCloud: "Saved", itemDeleted: "Item deleted", itemsDeleted: "{n} games deleted", bulkDeleteBtn: "Delete selected", savePending: "Not saved yet. Will retry automatically.", syncMerged: "Merged changes from your other device", syncRefreshed: "Updated from your other device", syncRestored: "Restored unsaved changes from this device", navFeedback: "Feedback & contact", feedbackDesc: "Got an idea for improving Backlog Wallet? Send it here.", feedbackSubject: "Subject", feedbackMessage: "Message", feedbackSend: "Send", feedbackSending: "Sending...", feedbackOk: "Thanks! Your message was sent.", feedbackFail: "Could not send the message. Please try again later.", feedbackWait: "Please wait a moment before sending another message.", feedbackNote: "Messages are delivered by email through Web3Forms. Please don't include sensitive personal data.", undoBtn: "Undo", smartImportHint: "Photograph a receipt, pick a screenshot (your Steam purchase history, for example) or paste the text. You check every row before anything is added. Pictures are read on your device and never uploaded.", smartImportParseBtn: "Find purchases", smartImportPreviewNote: "Check each row and untick anything that isn't a game. Wallet top-ups and refunds are already unticked. Every field can be edited.", smartImportCommitBtn: "Add checked games", smartImportFlag: "Probably not a game (a top-up, total or bag)", onThisDayLabel: "On this day", onThisDayText: "{years} today, you bought {name}", onThisDayExtra: " (and {n} more)", yrHeatmapHeading: "Purchase activity", yrHeatmapLess: "Less", yrHeatmapMore: "More", yrWrappedBtn: "View as Wrapped", yrWrappedIntro: "Your year in games", yrWrappedOutro: "That was {year}. See you next year.", yrFirstGame: "First game bought", yrHeatmapDayCount: "{date}: {count} bought", yrHeatmapDayNone: "{date}: nothing bought",
         emptyLib: "No games yet. Add the first one with the form above.", bulkAddHint: "One game per line: Title;Price;Currency;Source;Date (YYYY-MM-DD). Only the title and price are required.", bulkAddSubmit: "Add all", bulkAddResult: "Games added: {added} (skipped invalid lines: {skipped})", bulkAddNone: "No valid entries found to add.", hideList: "Hide list", showList: "Show list", expandList: "Expand list", collapseList: "Collapse list", filterAllSources: "All sources", navRates: "Exchange rates", ratesColCurrency: "Currency", ratesColRate: "Rate per 1 EUR", ratesBaseNote: "All rates are shown relative to 1 EUR (base currency).", ratesUpdated: "Updated", changePasswordBtn: "Change password", currentPassword: "Current password", newPassword: "New password", newPasswordConfirm: "Confirm new password", changePasswordSubmit: "Change password", passwordMismatch: "The passwords do not match.", passwordChanged: "Password updated.",
         confirmDuplicate: "A game with this name is already in your library. Add it again anyway?", advFiltersToggle: "Advanced filters", priceMin: "Price from", priceMax: "Price to", dateFrom: "Date from", dateTo: "Date to", resetFilters: "Clear filters", bulkAddResultDup: "Games added: {added} (invalid lines: {skipped}, duplicates: {dup})", bulkAddAllDup: "All pasted games ({dup}) are already in your library, so nothing was added.", navAchievements: "Achievements", achievementsDesc: "Unlock badges as you grow your game library.", achFirstGameT: "First Step", achFirstGameD: "Add your first game to the library.", achCollectorT: "Collector", achCollectorD: "Own {target} games in your library.", achDiversityT: "Multi-Platform", achDiversityD: "Own games from {target} different platforms.", achFinisherT: "Finisher", achFinisherD: "Complete {target} games from your library.", achPhysicalT: "Box Collector", achPhysicalD: "Own {target} physical games.", achInvestorT: "Big Investor", achInvestorD: "Reach a library value of {target}.", achDreamT: "Dream Fulfilled", achDreamD: "Reach at least one savings goal.", achCurrenciesT: "Multi-Currency", achCurrenciesD: "Buy games in {target} different currencies.", achVeteranT: "Collection Veteran", achVeteranD: "Keep your library going for {target}.", achBalancedT: "Balanced Collection", achBalancedD: "Own both digital and physical games in your library.", navRoulette: "What to play?", rouletteDesc: "Can't decide what to play tonight? Roll the dice on your backlog.", rouletteBtn: "Pick a game", rouletteRerollBtn: "Pick another", rouletteEmptyLib: "No games to pick from yet. Add a few first.", rouletteAllDone: "No games are marked Will play. Give some games that status and there will be something to pick from.", roulettePlatformAll: "All sources", navSectionLibrary: "Your library", navSectionTools: "More",
@@ -430,10 +430,24 @@ function setLibraryLoading(isLoading) {
 function showLibraryError(show) {
     const el = $('libraryLoadError');
     if (el) el.style.display = show ? 'flex' : 'none';
+    // never loaded in this session: hide the zeros, they are not the real library (until a load succeeds)
+    if (show && !syncBase) document.body.classList.add('lib-failed');
 }
 
 function retryLoadCloudData() {
-    if (currentUser) loadCloudData();
+    if (currentUser && !libraryLoading) loadCloudData();
+}
+
+// Until the library has come back from the account, this device does not know what is in it. Anything
+// saved in that state would replace the real library with an (almost) empty one, so every action that
+// changes, exports or publishes the library asks here first.
+let libraryLoading = false;
+function libraryBlocked() {
+    if (!currentUser || syncBase) return false;
+    showToastText(libraryLoading ? 'Your library is still loading. Try again in a moment.'
+        : 'Your library has not loaded, so nothing was changed. Trying to load it again...');
+    retryLoadCloudData();
+    return true;
 }
 
 // nobody is signed in: the library lives in the account, so there is nothing to show
@@ -441,6 +455,8 @@ let libraryReady = false;   // true once the library came back from the account,
 function clearSessionData() {
     libraryReady = false;
     syncBase = null; pendingSave = false; clearTimeout(saveRetryTimer);
+    showLibraryError(false);
+    document.body.classList.remove('lib-failed');
     games = [];
     wishGoals = [];
     renderTable();
@@ -450,11 +466,15 @@ function clearSessionData() {
 async function loadCloudData() {
     if (!db || !currentUser) return;
     libraryReady = false;
+    libraryLoading = true;
     setBadge('loading', 'syncSyncing');
     showLibraryError(false);
     setLibraryLoading(true);
     try {
-        const doc = await db.collection('users').doc(currentUser.uid).get();
+        // from the server only: an answer from a local cache could say "no library" while there is one
+        const uid = currentUser.uid;
+        const doc = await db.collection('users').doc(uid).get({ source: 'server' });
+        if (!currentUser || currentUser.uid !== uid) return;      // signed out, or another account, in the meantime
         banGateActive = false;
         if (doc.exists && doc.data().banned === true) {
             const d = doc.data();
@@ -528,6 +548,7 @@ async function loadCloudData() {
         games = cloudGames;
         restorePendingBackup();
         setBadge('success', 'syncCloud');
+        document.body.classList.remove('lib-failed');
         libraryReady = true;
         applyProfile();
         updateUserChip();
@@ -536,6 +557,8 @@ async function loadCloudData() {
         console.error(e);
         setBadge('error', 'syncErr');
         showLibraryError(true);
+    } finally {
+        libraryLoading = false;
     }
     setLibraryLoading(false);
     renderTable();
@@ -638,6 +661,7 @@ async function persistData() {
     if (!(currentUser && db)) {
         return;
     }
+    if (libraryBlocked()) return;
     ensureGameIds(games);
     localRev++;
     pendingSave = true;
@@ -655,27 +679,33 @@ async function persistData() {
 }
 
 async function saveToCloudOnce() {
-    const startRev = localRev;
+    // Logging out empties the list on this device. A save still under way must not send that empty list:
+    // it stops, and the changes kept in this browser are merged in at the next login.
+    if (!currentUser || !syncBase) return;
+    const startRev = localRev, uid = currentUser.uid;
+    const sameSession = () => !!(currentUser && currentUser.uid === uid && syncBase);
     setBadge('loading', 'syncSyncing');
     try {
-        const ref = db.collection('users').doc(currentUser.uid);
+        const ref = db.collection('users').doc(uid);
         const result = await db.runTransaction(async (tx) => {
             const snap = await tx.get(ref);
+            if (!sameSession()) throw { code: 'session-ended' };
             const remote = snap.exists ? snap.data() : {};
             const remoteGames = Array.isArray(remote.games) ? remote.games : [];
             ensureGameIds(remoteGames);
             let out = games;
             let merged = false;
-            if (syncBase && gamesSig(remoteGames) !== gamesSig(syncBase.games)) {
+            if (gamesSig(remoteGames) !== gamesSig(syncBase.games)) {
                 out = mergeGames(syncBase.games, games, remoteGames);
                 merged = gamesSig(out) !== gamesSig(games);
             }
             const payload = { games: out };
-            if (!syncBase || JSON.stringify(wishGoals) !== JSON.stringify(syncBase.wishGoals)) payload.wishGoals = wishGoals;
-            if (!syncBase || JSON.stringify(userProfile) !== JSON.stringify(syncBase.profile)) payload.profile = userProfile;
+            if (JSON.stringify(wishGoals) !== JSON.stringify(syncBase.wishGoals)) payload.wishGoals = wishGoals;
+            if (JSON.stringify(userProfile) !== JSON.stringify(syncBase.profile)) payload.profile = userProfile;
             tx.set(ref, payload, { merge: true });
             return { out, merged };
         });
+        if (!sameSession()) return;
         if (localRev !== startRev) {
             // edited again while saving: leave the baseline alone and save once more, which merges again
             saveQueued = true;
@@ -697,6 +727,7 @@ async function saveToCloudOnce() {
         updateLeaderboardEntry();
         syncSharedLibrary();
     } catch (e) {
+        if (!sameSession()) return;
         console.warn('save failed', e && e.code);
         setBadge('error', 'syncErr');
         showToastText(t('savePending'));
@@ -728,7 +759,11 @@ async function refreshFromCloud() {
         showToastText(t('syncRefreshed'));
     } catch (e) { /* stay quiet, the next save merges anyway */ }
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshFromCloud(); });
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (currentUser && !syncBase) retryLoadCloudData(); else refreshFromCloud();
+});
+window.addEventListener('online', () => { if (currentUser && !syncBase) retryLoadCloudData(); });
 window.addEventListener('online', () => { if (pendingSave && !saving && currentUser && db) { saveRetries = 0; persistData(); } });
 window.addEventListener('beforeunload', (e) => { if (pendingSave && currentUser) { e.preventDefault(); e.returnValue = ''; } });
 
@@ -1030,7 +1065,11 @@ function updateAuthUI() {
 }
 
 if (firebaseReady) {
+    let lastUid = null;
     auth.onAuthStateChanged(user => {
+        // another account without logging out first: nothing of the previous library may be saved into it
+        if (user && lastUid && lastUid !== user.uid) clearSessionData();
+        lastUid = user ? user.uid : null;
         currentUser = user;
         try {
             if (user && localStorage.getItem('rememberMe') !== '0') localStorage.setItem('bwSignedIn', '1');
@@ -1108,6 +1147,7 @@ initNavGroups();
 const form = $('addGameForm');
 form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (libraryBlocked()) return;      // what was typed stays in the form
     const price = parseFloat($('gamePrice').value);
     if (isNaN(price)) return;
     const currency = $('gameCurrency').value;
@@ -1825,6 +1865,7 @@ function renderSmartImportPreview() {
 }
 
 function commitSmartImport() {
+    if (libraryBlocked()) return;
     const rows = [...document.querySelectorAll('#smartImportPreviewBody tr')];
     const todayStr = todayLocal();
     let added = 0, skipped = 0, duplicates = 0;
@@ -1997,6 +2038,7 @@ function steamCleanName(n) {
 }
 
 async function loadSteamGames() {
+    if (libraryBlocked()) return;      // compared with an empty list, every game would look new
     const input = ($('steamProfileInput').value || '').trim();
     if (!input) { setSteamStatus('Paste the link to your Steam profile first.', true); return; }
     const btn = $('steamLoadBtn');
@@ -2202,7 +2244,7 @@ function updateSteamCommit() {
 
 function commitSteamImport() {
     const S = steamImport;
-    if (!S) return;
+    if (!S || libraryBlocked()) return;
     const ticked = new Set([...document.querySelectorAll('#steamImportResult .steam-cb:checked')].map(cb => Number(cb.dataset.appid)));
     let added = 0, skipped = 0, linked = 0;
     const newlyAdded = [];
@@ -2239,6 +2281,7 @@ function commitSteamImport() {
 }
 
 function submitBulkAdd() {
+    if (libraryBlocked()) return;
     const raw = $('bulkAddTextarea').value;
     const lines = raw.split('\n').map(l => l.trim()).filter(l => l.length > 0);
     const todayStr = todayLocal();
@@ -2493,6 +2536,7 @@ const goalForm = document.getElementById('addGoalForm');
 if (goalForm) {
     goalForm.addEventListener('submit', function (e) {
         e.preventDefault();
+        if (libraryBlocked()) return;
         const name = $('goalName').value.trim();
         const targetAmount = parseFloat($('goalTargetAmount').value);
         const currency = $('goalCurrency').value;
@@ -4029,6 +4073,7 @@ function downloadReceipt() {
 }
 
 function exportCSV() {
+    if (libraryBlocked()) return;
     const rows = [['Name', 'Source', 'Ownership', 'Date', 'Price', 'Currency', 'PriceCHF', 'Status']];
     games.forEach(g => rows.push([g.name, g.source || 'Steam', g.ownership || 'digital', g.date || '', hasPrice(g) ? g.price : '', g.currency, hasPrice(g) ? (Number(g.priceChf) || 0).toFixed(2) : '', g.status || '']));
     // a cell starting with = + - @ would be run as a formula by spreadsheet apps, so it gets a leading apostrophe
@@ -4090,7 +4135,7 @@ function applyTheme(theme, persist) {
 function toggleTheme() {
     const next = (document.documentElement.getAttribute('data-theme') === 'light') ? 'dark' : 'light';
     applyTheme(next, true);
-    if (currentUser) { userProfile.theme = next; writeUserDoc(); }
+    if (currentUser) { userProfile.theme = next; writeProfile(); }
 }
 // "/" jumps to the search box, like on most sites
 document.addEventListener('keydown', (e) => {
@@ -4164,10 +4209,16 @@ async function recheckVerification() {
 function goRegister() { showView('auth'); setAuthMode('register'); }
 function goLogin() { showView('auth'); setAuthMode('login'); }
 
-async function writeUserDoc() {
-    if (!(currentUser && db)) return;
-    try { await db.collection('users').doc(currentUser.uid).set({ games: games, profile: userProfile }, { merge: true }); syncSharedLibrary(); }
-    catch (e) { console.warn('writeUserDoc', e); }
+// Saves the profile only. The game list has one way to the cloud, persistData, which merges.
+async function writeProfile() {
+    if (!(currentUser && db && syncBase)) return false;
+    const profile = JSON.parse(JSON.stringify(userProfile));
+    try {
+        await db.collection('users').doc(currentUser.uid).set({ profile }, { merge: true });
+        if (syncBase) syncBase.profile = profile;
+        syncSharedLibrary();
+        return true;
+    } catch (e) { console.warn('writeProfile', e); return false; }
 }
 
 // default store and currency for new games (saved in the profile, so they follow the account)
@@ -4227,6 +4278,7 @@ function updateAccountMetaUI() {
     pf.addEventListener('submit', async function (e) {
         e.preventDefault();
         const msg = $('profileMsg'); msg.className = 'auth-msg';
+        if (libraryBlocked()) return;
         const newNick = $('profNickname').value.trim().slice(0, 32);
         const oldKey = ((userProfile && userProfile.nickname) || '').trim().toLowerCase();
         const newKey = newNick.toLowerCase();
@@ -4258,7 +4310,7 @@ function updateAccountMetaUI() {
         applyTheme(userProfile.theme, true);
         try {
             if (currentUser && currentUser.updateProfile) await currentUser.updateProfile({ displayName: userProfile.nickname });
-            await writeUserDoc();
+            if (!await writeProfile()) throw new Error('profile');
             // release the previous nickname record so the name can be used again
             if (db && currentUser && oldKey && newKey !== oldKey) {
                 try {
@@ -4278,6 +4330,7 @@ function updateAccountMetaUI() {
 })();
 
 function exportMyData() {
+    if (libraryBlocked()) return;      // an empty file would look like a backup
     const data = {
         app: 'Backlog Wallet',
         exportedAt: new Date().toISOString(),
@@ -4306,7 +4359,7 @@ function exportMyData() {
 async function handleImportFile(event) {
     const file = event.target.files && event.target.files[0];
     event.target.value = ''; // allow picking the same file again later
-    if (!file) return;
+    if (!file || libraryBlocked()) return;
     if (file.size > MAX_IMPORT_BYTES) { showToastText(t('importTooBig')); return; }
     let data;
     try {
@@ -4321,7 +4374,15 @@ async function handleImportFile(event) {
         return;
     }
 
-    const existingNames = new Set(games.map(g => (g.name || '').trim().toLowerCase()));
+    // A game is already here when its id is, or, without that, when the same title from the same store is.
+    // Games inside the file are not compared by title: a backup may hold one game bought twice.
+    const cleanId = (g) => (g && typeof g.id === 'string' && /^[\w-]{1,64}$/.test(g.id)) ? g.id : '';
+    const titleStore = (g) => String(g.name || '').trim().toLowerCase() + '|' + (PLATFORM_META[g.source] ? g.source : 'Steam');
+    const wholeGame = (g) => [titleStore(g), g.date, g.price, g.currency].join('|');
+    const fileIds = new Set(data.games.map(cleanId).filter(Boolean));
+    const usedIds = new Set(games.map(g => g.id));
+    const existing = new Set(games.filter(g => !fileIds.has(g.id)).map(titleStore));
+    const seenNoId = new Set();
     let added = 0, skipped = 0, duplicates = 0;
 
     data.games.forEach(g => {
@@ -4332,8 +4393,8 @@ async function handleImportFile(event) {
             const price = noPrice ? null : parseFloat(g.price);
             if (!noPrice && (isNaN(price) || price < 0 || isPriceTooHigh(price, (g.currency || 'EUR').toString().toUpperCase()))) { skipped++; return; }
             if (isSuspiciousGameName(name)) { skipped++; return; }
-            const nameKey = name.toLowerCase();
-            if (existingNames.has(nameKey)) { duplicates++; return; }
+            const id = cleanId(g);
+            if ((id && usedIds.has(id)) || existing.has(titleStore(g)) || (!id && seenNoId.has(wholeGame(g)))) { duplicates++; return; }
 
             let currency = (g.currency || 'EUR').toString().toUpperCase();
             if (!TOP_CURRENCIES.includes(currency)) currency = 'EUR';
@@ -4342,24 +4403,45 @@ async function handleImportFile(event) {
             const validStatuses = ['completed', 'not_completed', 'in_progress', 'endless', 'wont_play'];
             const status = validStatuses.includes(g.status) ? g.status : null;
             const date = (typeof g.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(g.date)) ? g.date : (g.date === '' ? '' : todayLocal());
-            const priceChf = noPrice ? 0 : price * (rates[currency] || 1);
+            // keep the value from the day it was bought, unless the file holds something out of proportion
+            const nowChf = noPrice ? 0 : price * (rates[currency] || 1), savedChf = Number(g.priceChf);
+            const priceChf = (savedChf > nowChf / 5 && savedChf < nowChf * 5) ? savedChf : nowChf;
 
             if (games.length >= MAX_GAMES) { skipped++; return; }
-            const entry = { name, price, currency, source, date, ownership, status, priceChf, id: newGameId() };
+            const entry = { name, price, currency, source, date, ownership, status, priceChf, id: id || newGameId() };
             if (Number.isInteger(g.steamAppId) && g.steamAppId > 0) entry.steamAppId = g.steamAppId;
             games.push(entry);
-            existingNames.add(nameKey);
+            usedIds.add(entry.id);
+            if (!id) seenNoId.add(wholeGame(g));
             added++;
         } catch (e) { skipped++; }
     });
 
-    if (added > 0) { renderTable(); persistData(); }
+    // savings goals are part of the backup too
+    const goalKey = (g) => [String(g.name || '').trim().toLowerCase(), Number(g.targetAmount), g.currency].join('|');
+    const haveGoals = new Set(wishGoals.map(goalKey));
+    let goalsAdded = 0;
+    (Array.isArray(data.wishGoals) ? data.wishGoals : []).slice(0, 200).forEach(g => {
+        if (!g || typeof g.name !== 'string') return;
+        const goal = { name: g.name.trim().slice(0, 100), targetAmount: Number(g.targetAmount), currency: String(g.currency || '').toUpperCase(), savedAmount: Math.max(0, Number(g.savedAmount) || 0) };
+        if (!goal.name || !isFinite(goal.targetAmount) || goal.targetAmount <= 0 || !isFinite(goal.savedAmount) || isSuspiciousGameName(goal.name)) return;
+        if (!getFullCurrencyList().includes(goal.currency)) goal.currency = 'EUR';
+        if (haveGoals.has(goalKey(goal))) return;
+        haveGoals.add(goalKey(goal));
+        wishGoals.push(goal);
+        goalsAdded++;
+    });
+
+    if (added > 0) renderTable();
+    if (goalsAdded > 0) renderGoals();
+    if (added > 0 || goalsAdded > 0) persistData();
     const msg = t('importResult').replace('{added}', added).replace('{skipped}', skipped).replace('{dup}', duplicates);
-    showToastText(msg);
+    showToastText(msg + (goalsAdded ? ` Savings goals restored: ${goalsAdded}.` : ''));
 }
 
 async function deleteMyAccount() {
     if (!currentUser) return;
+    if (libraryBlocked()) return;      // the backup saved before deleting would be empty
     if (!confirm(t('deleteAccountConfirm'))) return;
     // Firebase only lets a recently signed-in user delete the account; check before touching any data
     const lastSignIn = currentUser.metadata && currentUser.metadata.lastSignInTime ? Date.parse(currentUser.metadata.lastSignInTime) : 0;
@@ -4402,7 +4484,7 @@ function onPriceSort(v) {
 }
 
 async function updateLeaderboardEntry() {
-    if (!db || !currentUser) return;
+    if (!db || !currentUser || !syncBase) return;      // not loaded: neither the total nor the opt-in is known
     if (!rankingOptIn) {
         // not opted in: make sure no entry exists (once per session is enough)
         if (!rankingCleaned) {
@@ -5074,6 +5156,7 @@ function renderStoredSummary() {
 
 async function toggleRanking(enabled) {
     if (!db || !currentUser) return;
+    if (libraryBlocked()) { updateRankingUI(); return; }
     try {
         await db.collection('users').doc(currentUser.uid).set({ rankingOptIn: enabled }, { merge: true });
         rankingOptIn = enabled;
@@ -5115,7 +5198,7 @@ function sharedPayloadFrom(nickname, list) {
     };
 }
 async function syncSharedLibrary(force) {
-    if (!db || !currentUser || !publicShareEnabled) return;
+    if (!db || !currentUser || !syncBase || !publicShareEnabled) return;
     const payload = sharedPayloadFrom(userProfile && userProfile.nickname, games);
     const sig = JSON.stringify(payload);
     if (!force && sig === lastSharedSig) return;
@@ -5128,6 +5211,7 @@ async function syncSharedLibrary(force) {
 
 async function togglePublicShare(enabled) {
     if (!db || !currentUser) return;
+    if (libraryBlocked()) { updatePublicShareUI(); return; }
     try {
         await db.collection('users').doc(currentUser.uid).set({ publicShare: enabled }, { merge: true });
         publicShareEnabled = enabled;
