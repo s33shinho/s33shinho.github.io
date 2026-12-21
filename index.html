@@ -63,7 +63,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 
-    <link rel="stylesheet" href="styles.css?v=126">
+    <link rel="stylesheet" href="styles.css?v=127">
 </head>
 <body class="auth-pending">
     <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -79,6 +79,7 @@
             <i class="fa-solid fa-user"></i>
             <span id="userChipText"></span>
         </div>
+        <button class="hamburger tb-r" id="backToTopBtn" type="button" hidden onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
         <button class="tb-login tb-r" id="loginBtn" type="button" onclick="goLogin()">Log in</button>
         <button class="hamburger tb-r tb-desktop" id="themeToggleBtn" aria-label="Switch light or dark theme" onclick="toggleTheme()" data-i18n-title="themeToggleTitle" title="Switch light / dark theme"><i class="fa-solid fa-moon"></i></button>
         <button class="hamburger tb-r tb-desktop" id="quickLogoutBtn" aria-label="Log out" style="display:none;width:auto;padding:0 12px;" onclick="doLogout()" data-i18n-title="logoutBtn" title="Log out">
@@ -248,7 +249,7 @@
                                     <span class="story-eyebrow">Backlog</span>
                                     <div class="story-pct" id="storyPct">45%</div>
                                     <h3>of what you spent sits in games you never finished.</h3>
-                                    <p>In this example that is <b id="storyDead">393.16 EUR</b> in games with no status, or marked Will play or Won't play.</p>
+                                    <p>In this example that is <b id="storyDead">393.16 EUR</b> in games with no status or marked Will play.</p>
                                 </div>
                                 <div class="story-tiles" id="storyTiles"></div>
                             </div>
@@ -569,10 +570,10 @@
                     </label>
                     <div class="search-box">
                         <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="search" id="searchInput" aria-label="Search games" oninput="renderTable()" data-i18n-ph="searchPh" placeholder="Search games...">
+                        <input type="search" id="searchInput" aria-label="Search games" oninput="onListSearch()" data-i18n-ph="searchPh" placeholder="Search games...">
                         <span class="search-shortcut-hint">/</span>
                     </div>
-                    <select id="sourceFilter" aria-label="Filter by platform" onchange="renderTable()" style="width:auto; min-width:140px;">
+                    <select id="sourceFilter" aria-label="Filter by platform" onchange="renderList()" style="width:auto; min-width:140px;">
                         <option value="all" data-i18n-opt="filterAllSources">All sources</option>
                         <option value="Steam" data-i18n-opt="steam">Steam</option>
                         <option value="PlayStation">PlayStation</option>
@@ -582,7 +583,7 @@
                         <option value="Epic Games">Epic Games</option>
                         <option value="Kluczykarnia" data-i18n-opt="keyStore">Key store</option>
                     </select>
-                    <select id="ownershipFilter" aria-label="Filter by format" onchange="renderTable()" style="width:auto; min-width:140px;">
+                    <select id="ownershipFilter" aria-label="Filter by format" onchange="renderList()" style="width:auto; min-width:140px;">
                         <option value="all" data-i18n-opt="filterAllOwnership">All formats</option>
                         <option value="digital" data-i18n-opt="ownDigital">Digital</option>
                         <option value="physical" data-i18n-opt="ownPhysical">Physical</option>
@@ -604,19 +605,19 @@
                     <div id="advFiltersPanel" style="display:none; margin-top:10px; flex-wrap:wrap; gap:10px; align-items:flex-end;">
                         <div class="input-group" style="width:auto; min-width:110px;">
                             <label for="priceMinFilter" id="priceMinFilterLbl" data-i18n="priceMin">Price from</label>
-                            <input type="number" id="priceMinFilter" step="0.01" min="0" oninput="renderTable()" style="width:110px;">
+                            <input type="number" id="priceMinFilter" step="0.01" min="0" oninput="onListSearch()" style="width:110px;">
                         </div>
                         <div class="input-group" style="width:auto; min-width:110px;">
                             <label for="priceMaxFilter" id="priceMaxFilterLbl" data-i18n="priceMax">Price to</label>
-                            <input type="number" id="priceMaxFilter" step="0.01" min="0" oninput="renderTable()" style="width:110px;">
+                            <input type="number" id="priceMaxFilter" step="0.01" min="0" oninput="onListSearch()" style="width:110px;">
                         </div>
                         <div class="input-group" style="width:auto; min-width:150px;">
                             <label for="dateFromFilter" data-i18n="dateFrom">Date from</label>
-                            <input type="date" id="dateFromFilter" onchange="renderTable()">
+                            <input type="date" id="dateFromFilter" onchange="renderList()">
                         </div>
                         <div class="input-group" style="width:auto; min-width:150px;">
                             <label for="dateToFilter" data-i18n="dateTo">Date to</label>
-                            <input type="date" id="dateToFilter" onchange="renderTable()">
+                            <input type="date" id="dateToFilter" onchange="renderList()">
                         </div>
                         <button type="button" class="btn-tool" style="width:auto;" onclick="resetAdvancedFilters()"><span data-i18n="resetFilters">Clear filters</span></button>
                     </div>
@@ -1340,13 +1341,9 @@
     </div>
     <div class="footer-meta">
         <span class="footer-note" data-i18n="footerNote">Built by one person, updated when I get to it.</span>
-        <span class="footer-build">v1.9.9, build 2026-12-21 21:53 UTC+1</span>
+        <span class="footer-build">v1.9.9, build 2026-12-21 22:14 UTC+1</span>
     </div>
 </footer>
-
-<button id="backToTopBtn" class="hamburger" style="position:fixed;bottom:20px;right:20px;display:none;z-index:150;" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top" title="Back to top">
-    <i class="fa-solid fa-arrow-up"></i>
-</button>
 
 </main>
 
@@ -1393,7 +1390,7 @@
         <button type="button" class="btn-primary" id="cookieAcceptBtn" onclick="dismissStorageNotice()"></button>
     </div>
 
-    <script src="app.js?v=126" defer></script>
+    <script src="app.js?v=127" defer></script>
     <script>
         // PWA: register the service worker. It blocks nothing if it fails
         // (e.g. an older browser) - the app works normally, just without offline mode.
