@@ -31,7 +31,7 @@ const translations = {
         feat2T: "Spending",
         feat2D: "Totals per month and per year, charts, savings goals and a summary of your year.",
         feat3T: "Currencies",
-        feat3D: "Prices stay as you paid them. Totals can be shown in any of 20+ currencies using live rates.",
+        feat3D: "Prices stay as you paid them. Totals can be shown in any of 20+ currencies.",
         feat4T: "Sync",
         feat4D: "Your library lives in your account, so it is the same on your phone and your computer.",
         privHead: "Privacy",
@@ -52,7 +52,7 @@ heroFact4: "Steam, PlayStation, Xbox, Nintendo, GOG, Epic, key stores, physical 
         saveProfileBtn: "Save changes",
         profileSaved: "Your changes have been saved.",
         accDataHead: "Your data & privacy (GDPR)",
-regConsentPre: "I am at least 16 years old and I accept the", regConsentAnd: "and the", authErrConsent: "Please confirm that you are at least 16 and accept the Terms and the Privacy Policy.", accRankHead: "Public ranking", accRankNote: "Optional. If you join, your nickname, the total value of your library (in EUR) and the number of games are shown to everyone on the Ranking page. Leave it off and nothing about you is listed.", accRankEnable: "Show me in the ranking", rankOnMsg: "You are now listed in the ranking.", rankOffMsg: "You are no longer listed in the ranking.", clearLocalConfirm: "This removes the library, goals and settings stored in this browser, including a guest library that is not saved to an account. Data in your account is not touched. Continue?", accStoredHead: "What we store about you", accStoredNote: "That is all of it. There is no tracking and no advertising profile; visits are only counted anonymously. Your password is kept by Firebase Authentication as a hash and is not visible to us.", stEmail: "E-mail", stNick: "Nickname", stRegistered: "Registered", stGames: "Games in your library", stGoals: "Savings goals", stRanking: "Public ranking", stShare: "Public link to your library", stTerms: "Terms accepted", stOn: "On", stOff: "Off", stEarlier: "Before 12 Nov 2026", regPassHint: "Use at least 8 characters. A short phrase is easier to remember than a random word.", accShareHead: "Share your library", accShareNote: "Turn this on to get a public, read-only link. Anyone with the link sees your nickname and your games with their store, purchase date and status. Prices, the value of your library and your e-mail are not shown.", accShareEnable: "Share publicly", copyLinkBtn: "Copy link", shareEnabledMsg: "Your library is now shared publicly.", shareDisabledMsg: "Sharing disabled.", linkCopiedMsg: "Link copied to clipboard.",         accDataNote: "You are in control of your data. Export a full copy at any time, or permanently delete your account and everything stored with it.",
+regConsentPre: "I am at least 16 years old and I accept the", regConsentAnd: "and the", authErrConsent: "Please confirm that you are at least 16 and accept the Terms and the Privacy Policy.", accRankHead: "Public ranking", accRankNote: "Optional. If you join, your nickname, the total value of your library (in EUR) and the number of games are shown to other signed-in players on the Ranking page. Leave it off and nothing about you is listed.", accRankEnable: "Show me in the ranking", rankOnMsg: "You are now listed in the ranking.", rankOffMsg: "You are no longer listed in the ranking.", clearLocalConfirm: "This removes everything this site has saved in this browser (settings, dismissed hints, the offline copy of your library) and signs you out. The library in your account is not touched. Continue?", accStoredHead: "What we store about you", accStoredNote: "That is all of it. There is no tracking and no advertising profile; visits are only counted anonymously. Your password is kept by Firebase Authentication as a hash and is not visible to us.", stEmail: "E-mail", stNick: "Nickname", stRegistered: "Registered", stGames: "Games in your library", stGoals: "Savings goals", stRanking: "Public ranking", stShare: "Public link to your library", stTerms: "Terms accepted", stOn: "On", stOff: "Off", stEarlier: "Before 12 Nov 2026", regPassHint: "Use at least 8 characters. A short phrase is easier to remember than a random word.", accShareHead: "Share your library", accShareNote: "Turn this on to get a public, read-only link. Anyone with the link sees your nickname and your games with their store, purchase date and status. Prices, the value of your library and your e-mail are not shown.", accShareEnable: "Share publicly", copyLinkBtn: "Copy link", shareEnabledMsg: "Your library is now shared publicly.", shareDisabledMsg: "Sharing disabled.", linkCopiedMsg: "Link copied to clipboard.",         accDataNote: "You are in control of your data. Export a full copy at any time, or permanently delete your account and everything stored with it.",
         exportDataBtn: "Export my data (JSON)",
         deleteAccountBtn: "Delete account and all data",
         deleteAccountConfirm: "This will permanently delete your account and your entire library. This cannot be undone. Continue?",
@@ -71,11 +71,11 @@ regConsentPre: "I am at least 16 years old and I accept the", regConsentAnd: "an
 fldStatus: "Completion status (optional)", statusNone: "- not set -", statusCompleted: "Completed", statusNotCompleted: "Will play", statusInProgress: "In progress", statusToggleHint: "click to change", statusEndless: "Endless game", statusWontPlay: "Won't play",         addFormShow: "Add a game", addFormHide: "Close the form",
         myLibrary: "Your library", colPlatform: "Platform", colOrigPrice: "Original price", colChfPrice: "CHF value", totalValue: "Library value",
         statTotalGames: "Games total", statUnplayed: "Not played through", statSpentThisMonth: "Spent this month", statThisYear: "This year",
-        chartsTitle: "Statistics", chartOptPurchases: "Purchases over time", chartOptCumulative: "Total games over time", chartOptCumSpend: "Total spent over time", chartCumSpendTitle: "Total spent over time ({cur})", chartOptSources: "Sources",
+        chartsTitle: "Statistics", chartOptPurchases: "Purchases over time", chartOptSpend: "Spending over time", chartSpendTitle: "Spent per {gran} ({cur})", chartOptCumulative: "Total games over time", chartOptCumSpend: "Total spent over time", chartCumSpendTitle: "Total spent over time ({cur})", chartOptSources: "Sources",
         granMonth: "Month", granQuarter: "Quarter", granYear: "Year",
         chartCumulative: "Total games owned", chartSources: "Where you bought your games",
         steam: "Steam", keyStore: "Key store", noResults: "Nothing matches those filters.",
-        liveRates: "Live", offlineRates: "Offline", suspiciousName: "That title looks made up. Fix it and try again.", priceTooHigh: "That price looks too high (the limit is about 2000 CHF). Check it and try again.", navYearReview: "Year in Review", yrTotalSpent: "Spent this year", yrGamesLabel: "Games bought", yrPlatformLabel: "Most games from", yrMonthLabel: "Most active month", yrMostExpensive: "Priciest purchase", yrDownloadBtn: "Download as image", yrEmpty: "No games this year.", navRanking: "Ranking", rankingTitle: "Library value ranking", rankingColRank: "Rank", rankingColNickname: "Player", rankingColValue: "Value (EUR)", rankingYou: "You", rankingNote: "Each entry is worked out from the library on that account when it is saved. This is a ranking for fun, and entries that look fake can be removed.", anonNickname: "Player", fldOwnership: "Ownership", ownDigital: "Digital", ownPhysical: "Physical", filterAllOwnership: "All formats", chartOptOwnership: "Digital vs physical", bulkBarSelected: "Selected: {n}", bulkSetOwnershipLabel: "Set format:", bulkSetSourceLabel: "Set source:", bulkSetStatusLabel: "Set status:", bulkClearStatus: "Clear status (unset)", bulkNoChange: "— no change —", bulkApplyBtn: "Apply", bulkClearBtn: "Deselect all", bulkSelectAllBtn: "Select all", bulkNoSelection: "No games selected.", bulkApplied: "Updated {n} games.", navGoals: "Savings goals", goalsDesc: "Save up for games you want and track your progress.", goalName: "Game title", goalTargetAmount: "Target amount", goalSavedAmount: "Saved so far", goalAddBtn: "Add goal", goalEmpty: "You don't have any savings goals yet.", goalRemaining: "Remaining", goalReached: "Goal reached!", goalDeleteConfirm: "Delete this goal?", goalUpdateSaved: "Update", navShelf: "Virtual shelf", shelfDesc: "Your library as boxes on a shelf, coloured by the store you bought each game in.", shelfEmpty: "Nothing on the shelf yet. Games you add on the Home page show up here as boxes.",
+        liveRates: "Live", offlineRates: "Saved rates", suspiciousName: "That title can't be added. Check it and try again.", priceTooHigh: "That price looks too high (the limit is about 2000 CHF). Check it and try again.", navYearReview: "Year in Review", yrTotalSpent: "Total spent", yrGamesLabel: "Games bought", yrPlatformLabel: "Most games from", yrMonthLabel: "Most active month", yrMostExpensive: "Priciest purchase", yrDownloadBtn: "Download as image", yrEmpty: "No games bought in this period.", navRanking: "Ranking", rankingTitle: "Library value ranking", rankingColRank: "Rank", rankingColNickname: "Player", rankingColValue: "Value (EUR)", rankingColGames: "Games", rankingYou: "You", rankingNote: "Each entry is worked out from the library on that account when it is saved. This is a ranking for fun, and entries that look fake can be removed.", anonNickname: "Player", fldOwnership: "Ownership", ownDigital: "Digital", ownPhysical: "Physical", filterAllOwnership: "All formats", chartOptOwnership: "Digital vs physical", bulkBarSelected: "Selected: {n}", bulkSetOwnershipLabel: "Set format:", bulkSetSourceLabel: "Set source:", bulkSetStatusLabel: "Set status:", bulkClearStatus: "Clear status (unset)", bulkNoChange: "— no change —", bulkApplyBtn: "Apply", bulkClearBtn: "Deselect all", bulkSelectAllBtn: "Select all", bulkNoSelection: "No games selected.", bulkApplied: "Updated {n} games.", navGoals: "Savings goals", goalsDesc: "Save up for games you want and track your progress.", goalName: "Game title", goalTargetAmount: "Target amount", goalSavedAmount: "Saved so far", goalAddBtn: "Add goal", goalEmpty: "You don't have any savings goals yet.", goalRemaining: "Remaining", goalReached: "Goal reached!", goalDeleteConfirm: "Delete this goal?", goalUpdateSaved: "Update", navShelf: "Virtual shelf", shelfDesc: "Your library as boxes on a shelf, coloured by store. Games from key stores look like Steam boxes.", shelfEmpty: "Nothing on the shelf yet. Games you add on the Home page show up here as boxes.",
         searchPh: "Search games...", exportCsv: "Export CSV",
         tabLogin: "Log in", tabRegister: "Create account", tabReset: "Reset password",
         email: "E-mail", password: "Password", loginBtn: "Log in", registerBtn: "Create account", resetBtn: "Send reset link", logoutBtn: "Log out",
@@ -85,18 +85,18 @@ fldStatus: "Completion status (optional)", statusNone: "- not set -", statusComp
         
         registerCheckEmail: "Account created. Confirm your e-mail (check spam too) and you are in.", verifyGateTitle: "Confirm your email address", verifyGateBody: "We've sent a confirmation link to your email. Click it, then come back here and check again.", resendVerifyBtn: "Resend email", recheckVerifyBtn: "Check again", verifyEmailSent: "Sent again.", verifyStillNotVerified: "Not confirmed yet. Check your inbox and spam folder.", verifyNowVerified: "Confirmed, thanks.",
         loginOk: "Logged in.", logoutOk: "Logged out.",
-        authErrInvalid: "Wrong e-mail or password.", authErrInUse: "This e-mail is already registered.", authErrWeak: "Password must be at least 8 characters.", authErrNoUser: "No account found with this e-mail.", authErrGeneric: "Something went wrong, try again.", authErrEmailOnly: "Log in with the e-mail address you registered with.", accRegisteredSince: "Registered", importDataBtn: "Import data (JSON)", importDataNote: "Import a JSON file previously downloaded with \"Download my data\" (e.g. from another account or as a backup restore). Games are added to your current library. Games with a name that is already there are skipped.", importInvalidFile: "That file can't be read. Choose a JSON file downloaded with \"Download my data\".", importResult: "Games imported: {added} (invalid lines skipped: {skipped}, duplicates: {dup}).", importTooBig: "That file is too large to import (limit 2 MB).", libraryFull: "Library limit reached (3000 games).", banGateTitle: "This account has been suspended", banGateReasonLabel: "Reason", banGateNoReason: "The administrator did not provide a reason.", banGatePermanent: "This is a permanent suspension.", banGateUntilPrefix: "Suspended If you believe this is a mistake, please get in touch through Feedback & contact (linked in the footer).", banGateBackBtn: "Back to home page", authErrTooFast: "That was filled in too quickly. Try again in a moment.", authErrTooSoon: "Too many sign-ups in a short time. Try again in a minute.", healthLabel: "Backlog health", healthGradeExemplary: "Exemplary backlog", healthGradeGood: "In good shape", healthGradeAverage: "Average", healthGradeGrowing: "Growing debt", healthGradeOverwhelmed: "Backlog took over", healthGradeUnknown: "Unknown", healthMsgExemplary: "You're keeping up with your games. Nicely done.", healthMsgGood: "Your backlog is under control, keep it up.", healthMsgAverage: "A few games have piled up, but that's normal.", healthMsgGrowing: "Your backlog is growing faster than you're clearing it.", healthMsgOverwhelmed: "Maybe it's time to buy less and play more?", healthNoStatusMsg: "Set a status (Completed/Will play) on your games to see your score.", healthEmptyMsg: "Add your first game to see your score.", sideStoreTitle: "Where you spent", sideCostTitle: "What it cost you", sideHabitsTitle: "Your buying habits", chartOptYoy: "Spending, year over year", chartYoyTitle: "Spent so far in each year ({cur})", chartDownloadPng: "Download PNG", yrAllTime: "All time", yrTotalSpentAll: "Spent in total", yrWrappedIntroAll: "Your whole library", yrWrappedOutroAll: "That was your whole library so far. Keep going.", sideInfoTitle: "Your library in numbers", sideEmpty: "Nothing to show yet.", 
+        authErrInvalid: "Wrong e-mail or password.", authErrInUse: "This e-mail is already registered.", authErrWeak: "Password must be at least 8 characters.", authErrNoUser: "No account found with this e-mail.", authErrGeneric: "Something went wrong, try again.", authErrTooMany: "Too many attempts. Wait a few minutes and try again.", authErrNetwork: "Could not connect. Check your internet connection and try again.", authErrCurrentPass: "The current password is wrong.", authErrNickname: "That nickname can't be used. Try another one, without a slash.", authErrEmailBad: "That doesn't look like an e-mail address.", authErrEmailOnly: "Log in with the e-mail address you registered with.", accRegisteredSince: "Registered", importDataBtn: "Import data (JSON)", importDataNote: "Import a JSON file saved with \"Export my data\", for example a backup or a copy from another account. Its games and savings goals are added to your current library. A game you already have from the same store is skipped.", importInvalidFile: "That file can't be read. Choose a JSON file saved with \"Export my data\".", importResult: "Games imported: {added} (invalid lines skipped: {skipped}, duplicates: {dup}).", importTooBig: "That file is too large to import (limit 2 MB).", libraryFull: "Library limit reached (3000 games).", banGateTitle: "This account has been suspended", banGateReasonLabel: "Reason", banGateNoReason: "The administrator did not provide a reason.", banGatePermanent: "This is a permanent suspension.", banGateUntilPrefix: "Suspended until", banGateContact: "If you believe this is a mistake, please get in touch through Feedback & contact (linked in the footer).", banGateBackBtn: "Back to home page", authErrTooFast: "That was filled in too quickly. Try again in a moment.", authErrTooSoon: "Too many sign-ups in a short time. Try again in a minute.", healthLabel: "Backlog health", healthGradeExemplary: "Exemplary backlog", healthGradeGood: "In good shape", healthGradeAverage: "Average", healthGradeGrowing: "Growing debt", healthGradeOverwhelmed: "Backlog took over", healthGradeUnknown: "Unknown", healthMsgExemplary: "You're keeping up with your games. Nicely done.", healthMsgGood: "Your backlog is under control, keep it up.", healthMsgAverage: "A few games have piled up, but that's normal.", healthMsgGrowing: "Your backlog is growing faster than you're clearing it.", healthMsgOverwhelmed: "Maybe it's time to buy less and play more?", healthNoStatusMsg: "Set a status (Completed/Will play) on your games to see your score.", healthEmptyMsg: "Add your first game to see your score.", sideStoreTitle: "Where you spent", sideCostTitle: "What it cost you", sideHabitsTitle: "Your buying habits", chartOptYoy: "Spending, year over year", chartYoyTitle: "Spent so far in each year ({cur})", chartDownloadPng: "Download PNG", yrAllTime: "All time", yrTotalSpentAll: "Spent in total", yrWrappedIntroAll: "Your whole library", yrWrappedOutroAll: "That was your whole library so far. Keep going.", sideInfoTitle: "Your library in numbers", sideEmpty: "Nothing to show yet.", 
         firebaseNotConfigured: "Firebase is not configured. Paste your config in the file (FIREBASE CONFIG section).",
         syncCloud: "Cloud", syncSyncing: "Syncing...", syncErr: "Sync error", retryBtn: "Retry", libraryLoadError: "Couldn't load your library. Your games are safe in your account. Check your connection and try again.",
         savedCloud: "Saved", itemDeleted: "Item deleted", itemsDeleted: "{n} games deleted", bulkDeleteBtn: "Delete selected", savePending: "Not saved yet. Will retry automatically.", syncMerged: "Merged changes from your other device", syncRefreshed: "Updated from your other device", syncRestored: "Restored unsaved changes from this device", navFeedback: "Feedback & contact", feedbackDesc: "Got an idea for improving Backlog Wallet? Send it here.", feedbackSubject: "Subject", feedbackMessage: "Message", feedbackSend: "Send", feedbackSending: "Sending...", feedbackOk: "Thanks! Your message was sent.", feedbackFail: "Could not send the message. Please try again later.", feedbackWait: "Please wait a moment before sending another message.", feedbackNote: "Messages are delivered by email through Web3Forms. Please don't include sensitive personal data.", undoBtn: "Undo", smartImportHint: "Photograph a receipt, pick a screenshot (your Steam purchase history, for example) or paste the text. You check every row before anything is added. Pictures are read on your device and never uploaded.", smartImportParseBtn: "Find purchases", smartImportPreviewNote: "Check each row and untick anything that isn't a game. Wallet top-ups and refunds are already unticked. Every field can be edited.", smartImportCommitBtn: "Add checked games", smartImportFlag: "Probably not a game (a top-up, total or bag)", onThisDayLabel: "On this day", onThisDayText: "{years} today, you bought {name}", onThisDayExtra: " (and {n} more)", yrHeatmapHeading: "Purchase activity", yrHeatmapLess: "Less", yrHeatmapMore: "More", yrWrappedBtn: "View as Wrapped", yrWrappedIntro: "Your year in games", yrWrappedOutro: "That was {year}. See you next year.", yrFirstGame: "First game bought", yrHeatmapDayCount: "{date}: {count} bought", yrHeatmapDayNone: "{date}: nothing bought",
-        emptyLib: "No games yet. Add the first one with the form above.", bulkAddHint: "One game per line: Title;Price;Currency;Source;Date (YYYY-MM-DD). Only the title and price are required.", bulkAddSubmit: "Add all", bulkAddResult: "Games added: {added} (skipped invalid lines: {skipped})", bulkAddNone: "No valid entries found to add.", hideList: "Hide list", showList: "Show list", expandList: "Expand list", collapseList: "Collapse list", filterAllSources: "All sources", navRates: "Exchange rates", ratesColCurrency: "Currency", ratesColRate: "Rate per 1 EUR", ratesBaseNote: "All rates are shown relative to 1 EUR (base currency).", ratesUpdated: "Updated", changePasswordBtn: "Change password", currentPassword: "Current password", newPassword: "New password", newPasswordConfirm: "Confirm new password", changePasswordSubmit: "Change password", passwordMismatch: "The passwords do not match.", passwordChanged: "Password updated.",
+        emptyLib: "No games yet. Add the first one with the form above.", bulkAddHint: "One game per line: Title;Price;Currency;Source;Date (YYYY-MM-DD). Only the title and price are required: without the rest, your default currency and store are used and the date stays empty.", bulkAddSubmit: "Add all", bulkAddResult: "Games added: {added} (skipped invalid lines: {skipped})", bulkAddNone: "No valid entries found to add.", hideList: "Hide list", showList: "Show list", expandList: "Expand list", collapseList: "Collapse list", filterAllSources: "All sources", navRates: "Exchange rates", ratesColCurrency: "Currency", ratesColRate: "Rate per 1 EUR", ratesBaseNote: "All rates are shown relative to 1 EUR (base currency).", ratesUpdated: "Updated", changePasswordBtn: "Change password", currentPassword: "Current password", newPassword: "New password", newPasswordConfirm: "Confirm new password", changePasswordSubmit: "Change password", passwordMismatch: "The passwords do not match.", passwordChanged: "Password updated.",
         confirmDuplicate: "A game with this name is already in your library. Add it again anyway?", advFiltersToggle: "Advanced filters", priceMin: "Price from", priceMax: "Price to", dateFrom: "Date from", dateTo: "Date to", resetFilters: "Clear filters", bulkAddResultDup: "Games added: {added} (invalid lines: {skipped}, duplicates: {dup})", bulkAddAllDup: "All pasted games ({dup}) are already in your library, so nothing was added.", navAchievements: "Achievements", achievementsDesc: "Unlock badges as you grow your game library.", achFirstGameT: "First Step", achFirstGameD: "Add your first game to the library.", achCollectorT: "Collector", achCollectorD: "Own {target} games in your library.", achDiversityT: "Multi-Platform", achDiversityD: "Own games from {target} different platforms.", achFinisherT: "Finisher", achFinisherD: "Complete {target} games from your library.", achPhysicalT: "Box Collector", achPhysicalD: "Own {target} physical games.", achInvestorT: "Big Investor", achInvestorD: "Reach a library value of {target}.", achDreamT: "Dream Fulfilled", achDreamD: "Reach at least one savings goal.", achCurrenciesT: "Multi-Currency", achCurrenciesD: "Buy games in {target} different currencies.", achVeteranT: "Collection Veteran", achVeteranD: "Keep your library going for {target}.", achBalancedT: "Balanced Collection", achBalancedD: "Own both digital and physical games in your library.", navRoulette: "What to play?", rouletteDesc: "Can't decide what to play tonight? Roll the dice on your backlog.", rouletteBtn: "Pick a game", rouletteRerollBtn: "Pick another", rouletteEmptyLib: "No games to pick from yet. Add a few first.", rouletteAllDone: "No games are marked Will play. Give some games that status and there will be something to pick from.", roulettePlatformAll: "All sources", navSectionLibrary: "Your library", navSectionTools: "More",
         navTerms: "Terms & Conditions", navPrivacy: "Privacy Policy", rememberMe: "Remember me", cookieConsentText: "No tracking or ad cookies. Your login and settings are kept in this browser.", cookieAcceptBtn: "OK",
-        faqHtml: "<h3>Is it free?</h3><p>Yes. It is a hobby project. You need an account to use it, and the account is free.</p><h3>Can I import my Steam purchases?</h3><p>Two ways. Import from Steam reads the games on your Steam account (the profile and its game details must be public), but Steam does not share purchase dates or prices, so you add those yourself. Smart import lets you paste your Steam purchase history (or any order list) and picks out titles, prices and dates. Either way you review the result before anything is added.</p><h3>I buy in different currencies. Does that work?</h3><p>Yes. Each game keeps the price and currency you paid in. Totals are converted with live rates from open.er-api.com, and if that service is down the app falls back to saved rates.</p><h3>Where is my data stored?</h3><p>In Firebase (Google Cloud), behind access rules, so only your account can read your library. You can download everything as JSON at any time.</p><h3>What happens if I delete my account?</h3><p>Everything is removed. The app downloads a backup of your data first, so you can import it again later if you change your mind.</p><h3>Can I switch between light and dark?</h3><p>Yes, with the moon/sun button at the top. You can also set your nickname and preferred currency in your account.</p><h3>Can I cheat the ranking?</h3><p>Not easily, but it is not impossible either. Your entry is worked out from your own library in your browser, and obviously broken values are rejected, but a determined person could still fake one. It is a ranking for fun, and entries that look fake can be removed.</p><h3>I found a bug or have an idea.</h3><p>Use Feedback &amp; contact in the footer. The e-mail address is on that page too.</p>",
+        faqHtml: "<h3>Is it free?</h3><p>Yes. It is a hobby project. You need an account to use it, and the account is free.</p><h3>Can I import my Steam purchases?</h3><p>Two ways. Import from Steam reads the games on your Steam account (the profile and its game details must be public), but Steam does not share purchase dates or prices, so you add those yourself. Smart import lets you paste your Steam purchase history (or any order list) and picks out titles, prices and dates. Either way you review the result before anything is added.</p><h3>I buy in different currencies. Does that work?</h3><p>Yes. Each game keeps the price and currency you paid in. A price in another currency is converted at the rate from the day you add the game, and totals can be shown in more than 20 currencies. Rates come from open.er-api.com, and if that service is down the app uses saved rates.</p><h3>Where is my data stored?</h3><p>In Firebase (Google Cloud), behind access rules, so other users cannot read your library unless you share it. The site administrator can see it for support and abuse handling. You can download everything as JSON at any time.</p><h3>What happens if I delete my account?</h3><p>Everything is removed. The app downloads a backup of your data first, so you can import it again later if you change your mind.</p><h3>Can I switch between light and dark?</h3><p>Yes, with the moon/sun button at the top, or in the account menu on a phone. You can also set your nickname and preferred currency in your account.</p><h3>Can I cheat the ranking?</h3><p>Not easily, but it is not impossible either. Your entry is worked out from your own library in your browser, and obviously broken values are rejected, but a determined person could still fake one. It is a ranking for fun, and entries that look fake can be removed.</p><h3>I found a bug or have an idea.</h3><p>Use Feedback &amp; contact in the footer. The e-mail address is on that page too.</p>",
         yrYearLabel: "Year", yrCompareLabel: "Compare with", yrCompareNone: "— no comparison —", yrAllYearsBtn: "All years", yrCompareHeading: "Year comparison", yrAllYearsHeading: "Spending year by year", yrAvgPrice: "Average game price", yrCompletedLabel: "Completed games", yrVsTitle: "{a} compared with {b}",
         donateHtml: "<p>Backlog Wallet is free and has no ads. I build it in my spare time, and if it is useful to you, you can buy me a coffee.</p><p><a class='donate-link' href='https://buymeacoffee.com/backlogwallet' target='_blank' rel='noopener'>Buy Me a Coffee</a></p><p>Thank you.</p>",
         termsHtml: "<p><em>Last updated: 16 November 2026</em></p><h3>1. General</h3><p>These Terms govern the use of Backlog Wallet (the \"App\"). By creating an account or using the App you accept them. How we handle personal data is described in the <a href='#' onclick=\"showView('privacy'); return false;\">Privacy Policy</a>.</p><h3>2. The service</h3><p>The App is a free tool for personal tracking of video game purchases, built and run by an individual as a hobby project. It is not affiliated with, endorsed by or connected to Valve Corporation, Steam or any other store or platform named in it; those names are used only to describe where you bought a game.</p><h3>3. Who can use it</h3><p>You must be at least 16 years old to create an account. An account is required to use the App.</p><h3>4. Your account</h3><p>Give a working e-mail address and keep your password confidential; you are responsible for activity under your account. One person, one account. You can delete your account and data yourself at any time in \"Your account\".</p><h3>5. Nicknames and shared content</h3><p>Your nickname can be shown publicly if you join the ranking or share your library. Do not use a nickname or enter content that is unlawful, offensive, misleading, impersonates someone else or contains other people's personal data. We may change or remove such content.</p><h3>6. Acceptable use</h3><ul><li>No unlawful use.</li><li>No attempts to compromise the security of the App or its infrastructure, to scrape it at scale, to overload it or to manipulate the ranking.</li><li>You are responsible for the data you enter.</li></ul><h3>7. Suspension and termination</h3><p>We may suspend or delete an account that breaks these Terms or harms the App or other users, normally after notifying you at your e-mail address unless that is not possible or appropriate. You may stop using the App and delete your account at any time.</p><h3>8. Availability and changes to the App</h3><p>The App is provided as a hobby project without a guaranteed level of availability. Features may change or be removed, or the service may be discontinued; we will try to announce this in advance and you can export your data at any time.</p><h3>9. Third-party services and donations</h3><p>Currency rates and some other parts of the App come from third parties and may be inaccurate or unavailable. Donations through Buy Me a Coffee are voluntary, are handled by that service and give no additional rights or features.</p><h3>10. Ownership</h3><p>The App's design and code belong to its author. Your data remains yours; you allow us to store and process it only to run the App for you.</p><h3>11. Liability</h3><p>The App is provided \"as is\". To the extent the law allows, we are not liable for data loss or for indirect losses. Nothing in these Terms limits liability that cannot be limited by law, such as liability for intent or gross negligence or for injury to life, body or health, or your mandatory rights as a consumer.</p><h3>12. Changes to these Terms</h3><p>We may update these Terms. The date at the top shows the latest version and significant changes are listed in the changelog. If you do not agree to a change, you can delete your account; continuing to use the App after the change means you accept it.</p><h3>13. Governing law</h3><p>These Terms are governed by the law of the country where the administrator is established, without depriving you of the mandatory consumer protection of the country where you live.</p><h3>14. Contact</h3><p>Questions about these Terms: <a href='mailto:info@backlogwallet.com'>info@backlogwallet.com</a> or the Feedback &amp; contact page.</p>",
-        privacyHtml: "<p><em>Last updated: 18 December 2026</em></p><div class='policy-summary'><strong>In short</strong><ul><li>We keep your e-mail, nickname and game library so the app can sync them between your devices.</li><li>Nothing is sold. No ads and no tracking cookies; visits are only counted anonymously.</li><li>The public ranking and the public link are off until you switch them on.</li><li>Google (Firebase) stores the data; Cloudflare and GitHub host the site.</li><li>Photos and screenshots you add games from are read on your device and never uploaded.</li><li>You can export or delete everything yourself under Your account, or write to info@backlogwallet.com.</li></ul><p>The full text follows.</p></div><h3>1. Who is responsible</h3><p>Backlog Wallet is a small, non-commercial project run by an individual developer, who is the data controller for the personal data described here. You can reach us at <a href='mailto:info@backlogwallet.com'>info@backlogwallet.com</a> or through the Feedback &amp; contact page.</p><h3>2. What data we process</h3><ul><li><strong>Account:</strong> your e-mail address, your password (handled by Firebase Authentication; we never see it in plain text), your nickname, your library, savings goals, display settings (currency, theme, default store and currency for new games), the date you registered, whether your e-mail is verified, and the time you accepted these terms. A record linking your nickname to your account ID (not your e-mail address) is kept so that nicknames stay unique.</li><li><strong>Public ranking (optional, off by default):</strong> only if you switch it on in your account, your nickname, the total value of your library in EUR and your number of games are shown to other signed-in users on the Ranking page.</li><li><strong>Public sharing (optional, off by default):</strong> only if you switch it on, anyone who has your link can see your nickname and game list (never your e-mail).</li><li><strong>Feedback form:</strong> the subject and message you type (and any contact details you include) are sent to us by e-mail through Web3Forms. Please do not include sensitive data.</li><li><strong>Import from Steam (optional):</strong> if you use it, the Steam profile link or ID you type is sent through our Cloudflare server to the Steam Web API (Valve) to read the list of games on that account. The link is not stored on our server; the answer is kept in Cloudflare's cache for up to 5 minutes. Only the games you choose to add are saved in your library, each with its Steam app number, so a later import recognises them.</li><li><strong>Adding games from a photo or screenshot (optional):</strong> if you use it, the picture is read on your own device by a text-recognition program that is part of this site (Tesseract.js). The picture is not uploaded, sent to us or stored anywhere; only the text found in it is shown to you, and only the rows you choose to add are saved in your library. The first time you use it, your browser downloads the program and the language files from this site.</li><li><strong>Visit statistics:</strong> Cloudflare Web Analytics measures page views and page-load speed. It uses no cookies, does not follow you across other sites and does not build profiles of visitors.</li><li><strong>Server logs:</strong> our hosting providers (Cloudflare and GitHub) process technical request data such as your IP address and browser type to deliver and protect the site. We do not have access to these logs for profiling.</li><li><strong>What we do not do:</strong> we do not use advertising or profiling tools, we do not build profiles, and we make no automated decisions about you. We no longer determine your country from your IP address; a value stored earlier is deleted automatically the next time you log in.</li></ul><h3>3. Cookies and local storage</h3><p>The site sets no tracking or advertising cookies. It uses your browser's local storage (and, for the login session, the storage of the Firebase Authentication library) only for technical purposes you asked for or that are needed to run the app: theme, currency, the latest exchange rates (so totals appear faster), whether amounts are hidden, your \"remember me\" choice, dismissed hints, menu state, a short anti-spam timer, the Steam profile link you last imported from, the text-recognition files if you have added games from a photo (so they do not have to be downloaded again; no pictures are kept), the fact that you have seen the storage notice, and your login session. Because this storage is strictly necessary or requested by you, no consent banner is required; the notice only informs you. You can clear it at any time in your browser settings, or right here: <a href='#' onclick='clearLocalData(); return false;'>clear local data on this device</a> (this removes everything this site has saved on this device and signs you out; your account data is not affected).</p><h3>4. Services we use and who receives data</h3><ul><li><strong>Google (Firebase Authentication and Cloud Firestore):</strong> stores accounts and libraries. The Firestore database is located in the European Union (multi-region eur3: Belgium and the Netherlands).</li><li><strong>Cloudflare:</strong> DNS and security proxy in front of the site, and anonymous visit statistics (Web Analytics). <strong>GitHub (GitHub Pages):</strong> hosts the site files.</li><li><strong>Web3Forms:</strong> forwards feedback messages to our inbox.</li><li><strong>Valve (Steam Web API):</strong> only if you use Import from Steam; it receives the Steam account being looked up, from our server, not your IP address or e-mail.</li><li><strong>Resources loaded by your browser:</strong> the Firebase code from Google (gstatic.com) and currency rates from open.er-api.com. When the page loads, these providers receive your IP address and basic browser information, as with any website resource.</li><li><strong>Buy Me a Coffee:</strong> only if you click the donation link; its own privacy policy then applies.</li></ul><p>We do not sell your data and do not share it for marketing. Your data is not made public except through the optional ranking and sharing features above.</p><h3>5. Legal bases (GDPR)</h3><ul><li><strong>Contract (Art. 6(1)(b)):</strong> running your account and syncing your library.</li><li><strong>Consent (Art. 6(1)(a)):</strong> the public ranking and public sharing. You can withdraw consent at any time by switching the option off; the ranking entry is then deleted.</li><li><strong>Legitimate interest (Art. 6(1)(f)):</strong> keeping the site secure and available, preventing abuse, anonymous visit statistics, loading the third-party resources listed above, and answering your messages.</li></ul><h3>6. How long we keep data</h3><p>Account and library data: until you delete your account. Ranking entry: until you switch it off or delete your account. Deleting your account from \"Your account\" removes your sign-in account, profile, library, public link, ranking entry and nickname record; copies may remain in provider backups for a limited period under the provider's own rules. Feedback e-mails: up to 12 months after your last message, then they are deleted. Local browser data: until you clear it.</p><h3>7. International transfers</h3><p>Google, Cloudflare, GitHub, Web3Forms and Valve may process data outside the EEA/Switzerland, including in the United States. Where this happens we rely on the provider's safeguards, such as the EU-US Data Privacy Framework certification and/or Standard Contractual Clauses.</p><h3>8. Your rights</h3><p>You have the right to access, rectify, erase and port your data, to restrict or object to processing, and to withdraw consent. Export and deletion are available to you directly in \"Your account\"; for anything else write to <a href='mailto:info@backlogwallet.com'>info@backlogwallet.com</a> and we will answer within one month. You may complain to the data-protection supervisory authority in your country of residence (for example UODO in Poland, the FDPIC in Switzerland).</p><h3>9. Age</h3><p>The App is not intended for children. You must be at least 16 years old to create an account.</p><h3>10. Security</h3><p>Data is transmitted over HTTPS and stored with Firebase's security features and access rules; no method of transmission or storage is 100% secure. Your library and profile can be read only by you and by the site administrator, apart from what you choose to make public. The administrator uses them for support, handling abuse and deletion requests, and for the aggregate figures shown in the admin panel.</p><h3>11. Changes</h3><p>If we change this policy, the date at the top is updated and significant changes are listed in the changelog.</p>"
+        privacyHtml: "<p><em>Last updated: 21 December 2026</em></p><div class='policy-summary'><strong>In short</strong><ul><li>We keep your e-mail, nickname and game library so the app can sync them between your devices.</li><li>Nothing is sold. No ads and no tracking cookies; visits are only counted anonymously.</li><li>The public ranking and the public link are off until you switch them on.</li><li>Google (Firebase) stores the data; Cloudflare and GitHub host the site.</li><li>Photos and screenshots you add games from are read on your device and never uploaded.</li><li>You can export or delete everything yourself under Your account, or write to info@backlogwallet.com.</li></ul><p>The full text follows.</p></div><h3>1. Who is responsible</h3><p>Backlog Wallet is a small, non-commercial project run by an individual developer, who is the data controller for the personal data described here. You can reach us at <a href='mailto:info@backlogwallet.com'>info@backlogwallet.com</a> or through the Feedback &amp; contact page.</p><h3>2. What data we process</h3><ul><li><strong>Account:</strong> your e-mail address, your password (handled by Firebase Authentication; we never see it in plain text), your nickname, your library, savings goals, display settings (currency, theme, default store and currency for new games), the date you registered, whether your e-mail is verified, and the time you accepted these terms. A record linking your nickname to your account ID (not your e-mail address) is kept so that nicknames stay unique.</li><li><strong>Public ranking (optional, off by default):</strong> only if you switch it on in your account, your nickname, the total value of your library in EUR and your number of games are shown to other signed-in users on the Ranking page.</li><li><strong>Public sharing (optional, off by default):</strong> only if you switch it on, anyone who has your link can see your nickname and game list (never your e-mail).</li><li><strong>Feedback form:</strong> the subject and message you type (and any contact details you include) are sent to us by e-mail through Web3Forms. Please do not include sensitive data.</li><li><strong>Import from Steam (optional):</strong> if you use it, the Steam profile link or ID you type is sent through our Cloudflare server to the Steam Web API (Valve) to read the list of games on that account. The link is not stored on our server; the answer is kept in Cloudflare's cache for up to 5 minutes. Only the games you choose to add are saved in your library, each with its Steam app number, so a later import recognises them.</li><li><strong>Adding games from a photo or screenshot (optional):</strong> if you use it, the picture is read on your own device by a text-recognition program that is part of this site (Tesseract.js). The picture is not uploaded, sent to us or stored anywhere; only the text found in it is shown to you, and only the rows you choose to add are saved in your library. The first time you use it, your browser downloads the program and the language files from this site.</li><li><strong>Visit statistics:</strong> Cloudflare Web Analytics measures page views and page-load speed. It uses no cookies, does not follow you across other sites and does not build profiles of visitors.</li><li><strong>Server logs:</strong> our hosting providers (Cloudflare and GitHub) process technical request data such as your IP address and browser type to deliver and protect the site. We do not have access to these logs for profiling.</li><li><strong>What we do not do:</strong> we do not use advertising or profiling tools, we do not build profiles, and we make no automated decisions about you. We no longer determine your country from your IP address; a value stored earlier is deleted automatically the next time you log in.</li></ul><h3>3. Cookies and local storage</h3><p>The site sets no tracking or advertising cookies. It uses your browser's local storage (and, for the login session, the storage of the Firebase Authentication library) only for technical purposes you asked for or that are needed to run the app: theme, currency, the latest exchange rates (so totals appear faster), a copy of your library so it can be shown without a connection (only with \"remember me\" on; removed when you log out), whether amounts are hidden, your \"remember me\" choice, dismissed hints, menu state, a short anti-spam timer, the Steam profile link you last imported from, the text-recognition files if you have added games from a photo (so they do not have to be downloaded again; no pictures are kept), the fact that you have seen the storage notice, and your login session. Because this storage is strictly necessary or requested by you, no consent banner is required; the notice only informs you. You can clear it at any time in your browser settings, or right here: <a href='#' onclick='clearLocalData(); return false;'>clear local data on this device</a> (this removes everything this site has saved on this device and signs you out; your account data is not affected).</p><h3>4. Services we use and who receives data</h3><ul><li><strong>Google (Firebase Authentication and Cloud Firestore):</strong> stores accounts and libraries. The Firestore database is located in the European Union (multi-region eur3: Belgium and the Netherlands).</li><li><strong>Cloudflare:</strong> DNS and security proxy in front of the site, and anonymous visit statistics (Web Analytics). <strong>GitHub (GitHub Pages):</strong> hosts the site files.</li><li><strong>Web3Forms:</strong> forwards feedback messages to our inbox.</li><li><strong>Valve (Steam Web API):</strong> only if you use Import from Steam; it receives the Steam account being looked up, from our server, not your IP address or e-mail.</li><li><strong>Resources loaded by your browser:</strong> the Firebase code from Google (gstatic.com) and currency rates from open.er-api.com. When the page loads, these providers receive your IP address and basic browser information, as with any website resource.</li><li><strong>Buy Me a Coffee:</strong> only if you click the donation link; its own privacy policy then applies.</li></ul><p>We do not sell your data and do not share it for marketing. Your data is not made public except through the optional ranking and sharing features above.</p><h3>5. Legal bases (GDPR)</h3><ul><li><strong>Contract (Art. 6(1)(b)):</strong> running your account and syncing your library.</li><li><strong>Consent (Art. 6(1)(a)):</strong> the public ranking and public sharing. You can withdraw consent at any time by switching the option off; the ranking entry is then deleted.</li><li><strong>Legitimate interest (Art. 6(1)(f)):</strong> keeping the site secure and available, preventing abuse, anonymous visit statistics, loading the third-party resources listed above, and answering your messages.</li></ul><h3>6. How long we keep data</h3><p>Account and library data: until you delete your account. Ranking entry: until you switch it off or delete your account. Deleting your account from \"Your account\" removes your sign-in account, profile, library, public link, ranking entry and nickname record; copies may remain in provider backups for a limited period under the provider's own rules. Feedback e-mails: up to 12 months after your last message, then they are deleted. Local browser data: until you clear it.</p><h3>7. International transfers</h3><p>Google, Cloudflare, GitHub, Web3Forms and Valve may process data outside the EEA/Switzerland, including in the United States. Where this happens we rely on the provider's safeguards, such as the EU-US Data Privacy Framework certification and/or Standard Contractual Clauses.</p><h3>8. Your rights</h3><p>You have the right to access, rectify, erase and port your data, to restrict or object to processing, and to withdraw consent. Export and deletion are available to you directly in \"Your account\"; for anything else write to <a href='mailto:info@backlogwallet.com'>info@backlogwallet.com</a> and we will answer within one month. You may complain to the data-protection supervisory authority in your country of residence (for example UODO in Poland, the FDPIC in Switzerland).</p><h3>9. Age</h3><p>The App is not intended for children. You must be at least 16 years old to create an account.</p><h3>10. Security</h3><p>Data is transmitted over HTTPS and stored with Firebase's security features and access rules; no method of transmission or storage is 100% secure. Your library and profile can be read only by you and by the site administrator, apart from what you choose to make public. The administrator uses them for support, handling abuse and deletion requests, and for the aggregate figures shown in the admin panel.</p><h3>11. Changes</h3><p>If we change this policy, the date at the top is updated and significant changes are listed in the changelog.</p>"
     }
 };
 
@@ -120,7 +120,7 @@ function amt(s) { return amountsHidden ? AMOUNT_MASK : s; }
 let myRegisteredAt = null;
 let banGateActive = false;
 let sortKey = 'date', sortDir = -1;
-let rates = { CHF: 1.0, EUR: 0.92, PLN: 0.21 };
+let rates = { CHF: 1 };   // CHF for one unit; filled from the fallback table below until live rates arrive
 
 const ADMIN_UID = 'YavZOHzXm4cyqCG7RPvLx83gXYo2';
 function isAdmin() { return !!(currentUser && currentUser.uid === ADMIN_UID); }
@@ -128,36 +128,32 @@ function isAdmin() { return !!(currentUser && currentUser.uid === ADMIN_UID); }
 const t = (key) => (translations[currentLang] && translations[currentLang][key]) || translations.en[key] || key;
 const $ = (id) => document.getElementById(id);
 
-const BANNED_TERMS = [
-    'kurwa', 'chuj', 'chuja', 'chuju', 'pizda', 'pizdo', 'jebac', 'jebać', 'jebany', 'jebana', 'pojebane', 'wyjebane',
-    'spierdalaj', 'pierdol', 'cipa', 'cipe', 'dziwka', 'skurwiel', 'skurwysyn', 'huj', 'pojeb', 'zjeb', 'ryj',
-    'fuck', 'shit', 'cunt', 'bitch', 'whore', 'slut', 'porn', 'nigger', 'nigga', 'faggot', 'rape', 'cock', 'dick',
-    'pussy', 'sperma', 'sperm', 'semen', 'anal', 'blowjob', 'handjob'
-];
-function normalizeForFilter(s) {
-    const map = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's', '!': 'i' };
-    return (s || '').toLowerCase().replace(/[013457@$!]/g, ch => map[ch] || ch).replace(/[^a-ząćęłńóśźż]/g, '');
-}
+// Checked as whole words only, so "Moby Dick", "Grapes" or "Basement" are fine.
+const BANNED_WORDS = new Set(['kurwa', 'kurwy', 'chuj', 'chuja', 'chuju', 'huj', 'pizda', 'pizdo', 'jebac', 'jebany', 'jebana', 'spierdalaj', 'pierdol',
+    'dziwka', 'skurwiel', 'skurwysyn', 'fuck', 'fucker', 'fucking', 'shit', 'cunt', 'whore', 'slut', 'porn', 'nigger', 'nigga', 'faggot']);
 function containsBannedTerm(name) {
-    const norm = normalizeForFilter(name);
-    return BANNED_TERMS.some(term => norm.includes(normalizeForFilter(term)));
+    const map = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's', '!': 'i' };
+    return String(name || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/([a-z])([013457@$!])(?=[a-z])/g, (m, a, ch) => a + map[ch]).split(/[^a-z]+/).some(w => BANNED_WORDS.has(w));
 }
 
+// A title only has to be something a game can be called: "1942", "N++" and "Bang Bang" are real games.
 function isSuspiciousGameName(name) {
     const n = (name || '').trim();
-    if (n.length < 2 || n.length > 100) return true;
-    if (!/[a-zA-ZÀ-ž\u0400-\u04FF\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7a3]/.test(n)) return true; // no letters at all
-    if (/^(.)\1{3,}$/.test(n.replace(/\s/g, ''))) return true; // np. "aaaaaa"
-    const words = n.toLowerCase().split(/\s+/).filter(Boolean);
-    if (words.length >= 2 && new Set(words).size === 1) return true; // np. "dupa dupa dupa"
-    if (/^[^a-zA-ZÀ-ž\u0400-\u04FF]{0,3}(asdf|qwerty|test123|lorem|xxx+|dupa|zzz+)/i.test(n)) return true;
-    if (containsBannedTerm(n)) return true;
-    return false;
+    if (!n || n.length > 150) return true;
+    if (!/[\p{L}\p{N}]/u.test(n)) return true;                                  // only punctuation
+    if (/^(\p{L})\1{3,}$/u.test(n.replace(/\s/g, ''))) return true;             // "aaaaaa"
+    return containsBannedTerm(n);
+}
+
+// A nickname is also the name of a database record, so a few forms are impossible there.
+function isBadNickname(nick) {
+    return /[\/\\]/.test(nick) || /^\.{1,2}$/.test(nick) || /^__.*__$/.test(nick) || !/[\p{L}\p{N}]/u.test(nick) || containsBannedTerm(nick);
 }
 
 const MAX_PRICE_CHF = 2000;
-const MAX_GAMES = 3000;
-let onlyMissing = false;              // library list shows only games without a date or price               // one library has to fit into a single database document
+const MAX_GAMES = 3000;               // one library has to fit into a single database document
+let onlyMissing = false;              // library list shows only games without a date or price
 const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
 function findDuplicateIndex(name, excludeIndex) {
     const norm = (name || '').trim().toLowerCase();
@@ -264,17 +260,6 @@ function homeAction(kind) {
 }
 
 
-document.addEventListener('keydown', (e) => {
-    if (e.key !== '/') return;
-    const tag = document.activeElement && document.activeElement.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    const searchEl = $('searchInput');
-    if (searchEl && document.getElementById('view-home').classList.contains('active')) {
-        e.preventDefault();
-        searchEl.focus();
-    }
-});
-
 function changeLanguage(lang) {
     currentLang = lang;
     document.documentElement.dir = 'ltr';
@@ -315,12 +300,17 @@ let ratesLive = false;
 
 const TOP_CURRENCIES = ['USD','GBP','CHF','PLN','CZK','HUF','SEK','NOK','DKK',
     'JPY','CNY','HKD','SGD','KRW','INR','AUD','CAD','NZD','TRY','BRL'];
+// used only when the rates service cannot be reached and no earlier rates are saved in this browser
+const FALLBACK_RATES_DATE = '2026-12-21';
 const FALLBACK_EUR_RATES = {
-    USD: 1.08, GBP: 0.86, CHF: 0.94, PLN: 4.30, CZK: 25.20, HUF: 393.0,
-    SEK: 11.30, NOK: 11.70, DKK: 7.46, JPY: 163.0, CNY: 7.75, HKD: 8.43,
-    SGD: 1.46, KRW: 1450.0, INR: 90.0, AUD: 1.64, CAD: 1.47, NZD: 1.78,
-    TRY: 38.0, BRL: 6.10
+    USD: 1.07, GBP: 0.836, CHF: 0.927, PLN: 4.43, CZK: 24.5, HUF: 366.0,
+    SEK: 11.25, NOK: 10.64, DKK: 7.476, JPY: 172.8, CNY: 7.16, HKD: 8.37,
+    SGD: 1.39, KRW: 1427.0, INR: 98.7, AUD: 1.65, CAD: 1.54, NZD: 1.99,
+    TRY: 55.0, BRL: 6.07
 };
+rates.EUR = FALLBACK_EUR_RATES.CHF;
+TOP_CURRENCIES.forEach(code => { if (code !== 'CHF') rates[code] = rates.EUR / FALLBACK_EUR_RATES[code]; });
+let ratesUpdatedAt = 0;      // when the rates in use were published
 let fullRatesFromChf = null; // full set of rates fetched from the API (CHF base)
 
 function renderCurrencyRatesTab(source) {
@@ -330,7 +320,7 @@ function renderCurrencyRatesTab(source) {
 
     TOP_CURRENCIES.forEach(code => {
         let rate;
-        if (source === 'live' && fullRatesFromChf && fullRatesFromChf[code] && fullRatesFromChf.EUR) {
+        if (fullRatesFromChf && fullRatesFromChf[code] && fullRatesFromChf.EUR) {
             rate = fullRatesFromChf[code] / fullRatesFromChf.EUR;
         } else {
             rate = FALLBACK_EUR_RATES[code];
@@ -350,7 +340,9 @@ function renderCurrencyRatesTab(source) {
     }
     const updatedEl = $('ratesUpdatedTime');
     if (updatedEl) {
-        updatedEl.textContent = new Date().toLocaleString(currentLang, { dateStyle: 'medium', timeStyle: 'short' });
+        updatedEl.textContent = ratesUpdatedAt
+            ? new Date(ratesUpdatedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
+            : `${humanDate(FALLBACK_RATES_DATE)} (approximate)`;
     }
 }
 
@@ -370,32 +362,35 @@ function loadCachedRates() {
         const c = JSON.parse(localStorage.getItem('ratesCache') || 'null');
         if (c && c.rates && c.rates.EUR && c.rates.PLN && Date.now() - c.t < 7 * 86400000) {
             applyChfRates(c.rates);
+            ratesUpdatedAt = c.u || c.t;
             rerenderAmounts();
+            renderCurrencyRatesTab('saved');
         }
     } catch (e) {}
 }
 
+let ratesFetchedAt = 0;
 async function fetchExchangeRates() {
+    ratesFetchedAt = Date.now();
     try {
         const response = await fetch('https://open.er-api.com/v6/latest/CHF');
         const data = await response.json();
         if (data && data.rates) {
             applyChfRates(data.rates);
             ratesLive = true;
-            try { localStorage.setItem('ratesCache', JSON.stringify({ t: Date.now(), rates: data.rates })); } catch (e) {}
-        }
+            ratesUpdatedAt = (Number(data.time_last_update_unix) || 0) * 1000 || Date.now();
+            try { localStorage.setItem('ratesCache', JSON.stringify({ t: Date.now(), u: ratesUpdatedAt, rates: data.rates })); } catch (e) {}
+        } else ratesLive = false;
     } catch (e) { ratesLive = false; }
-
-    TOP_CURRENCIES.forEach(code => {
-        if (!rates[code] && FALLBACK_EUR_RATES[code]) {
-            rates[code] = rates.EUR / FALLBACK_EUR_RATES[code];
-        }
-    });
 
     // everything that shows money was drawn with the rates known at that moment: draw it again
     rerenderAmounts();
-    renderCurrencyRatesTab(ratesLive ? 'live' : 'fallback');
+    renderCurrencyRatesTab(ratesLive ? 'live' : 'saved');
 }
+// an installed app can stay open for days: refresh the rates when you come back to it
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && ratesFetchedAt && Date.now() - ratesFetchedAt > (ratesLive ? 12 * 3600000 : 60000)) fetchExchangeRates();
+});
 
 let toastTimer = null;
 function showToast(key) {
@@ -456,20 +451,69 @@ function clearSessionData() {
     libraryReady = false;
     syncBase = null; pendingSave = false; clearTimeout(saveRetryTimer);
     showLibraryError(false);
+    showOfflineBar(null);
     document.body.classList.remove('lib-failed');
+    // nothing of this account may carry over to the next one: open edits, selections, "Undo", profile and switches
+    if (editingIndex > -1) cancelEdit();
+    selectedGames.clear(); listVisible = []; onlyMissing = false; steamImport = null;
+    dropPendingUndo();
+    userProfile = { nickname: '', currency: '', theme: '' };
+    publicShareEnabled = false; rankingOptIn = false; userMeta = {}; lastSharedSig = '';
     games = [];
     wishGoals = [];
     renderTable();
     renderGoals();
 }
 
+// ---- a copy of the library in this browser, shown when the account cannot be reached ----
+// It is only for reading: syncBase stays empty, so libraryBlocked() stops every change until the real library loads.
+const COPY_PREFIX = 'bwCopy:';
+function writeOfflineCopy() {
+    if (!currentUser || !syncBase) return;
+    try {
+        if (localStorage.getItem('rememberMe') === '0') { localStorage.removeItem(COPY_PREFIX + currentUser.uid); return; }
+        localStorage.setItem(COPY_PREFIX + currentUser.uid, JSON.stringify({ t: Date.now(), games, wishGoals, profile: userProfile }));
+    } catch (e) {}
+}
+function removeOfflineCopies() {
+    try { Object.keys(localStorage).filter(k => k.startsWith(COPY_PREFIX)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+}
+function showOfflineBar(time) {
+    const bar = $('offlineBar');
+    if (!bar) return;
+    bar.hidden = !time;
+    if (time) $('offlineBarText').textContent = `Can't reach your account right now. This is your library from ${new Date(time).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}. You can look around, but changes are off until it loads again.`;
+}
+function showOfflineCopy() {
+    if (!currentUser || syncBase) return false;
+    let c = null, p = null;
+    try { c = JSON.parse(localStorage.getItem(COPY_PREFIX + currentUser.uid) || 'null'); } catch (e) {}
+    try { p = JSON.parse(localStorage.getItem(pendingKey()) || 'null'); } catch (e) {}
+    // changes that never reached the account are newer than the copy
+    if (p && Array.isArray(p.games) && (!c || p.ts > c.t)) c = { t: p.ts, games: p.games, wishGoals: p.wishGoals, profile: p.profile };
+    if (!c || !Array.isArray(c.games)) return false;
+    games = c.games;
+    wishGoals = Array.isArray(c.wishGoals) ? c.wishGoals : [];
+    userProfile = Object.assign({ nickname: '', currency: '', theme: '' }, c.profile);
+    document.body.classList.remove('lib-failed');
+    showLibraryError(false);
+    showOfflineBar(c.t);
+    applyProfile();
+    updateUserChip();
+    updateAuthUI();
+    return true;
+}
+
 async function loadCloudData() {
     if (!db || !currentUser) return;
     libraryReady = false;
     libraryLoading = true;
+    const loadStartedAt = Date.now();
     setBadge('loading', 'syncSyncing');
     showLibraryError(false);
-    setLibraryLoading(true);
+    // known to be offline: show the saved copy at once instead of waiting for the request to give up
+    if (navigator.onLine === false && showOfflineCopy()) { setLibraryLoading(false); renderTable(); renderGoals(); }
+    else if ($('offlineBar') && $('offlineBar').hidden) setLibraryLoading(true);
     try {
         // from the server only: an answer from a local cache could say "no library" while there is one
         const uid = currentUser.uid;
@@ -544,19 +588,26 @@ async function loadCloudData() {
         }
 
         ensureGameIds(cloudGames);
+        ensureGoalIds(wishGoals);
+        // the theme was switched while the library was loading: that is the newer choice
+        const themeSwitched = themePickedAt > loadStartedAt && userProfile.theme !== currentTheme();
         syncBase = takeSnapshot(cloudGames, wishGoals, userProfile);
+        if (themeSwitched) userProfile.theme = currentTheme();
         games = cloudGames;
         restorePendingBackup();
+        showOfflineBar(null);
         setBadge('success', 'syncCloud');
         document.body.classList.remove('lib-failed');
         libraryReady = true;
         applyProfile();
         updateUserChip();
         updateAuthUI();
+        if (themeSwitched) writeProfile();
+        writeOfflineCopy();
     } catch (e) {
         console.error(e);
         setBadge('error', 'syncErr');
-        showLibraryError(true);
+        if (!showOfflineCopy()) showLibraryError(true);
     } finally {
         libraryLoading = false;
     }
@@ -585,13 +636,26 @@ function ensureGameIds(list) {
     const seen = {};
     list.forEach(g => {
         if (!g || g.id) return;
-        const s = [g.name, g.date, g.price, g.currency, g.source].join('|');
-        let h = 5381;
-        for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
-        const k = h.toString(36);
+        const k = titleHash([g.name, g.date, g.price, g.currency, g.source].join('|'));
         seen[k] = (seen[k] || 0) + 1;
         g.id = 'l' + k + '-' + seen[k];
     });
+}
+
+// savings goals get ids the same way, so goals added on two devices are merged too
+function ensureGoalIds(list) {
+    const seen = {};
+    list.forEach(g => {
+        if (!g || g.id) return;
+        const k = titleHash([g.name, g.targetAmount, g.currency].join('|'));
+        seen[k] = (seen[k] || 0) + 1;
+        g.id = 'w' + k + '-' + seen[k];
+    });
+}
+function titleHash(s) {
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return h.toString(36);
 }
 
 function gameSig(g) { return JSON.stringify(Object.keys(g).sort().map(k => [k, g[k]])); }
@@ -637,14 +701,16 @@ function restorePendingBackup() {
     try { b = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {}
     if (!b || !b.base || !Array.isArray(b.games)) { clearPendingBackup(); return; }
     ensureGameIds(b.games);
-    const changed = gamesSig(b.games) !== gamesSig(b.base.games || []) ||
-        JSON.stringify(b.wishGoals) !== JSON.stringify(b.base.wishGoals) ||
-        JSON.stringify(b.profile) !== JSON.stringify(b.base.profile);
+    const goals = Array.isArray(b.wishGoals) ? b.wishGoals : [], baseGoals = Array.isArray(b.base.wishGoals) ? b.base.wishGoals : [];
+    ensureGoalIds(goals); ensureGoalIds(baseGoals);
+    const goalsChanged = gamesSig(goals) !== gamesSig(baseGoals);
+    const changed = gamesSig(b.games) !== gamesSig(b.base.games || []) || goalsChanged ||
+        gameSig(b.profile || {}) !== gameSig(b.base.profile || {});
     if (!changed) { clearPendingBackup(); return; }
     const merged = gamesSig(games) === gamesSig(b.base.games || []) ? b.games : mergeGames(b.base.games || [], b.games, games);
     games.splice(0, games.length, ...merged);
-    if (Array.isArray(b.wishGoals) && JSON.stringify(b.wishGoals) !== JSON.stringify(b.base.wishGoals)) wishGoals = b.wishGoals;
-    if (b.profile && JSON.stringify(b.profile) !== JSON.stringify(b.base.profile)) userProfile = b.profile;
+    if (goalsChanged) wishGoals = mergeGames(baseGoals, goals, wishGoals);
+    if (b.profile && gameSig(b.profile) !== gameSig(b.base.profile || {})) userProfile = b.profile;
     pendingSave = true;
     setTimeout(() => { showToastText(t('syncRestored')); persistData(); }, 400);
 }
@@ -663,6 +729,7 @@ async function persistData() {
     }
     if (libraryBlocked()) return;
     ensureGameIds(games);
+    ensureGoalIds(wishGoals);
     localRev++;
     pendingSave = true;
     writePendingBackup();
@@ -682,7 +749,7 @@ async function saveToCloudOnce() {
     // Logging out empties the list on this device. A save still under way must not send that empty list:
     // it stops, and the changes kept in this browser are merged in at the next login.
     if (!currentUser || !syncBase) return;
-    const startRev = localRev, uid = currentUser.uid;
+    const startRev = localRev, startSwitches = switchRev, uid = currentUser.uid;
     const sameSession = () => !!(currentUser && currentUser.uid === uid && syncBase);
     setBadge('loading', 'syncSyncing');
     try {
@@ -700,10 +767,14 @@ async function saveToCloudOnce() {
                 merged = gamesSig(out) !== gamesSig(games);
             }
             const payload = { games: out };
-            if (JSON.stringify(wishGoals) !== JSON.stringify(syncBase.wishGoals)) payload.wishGoals = wishGoals;
-            if (JSON.stringify(userProfile) !== JSON.stringify(syncBase.profile)) payload.profile = userProfile;
+            const remoteGoals = Array.isArray(remote.wishGoals) ? remote.wishGoals : [];
+            ensureGoalIds(remoteGoals);
+            const goals = gamesSig(remoteGoals) === gamesSig(syncBase.wishGoals) ? wishGoals : mergeGames(syncBase.wishGoals, wishGoals, remoteGoals);
+            const goalsMerged = gamesSig(goals) !== gamesSig(wishGoals);
+            if (gamesSig(goals) !== gamesSig(remoteGoals)) payload.wishGoals = goals;
+            if (gameSig(userProfile) !== gameSig(syncBase.profile)) payload.profile = userProfile;
             tx.set(ref, payload, { merge: true });
-            return { out, merged };
+            return { out, merged, goals, goalsMerged, remote };
         });
         if (!sameSession()) return;
         if (localRev !== startRev) {
@@ -711,18 +782,22 @@ async function saveToCloudOnce() {
             saveQueued = true;
             return;
         }
+        if (startSwitches === switchRev) applyRemoteSwitches(result.remote);
+        if (result.goalsMerged) { wishGoals = result.goals; renderGoals(); }
         if (result.merged) {
             games.splice(0, games.length, ...result.out);
             selectedGames.clear();
             if (editingIndex > -1) cancelEdit();
             renderTable();
-            showToastText(t('syncMerged'));
-        } else {
+        }
+        if (result.merged || result.goalsMerged) showToastText(t('syncMerged'));
+        else {
             showToast('savedCloud');
         }
         syncBase = takeSnapshot(games, wishGoals, userProfile);
         pendingSave = false; saveRetries = 0; clearTimeout(saveRetryTimer);
         clearPendingBackup();
+        writeOfflineCopy();
         setBadge('success', 'syncCloud');
         updateLeaderboardEntry();
         syncSharedLibrary();
@@ -735,26 +810,47 @@ async function saveToCloudOnce() {
     }
 }
 
+// The public link and the ranking can be switched off on another device. This one must notice,
+// or its next save would publish the library again.
+let switchRev = 0;      // goes up when a switch is flipped here
+function applyRemoteSwitches(data) {
+    const share = data.publicShare === true, rank = data.rankingOptIn === true;
+    if (share !== publicShareEnabled) { publicShareEnabled = share; lastSharedSig = ''; updatePublicShareUI(); }
+    if (rank !== rankingOptIn) { rankingOptIn = rank; rankingCleaned = false; updateRankingUI(); }
+}
+
 // picking up changes made on another device when you come back to this tab
 async function refreshFromCloud() {
     if (!currentUser || !db || !syncBase || saving || pendingSave || editingIndex > -1) return;
     if (Date.now() - lastCloudCheck < 30000) return;
     lastCloudCheck = Date.now();
     try {
-        const doc = await db.collection('users').doc(currentUser.uid).get();
+        const uid = currentUser.uid, startSwitches = switchRev;
+        const doc = await db.collection('users').doc(uid).get({ source: 'server' });
+        if (!currentUser || currentUser.uid !== uid || !syncBase) return;
         if (!doc.exists || saving || pendingSave || editingIndex > -1) return;
+        if (startSwitches === switchRev) applyRemoteSwitches(doc.data());
         const remoteGames = Array.isArray(doc.data().games) ? doc.data().games : [];
         ensureGameIds(remoteGames);
         if (gamesSig(games) !== gamesSig(syncBase.games)) return;                 // unsaved local changes: the next save merges
-        if (JSON.stringify(wishGoals) !== JSON.stringify(syncBase.wishGoals)) return;
+        if (gamesSig(wishGoals) !== gamesSig(syncBase.wishGoals)) return;
+        // profile changed on the other device (nickname, currencies, theme) and untouched here
+        const remoteProfile = Object.assign({}, userProfile, doc.data().profile);
+        if (gameSig(userProfile) === gameSig(syncBase.profile) && gameSig(remoteProfile) !== gameSig(userProfile)) {
+            userProfile = remoteProfile;
+            syncBase.profile = JSON.parse(JSON.stringify(userProfile));
+            applyProfile(); updateUserChip();
+        }
         const remoteGoals = Array.isArray(doc.data().wishGoals) ? doc.data().wishGoals : [];
+        ensureGoalIds(remoteGoals);
         const gamesNew = gamesSig(remoteGames) !== gamesSig(syncBase.games);
-        const goalsNew = JSON.stringify(remoteGoals) !== JSON.stringify(syncBase.wishGoals || []);
+        const goalsNew = gamesSig(remoteGoals) !== gamesSig(syncBase.wishGoals || []);
         if (!gamesNew && !goalsNew) return;                                        // nothing new
         games.splice(0, games.length, ...remoteGames);
         wishGoals = remoteGoals;
         syncBase = takeSnapshot(games, wishGoals, userProfile);
         selectedGames.clear();
+        writeOfflineCopy();
         renderTable(); renderGoals();
         showToastText(t('syncRefreshed'));
     } catch (e) { /* stay quiet, the next save merges anyway */ }
@@ -822,8 +918,12 @@ function hideAuthMsg() { $('authMsg').className = 'auth-msg'; }
 function mapAuthError(code) {
     switch (code) {
         case 'auth/invalid-credential':
-        case 'auth/wrong-password':
-        case 'auth/invalid-email': return 'authErrInvalid';
+        case 'auth/invalid-login-credentials':
+        case 'auth/wrong-password': return 'authErrInvalid';
+        case 'auth/invalid-email': return 'authErrEmailBad';
+        case 'auth/too-many-requests': return 'authErrTooMany';
+        case 'auth/network-request-failed':
+        case 'unavailable': return 'authErrNetwork';
         case 'auth/email-already-in-use': return 'authErrInUse';
         case 'auth/weak-password': return 'authErrWeak';
         case 'auth/user-not-found': return 'authErrNoUser';
@@ -871,6 +971,7 @@ $('authForm').addEventListener('submit', async function (e) {
             const email = rawInput;
             const nick = $('authNickname') ? $('authNickname').value.trim().slice(0, 32) : '';
             if (!nick) { showAuthMsg('authErrNicknameRequired', 'error'); return; }
+            if (isBadNickname(nick)) { showAuthMsg('authErrNickname', 'error'); return; }
             const nickKey = nick.toLowerCase();
             if (db) {
                 const existing = await db.collection('nicknames').doc(nickKey).get();
@@ -879,19 +980,26 @@ $('authForm').addEventListener('submit', async function (e) {
             registerAttemptAt = Date.now();
             localStorage.setItem('lastRegisterAttempt', String(Date.now()));
             const credU = await auth.createUserWithEmailAndPassword(email, pass);
-            userProfile.nickname = nick;
+            // signing up also starts loading the (still empty) account, which resets the profile: so the nickname is passed on its own
+            const newProfile = { nickname: nick, currency: '', theme: '' };
             try { await credU.user.updateProfile({ displayName: nick }); } catch (e) {}
             try { await credU.user.sendEmailVerification(); } catch (e) {}
             try {
                 if (db) {
-                    const userDoc = { profile: userProfile, registeredAt: new Date().toISOString(), termsAcceptedAt: new Date().toISOString(), termsVersion: '2026-11-12' };
+                    const userDoc = { profile: newProfile, registeredAt: new Date().toISOString(), termsAcceptedAt: new Date().toISOString(), termsVersion: '2026-11-16' };
                     await db.collection('users').doc(credU.user.uid).set(userDoc, { merge: true });
                     await db.collection('nicknames').doc(nickKey).set({ uid: credU.user.uid });
+                    userMeta = { registeredAt: userDoc.registeredAt, termsAcceptedAt: userDoc.termsAcceptedAt, termsVersion: userDoc.termsVersion };
                 }
             } catch (e) {
                 console.warn(e);
                 showToastText('Account created, but your nickname could not be saved. Set it again in your profile.');
             }
+            userProfile.nickname = nick;
+            if (syncBase) syncBase.profile = JSON.parse(JSON.stringify(userProfile));
+            if ($('profNickname')) $('profNickname').value = nick;
+            updateUserChip(); updateAuthUI(); renderStoredSummary();
+            hideAuthMsg();
             showToast('registerCheckEmail');
             showView('home');
         } else {
@@ -958,7 +1066,8 @@ changePasswordForm.addEventListener('submit', async function (e) {
         showToast('passwordChanged');
     } catch (err) {
         console.warn(err.code);
-        msgEl.textContent = t(mapAuthError(err.code));
+        const code = mapAuthError(err.code);
+        msgEl.textContent = t(code === 'authErrInvalid' ? 'authErrCurrentPass' : code);
         msgEl.className = 'auth-msg show error';
     }
 });
@@ -1051,7 +1160,7 @@ function updateAuthUI() {
     updateHomeGate();
     const libWrap = $('navLibraryWrap');
     if (libWrap) libWrap.style.display = logged ? '' : 'none';
-    if (!logged && ['shelf', 'achievements', 'roulette', 'ranking', 'yearreview', 'goals'].some(v => $('view-' + v) && $('view-' + v).classList.contains('active'))) showView('home');
+    if (!logged && ['shelf', 'achievements', 'roulette', 'ranking', 'yearreview', 'goals', 'admin'].some(v => $('view-' + v) && $('view-' + v).classList.contains('active'))) showView('home');
     const navSteam = $('navSteamBtn');
     if (navSteam) navSteam.style.display = logged ? '' : 'none';
     const navRanking = $('navRankingBtn');
@@ -1080,7 +1189,7 @@ if (firebaseReady) {
         if (user) setLibraryLoading(true);
         document.documentElement.classList.remove('auth-hint');
         if (user) Promise.resolve(loadCloudData()).then(() => applyDeepLink(true));
-        else { clearSessionData(); applyDeepLink(false); }
+        else { removeOfflineCopies(); clearSessionData(); applyDeepLink(false); }
     });
 } else {
     document.addEventListener('DOMContentLoaded', () => applyDeepLink(false));
@@ -1148,8 +1257,9 @@ const form = $('addGameForm');
 form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (libraryBlocked()) return;      // what was typed stays in the form
-    const price = parseFloat($('gamePrice').value);
-    if (isNaN(price)) return;
+    const noPrice = $('gamePrice').value.trim() === '' && !$('gamePrice').required;
+    const price = noPrice ? null : parseFloat($('gamePrice').value);
+    if (!noPrice && (isNaN(price) || price < 0)) return;
     const currency = $('gameCurrency').value;
     const nameVal = $('gameName').value.trim();
     if (isSuspiciousGameName(nameVal)) { showToast('suspiciousName'); return; }
@@ -1173,11 +1283,13 @@ form.addEventListener('submit', function (e) {
     if (editingIndex > -1) {
         const prev = games[editingIndex];
         gameData.id = prev.id || gameData.id;
-        if (prev.steamAppId) gameData.steamAppId = prev.steamAppId;
         // same price and currency: keep the value from the day it was bought instead of re-pricing it at today's rate
-        if (Number(prev.price) === price && prev.currency === currency && Number(prev.priceChf) > 0) gameData.priceChf = Number(prev.priceChf);
-        games[editingIndex] = gameData;
-        cancelEdit();
+        if (hasPrice(prev) && Number(prev.price) === price && prev.currency === currency && Number(prev.priceChf) > 0) gameData.priceChf = Number(prev.priceChf);
+        games[editingIndex] = Object.assign({}, prev, gameData);
+        renderTable();
+        finishEdit();
+        persistData();
+        return;
     } else {
         if (games.length >= MAX_GAMES) { showToast('libraryFull'); return; }
         games.push(gameData);
@@ -1205,14 +1317,27 @@ function firstRunStart(mode) {
     else setTimeout(() => { const n = $('gameName'); if (n) n.focus(); }, 160);
 }
 
+let editReturn = null;      // where the list was and whether the form was open, to go back there after editing
+function finishEdit() {
+    const back = editReturn;
+    cancelEdit();
+    if (!back) return;
+    if (!back.formOpen) toggleAddForm(false);
+    window.scrollTo({ top: back.y, behavior: 'instant' });
+}
 function editGame(index) {
+    if (!games[index] || libraryBlocked()) return;
+    editReturn = { y: window.scrollY, formOpen: editReturn ? editReturn.formOpen : $('addFormBody').style.display !== 'none' };
     toggleAddForm(true);
     setAddMode('one');
     const addCard = document.querySelector('.add-card'); if (addCard) addCard.classList.add('editing');
     const addTitle = document.querySelector('.add-card .card-head [data-i18n="addGame"]'); if (addTitle) addTitle.textContent = 'Edit game';
     const game = games[index];
+    // a game from Steam has no price or date yet: other changes to it can be saved without them
+    $('gamePrice').required = hasPrice(game);
+    $('purchaseDate').required = hasDate(game);
     $('gameName').value = game.name;
-    $('gamePrice').value = game.price;
+    $('gamePrice').value = hasPrice(game) ? game.price : '';
     $('gameCurrency').value = game.currency;
     $('gameSource').value = game.source || "Steam";
     $('purchaseDate').value = game.date;
@@ -1230,6 +1355,8 @@ function editGame(index) {
 
 function cancelEdit() {
     editingIndex = -1;
+    editReturn = null;
+    $('gamePrice').required = $('purchaseDate').required = true;
     const addCard = document.querySelector('.add-card'); if (addCard) addCard.classList.remove('editing');
     const addTitle = document.querySelector('.add-card .card-head [data-i18n="addGame"]'); if (addTitle) addTitle.textContent = t('addGame');
     form.reset();
@@ -1275,6 +1402,13 @@ function showUndoToast(message, undoFn, onExpire) {
         if (onExpire) onExpire();
     }, 10000);
 }
+// forget what could be undone, for example when the account changes
+function dropPendingUndo() {
+    clearTimeout(undoToastTimer);
+    pendingUndo = null;
+    deleteUndoStack = [];
+    if ($('undoToast')) $('undoToast').classList.remove('show');
+}
 
 function runPendingUndo() {
     if (pendingUndo) pendingUndo();
@@ -1289,7 +1423,7 @@ let deleteUndoStack = [];
 
 function deleteGames(indexes) {
     const sorted = [...new Set(indexes)].filter(i => games[i]).sort((x, y) => x - y);
-    if (!sorted.length) return;
+    if (!sorted.length || libraryBlocked()) return;
     deleteUndoStack.push(sorted.map(i => ({ game: games[i], index: i })));
     [...sorted].reverse().forEach(i => games.splice(i, 1));
     if (sorted.includes(editingIndex)) cancelEdit();
@@ -1300,10 +1434,16 @@ function deleteGames(indexes) {
 
     const n = deleteUndoStack.reduce((sum, b) => sum + b.length, 0);
     showUndoToast(n === 1 ? t('itemDeleted') : t('itemsDeleted').replace('{n}', n), () => {
+        // the returning games move the others, so what is being edited or ticked is found again afterwards
+        const editing = editingIndex > -1 ? games[editingIndex] : null;
+        const ticked = [...selectedGames].map(i => games[i]);
+        const have = new Set(games.map(g => g.id));
         for (let b = deleteUndoStack.length - 1; b >= 0; b--) {
-            deleteUndoStack[b].forEach(({ game, index }) => games.splice(Math.min(index, games.length), 0, game));
+            deleteUndoStack[b].forEach(({ game, index }) => { if (!have.has(game.id)) games.splice(Math.min(index, games.length), 0, game); });
         }
         deleteUndoStack = [];
+        if (editing) editingIndex = games.indexOf(editing);
+        selectedGames = new Set(ticked.map(g => games.indexOf(g)).filter(i => i > -1));
         renderTable();
         persistData();
     }, () => { deleteUndoStack = []; });
@@ -1329,7 +1469,7 @@ function statusButtonInfo(status) {
 }
 function cycleStatus(index) {
     const g = games[index];
-    if (!g) return;
+    if (!g || libraryBlocked()) return;
     const pos = STATUS_CYCLE.indexOf(g.status || '');
     const next = pos === -1 ? 'completed' : STATUS_CYCLE[(pos + 1) % STATUS_CYCLE.length];
     g.status = next || null;
@@ -1374,6 +1514,7 @@ function applyBulkEdit() {
     const newSource = $('bulkSourceSelect').value;
     const newStatus = $('bulkStatusSelect') ? $('bulkStatusSelect').value : '';
     if (!newOwnership && !newSource && !newStatus) { showToastText(t('bulkNoSelection')); return; }
+    if (libraryBlocked()) return;
     let updated = 0;
     selectedGames.forEach(i => {
         if (!games[i]) return;
@@ -1489,49 +1630,76 @@ function smartGuessYear(month, day) {
 // finds a date in a line and also returns the text it was written as, so it can be cut out of the title
 function smartFindDate(text) {
     const L = '[A-Za-zÀ-žŁłĄąĘęŚśŹźŻżŃńÓóĆćÄäÖöÜüßÉéÈèÊêÇçÑñÛûÔôÎîÍíÚúÃãÕõ]';
-    const valid = (y, mo, d) => mo >= 0 && mo <= 11 && d >= 1 && d <= 31;
+    const iso = (y, mo, d) => mo === undefined ? null : smartIsoDate(y || (d >= 1 && d <= 31 ? smartGuessYear(mo, d) : 0), mo + 1, d);
     let m = text.match(new RegExp(`\\b(\\d{1,2})\\.?\\s+(?:de\\s+)?(${L}{3,12}\\.?)[,]?(?:\\s+(?:de\\s+|del\\s+)?(\\d{4}))?(?!\\d)`));
-    if (m) { const mo = smartMonthIndex(m[2]), d = +m[1]; if (mo !== undefined && valid(0, mo, d)) { const y = m[3] ? +m[3] : smartGuessYear(mo, d); return { date: `${y}-${smartPad(mo + 1)}-${smartPad(d)}`, text: m[0] }; } }
-    m = text.match(new RegExp(`(${L}{3,12}\\.?)\\s+(\\d{1,2})(?:[,]?\\s+(\\d{4}))?\\b`));
-    if (m) { const mo = smartMonthIndex(m[1]), d = +m[2]; if (mo !== undefined && valid(0, mo, d)) { const y = m[3] ? +m[3] : smartGuessYear(mo, d); return { date: `${y}-${smartPad(mo + 1)}-${smartPad(d)}`, text: m[0] }; } }
+    if (m) { const date = iso(+m[3], smartMonthIndex(m[2]), +m[1]); if (date) return { date, text: m[0] }; }
+    m = text.match(new RegExp(`(${L}{3,12}\\.?)\\s+(\\d{1,2})(?:[,]?\\s+(\\d{4}))?\\b(?![.,]\\d)`));
+    if (m) { const date = iso(+m[3], smartMonthIndex(m[1]), +m[2]); if (date) return { date, text: m[0] }; }
     return null;
 }
 
+// "2026-02-30" and month 13 are not dates; neither is a year far outside of gaming history
+function smartIsoDate(y, mo, d) {
+    y = +y; mo = +mo; d = +d;
+    if (!(y >= 1970 && y <= new Date().getFullYear() + 1 && mo >= 1 && mo <= 12 && d >= 1)) return null;
+    if (d > new Date(y, mo, 0).getDate()) return null;
+    return `${y}-${smartPad(mo)}-${smartPad(d)}`;
+}
+const SMART_DATE_YMD = /\b(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})\b/;
+const SMART_DATE_DMY = /\b(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})\b/;
 function smartTryParseDate(text) {
-    let m = text.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
-    if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+    let m = text.match(SMART_DATE_YMD);
+    let date = m && smartIsoDate(m[1], m[2], m[3]);
+    if (date) return date;
 
-    m = text.match(/\b(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})\b/);
-    if (m) {
-        const day = parseInt(m[1], 10), month = parseInt(m[2], 10), year = m[3];
-        if (month <= 12 && day <= 31) return `${year}-${smartPad(month)}-${smartPad(day)}`;
-    }
+    // day first, as in most of the world; 12/31/2024 can only be the American order
+    m = text.match(SMART_DATE_DMY);
+    date = m && (smartIsoDate(m[3], m[2], m[1]) || smartIsoDate(m[3], m[1], m[2]));
+    if (date) return date;
 
     m = text.match(/\b(\d{1,2})\s+([A-Za-z]{3,9})[,]?\s+(\d{4})\b/);
     if (m) {
         const mon = SMART_MONTHS[m[2].slice(0,3).toLowerCase()];
-        if (mon !== undefined) return `${m[3]}-${smartPad(mon+1)}-${smartPad(parseInt(m[1],10))}`;
+        date = mon !== undefined && smartIsoDate(m[3], mon + 1, m[1]);
+        if (date) return date;
     }
 
     m = text.match(/\b([A-Za-z]{3,9})\s+(\d{1,2})[,]?\s+(\d{4})\b/);
     if (m) {
         const mon = SMART_MONTHS[m[1].slice(0,3).toLowerCase()];
-        if (mon !== undefined) return `${m[3]}-${smartPad(mon+1)}-${smartPad(parseInt(m[2],10))}`;
+        date = mon !== undefined && smartIsoDate(m[3], mon + 1, m[2]);
+        if (date) return date;
     }
     const loose = smartFindDate(text);
     return loose ? loose.date : null;
 }
 
-// 1-4 digits, then optional thousands groups (exactly 3 digits), always ending in a comma/dot
-// and two digits. Deliberately strict - a looser pattern can "jump" over the space of a
-// neighbouring date and glue together a phantom price from its tail and the start of the real one.
-const SMART_NUM = String.raw`\d{1,4}(?:[ ,.]\d{3})*[.,]\d{2}`;
+// A price with cents: 14.99, 1299.00, or with thousands groups 1,299.00 / 1.299,00 / 1 299,00.
+// \b and the last check keep it from starting or ending inside another number or a date ("2077 199,99", "12.03.2024").
+const SMART_NUM = String.raw`\b(?:\d{1,3}(?: \d{3})+|\d{1,3}(?:[,.']\d{3})+|\d{1,6})[.,]\d{2}(?![.,]?\d)`;
+const SMART_CODES = 'USD|EUR|GBP|PLN|CHF|JPY|CAD|AUD|NZD|SEK|NOK|DKK|CZK|HUF|CNY|HKD|SGD|KRW|INR|TRY|BRL';
 
-function smartNormalizeNum(str) { return parseFloat(str.replace(/\s/g, '').replace(',', '.')); }
+// the last separator is the decimal one, unless exactly three digits follow it ("1,299" is a thousand)
+function smartNormalizeNum(str) {
+    const n = String(str).replace(/[^\d.,]/g, '');
+    const cut = Math.max(n.lastIndexOf('.'), n.lastIndexOf(','));
+    const digits = (x) => x.replace(/\D/g, '');
+    if (cut === -1 || n.length - cut - 1 === 3) return parseFloat(digits(n));
+    return parseFloat((digits(n.slice(0, cut)) || '0') + '.' + digits(n.slice(cut + 1)));
+}
+
+// "FIFA 23 249,00 zł": the 23 belongs to the title. "Elden Ring 1 299,00 Kč" really is 1299.
+// A number split by a space right after a word is taken whole only when that is a believable price.
+function smartTrimTitleNumber(num, before, currency) {
+    const m = /^\d{1,3} (\d{3}[.,]\d{2})$/.exec(num);
+    if (!m || !/\p{L}\s*$/u.test(before) || new RegExp(`(?:${SMART_SYM_RE}|${SMART_CODES}|zł|kr)\\s*$`, 'u').test(before)) return num;
+    const chf = smartNormalizeNum(num) * (rates[currency || defaultGameCurrency()] || 1);
+    return chf > 150 ? m[1] : num;
+}
 
 // symbols with more than one character first: "R$" is not dollars
 const SMART_SYMBOLS = [['CA$', 'CAD'], ['C$', 'CAD'], ['AU$', 'AUD'], ['A$', 'AUD'], ['NZ$', 'NZD'], ['HK$', 'HKD'], ['S$', 'SGD'], ['R$', 'BRL'],
-    ['US$', 'USD'], ['$', 'USD'], ['€', 'EUR'], ['£', 'GBP'], ['₹', 'INR'], ['₺', 'TRY'], ['Kč', 'CZK'], ['Ft', 'HUF'], ['CHF', 'CHF'], ['Fr.', 'CHF']];
+    ['US$', 'USD'], ['$', 'USD'], ['€', 'EUR'], ['£', 'GBP'], ['₹', 'INR'], ['₺', 'TRY'], ['TL', 'TRY'], ['Kč', 'CZK'], ['Ft', 'HUF'], ['CHF', 'CHF'], ['Fr.', 'CHF']];
 const SMART_SYM_RE = SMART_SYMBOLS.map(([s]) => s.replace(/[$.]/g, '\\$&')).join('|');
 function smartTryParsePrice(text) {
     const sym = (s) => (SMART_SYMBOLS.find(([k]) => k.toLowerCase() === s.toLowerCase()) || [])[1] || null;
@@ -1549,33 +1717,41 @@ function smartTryParsePrice(text) {
         const lang = String(navigator.language || '').slice(0, 2).toLowerCase();
         return { amount: smartNormalizeNum(m[1] || m[2]), currency: { sv: 'SEK', nb: 'NOK', nn: 'NOK', no: 'NOK', da: 'DKK' }[lang] || null };
     }
+    // the number that is really the price, and the exact text it was written as
+    const found = (num, currency) => {
+        const raw = smartTrimTitleNumber(num, text.slice(0, text.indexOf(num)), currency);
+        return { amount: smartNormalizeNum(raw), currency, raw };
+    };
     // "$17.25", "R$ 17,25" and "17,25 €", "17,25€", "17,25 Kč"
     // a symbol is never the end of a word ("Minecraft 23,95" is not forints) and keeps its case
     m = text.match(new RegExp(`(?:^|[^\\p{L}])(${SMART_SYM_RE})\\s?(${SMART_NUM})`, 'u'));
-    if (m) return { amount: smartNormalizeNum(m[2]), currency: sym(m[1]) };
+    if (m) return found(m[2], sym(m[1]));
     m = text.match(new RegExp(`(${SMART_NUM})\\s?(${SMART_SYM_RE})(?![\\p{L}])`, 'u'));
-    if (m) return { amount: smartNormalizeNum(m[1]), currency: sym(m[2]) };
+    if (m) return found(m[1], sym(m[2]));
 
-    m = text.match(new RegExp(`\\b(${SMART_NUM})\\s?(USD|EUR|GBP|PLN|CHF|JPY|CAD|AUD|NZD|SEK|NOK|DKK|CZK|HUF|CNY|HKD|SGD|KRW|INR|TRY|BRL)\\b`, 'i'));
-    if (m) return { amount: smartNormalizeNum(m[1]), currency: m[2].toUpperCase() };
+    m = text.match(new RegExp(`(${SMART_NUM})\\s?(${SMART_CODES})\\b`, 'i'));
+    if (m) return found(m[1], m[2].toUpperCase());
+    m = text.match(new RegExp(`\\b(${SMART_CODES})\\s?(${SMART_NUM})`));      // capitals only: "Don't Try 9,99"
+    if (m) return found(m[2], m[1]);
 
-    m = text.match(new RegExp(`\\b(USD|EUR|GBP|PLN|CHF|JPY|CAD|AUD|NZD|SEK|NOK|DKK|CZK|HUF|CNY|HKD|SGD|KRW|INR|TRY|BRL)\\s?(${SMART_NUM})\\b`, 'i'));
-    if (m) return { amount: smartNormalizeNum(m[2]), currency: m[1].toUpperCase() };
-
-    m = text.match(new RegExp(`(${SMART_NUM})\\s?zł`, 'i'));
-    if (m) return { amount: smartNormalizeNum(m[1]), currency: 'PLN' };
     // text read from a picture often turns "zł" into "zt", "zl" or "z1"
-    m = text.match(new RegExp(`(${SMART_NUM})\\s?z[lt1|](?![\\p{L}])`, 'iu'));
-    if (m) return { amount: smartNormalizeNum(m[1]), currency: 'PLN' };
-
+    m = text.match(new RegExp(`(${SMART_NUM})\\s?z[łlt1|](?![\\p{L}])`, 'iu'));
+    if (m) return found(m[1], 'PLN');
     m = text.match(new RegExp(`zł\\s?(${SMART_NUM})`, 'i'));
-    if (m) return { amount: smartNormalizeNum(m[1]), currency: 'PLN' };
+    if (m) return found(m[1], 'PLN');
 
-    m = text.match(new RegExp(`\\b(${SMART_NUM})\\b`));
-    if (m) return { amount: smartNormalizeNum(m[1]), currency: null };
+    m = text.match(new RegExp(SMART_NUM));
+    if (m) return found(m[0], null);
+
+    // whole amounts, only right next to a currency: "$15", "60 €", "60 zł", "60 PLN"
+    m = text.match(new RegExp(`(?:^|[^\\p{L}])(${SMART_SYM_RE}|${SMART_CODES}|zł)\\s?(\\d{1,4})(?![\\d.,]*\\d)`, 'u'));
+    if (m) return { amount: +m[2], currency: m[1] === 'zł' ? 'PLN' : sym(m[1]) || m[1], raw: m[2] };
+    m = text.match(new RegExp(`(?:^|[^\\d.,])(\\d{1,4})\\s?(${SMART_SYM_RE}|${SMART_CODES}|zł)(?![\\p{L}])`, 'u'));
+    if (m) return { amount: +m[1], currency: m[2] === 'zł' ? 'PLN' : sym(m[2]) || m[2], raw: m[1] };
 
     return null;
 }
+
 
 // how it was paid, on Steam's purchase page: "8,90 zł Visa ending in 97", "PayPal"
 const SMART_PAYMENT_RE = /(^|[^\p{L}])(visa|mastercard|master card|maestro|amex|american express|paypal|apple pay|google pay|blik|paysafecard|klarna|ending in|kończącym się|konczacym sie|koriczacym sie|endet auf|endend auf|se terminant par|terminada en|terminado em|terminando en|terminante in|che termina con|eindigend op)(?![\p{L}])/iu;
@@ -1604,12 +1780,15 @@ function smartFixOcrDates(text) {
 // date (headers, the shop's address) are noise and are left out
 function parseSmartImport(rawText, opts) {
     opts = opts || {};
-    const lines = smartFixOcrDates(rawText).split(/\n+/).map(l => l.trim()).filter(Boolean);
+    const lines = smartFixOcrDates(rawText).split(/\n+/)
+        // shops use special spaces inside prices; and a currency stuck to the number ("EUR14.99") gets one
+        .map(l => l.replace(/[\u00a0\u202f\u2009\u2007]/g, ' ').replace(new RegExp(`(^|[^\\p{L}])(${SMART_CODES}|TL|Ft|kr\\.?)(?=\\d)`, 'gu'), '$1$2 ').trim())
+        .filter(Boolean);
     const results = [];
 
     for (const line of lines) {
         const date = smartTryParseDate(line);
-        const priceInfo = smartTryParsePrice(line);
+        const priceInfo = smartTryParsePrice(line.replace(SMART_DATE_YMD, ' ').replace(SMART_DATE_DMY, ' '));
         const looseDate = date ? smartFindDate(line) : null;
         // "-155,25 zł" or "(-91%)" is a discount, not a purchase
         const discountLine = /(^|\s)[-−]\d|\d\s?%/.test(line);   // a minus stuck to the number, not "Title - 17,25"
@@ -1617,26 +1796,36 @@ function parseSmartImport(rawText, opts) {
         let title = line;
         if (date) {
             title = title
-                .replace(/\b\d{4}-\d{2}-\d{2}\b/, '')
-                .replace(/\b\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{4}\b/, '')
+                .replace(SMART_DATE_YMD, '')
+                .replace(SMART_DATE_DMY, '')
                 .replace(/\b\d{1,2}\s+[A-Za-z]{3,9}[,]?\s+\d{4}\b/, '')
                 .replace(/\b[A-Za-z]{3,9}\s+\d{1,2}[,]?\s+\d{4}\b/, '');
             if (looseDate) title = title.replace(looseDate.text, '');
         }
         if (priceInfo) {
             const stripNum = new RegExp(SMART_NUM, 'g');
+            if (priceInfo.raw) {
+                const at = title.search(new RegExp(`(^|[^\\d.,])${priceInfo.raw.replace(/[.']/g, '\\$&')}(?![\\d]|[.,]\\d)`));
+                const from = title.indexOf(priceInfo.raw, Math.max(0, at));
+                if (at > -1) title = title.slice(0, from) + '\u0001' + title.slice(from + priceInfo.raw.length);   // the mark shows where the price was
+            }
             title = title
                 .replace(/[¥₩]\s?(\d{1,3}(?:[ ,.]\d{3})+|\d{2,7})|(\d{1,3}(?:[ ,.]\d{3})+|\d{2,7})\s?(円|원)/g, '')
                 .replace(/(\d{1,3}(?:[ .]\d{3})+|\d{2,7})\s?Ft(?![\p{L}])/gu, '')
                 .replace(/(^|[^\p{L}])kr\.?(?![\p{L}])/giu, '$1')
                 .replace(new RegExp(`(^|[^\\p{L}])(${SMART_SYM_RE})(?![\\p{L}])`, 'gu'), '$1').replace(/[$€£¥₩₹₺円원]/g, '')
-                .replace(stripNum, '')
-                .replace(/\b(USD|EUR|GBP|PLN|CHF|JPY|CAD|AUD|NZD|SEK|NOK|DKK|CZK|HUF|CNY|HKD|SGD|KRW|INR|TRY|BRL)\b/gi, '')
+                .replace(stripNum, (num, at, all) => num.slice(0, num.length - smartTrimTitleNumber(num, all.slice(0, at), priceInfo.currency).length))
+                .replace(new RegExp(`\\b(${SMART_CODES})\\b`, 'g'), '')
+                .replace(new RegExp(`\\u0001\\s?(${SMART_CODES})\\b`, 'i'), '').replace(/\u0001/g, '')
                 // "zł" ends in a non-ASCII letter, so \b never matches after it: strip it on its own.
                 .replace(/(^|[^\p{L}])z[łlt1|](?!\p{L})/giu, '$1')
-                .replace(/\(\s*[-−]?\s*\d+\s?%\s*\)/g, '');
+                .replace(/\(\s*[-−]?\s*\d+\s?%\s*\)/g, '').replace(/(^|\s)[-−]\d+\s?%/g, '$1');
         }
-        title = title.replace(/[|;,\-–—]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+        // separators left over where the date and price were are removed; the ones that belong to the title
+        // stay ("Half-Life", "Warhammer 40,000", "Prince of Persia - The Lost Crown", "Steins;Gate")
+        title = title.replace(/[|\t]+/g, ' ').replace(/(^|[^\p{L}]);|;(?!\p{L})/gu, '$1 ').replace(/\(\s*\)/g, ' ').replace(/\s{2,}/g, ' ')
+            .replace(/(\s[-–—,:;])(?:\s?[-–—,:;])+(?=\s|$)/g, '$1').replace(/\s+,/g, ',')
+            .replace(/^[\s,:;\-–—]+|[\s,:;\-–—(]+$/g, '').trim();
         // Steam's purchase history has a "type" column (Purchase, Gift Purchase, Wallet funds...)
         title = title.replace(/\s*\+?\s*(gift purchase|in-game purchase|purchase|wallet funds|market transaction|geschenkkauf|kauf|achat|achat de cadeau|compra|acquisto|aankoop|zakup)\s*\+?$/i, (m, type) => (/wallet|market/i.test(type) ? ' (' + type + ')' : '')).trim();
         // a line with only a date (and a word like "Purchase") is kept for a moment: it belongs to the line next to it
@@ -1865,7 +2054,7 @@ function renderSmartImportPreview() {
 function commitSmartImport() {
     if (libraryBlocked()) return;
     const rows = [...document.querySelectorAll('#smartImportPreviewBody tr')];
-    const todayStr = todayLocal();
+    if (!rows.some(tr => tr.querySelector('.smart-cb').checked)) { showToastText('Tick at least one game first.'); return; }
     let added = 0, skipped = 0, duplicates = 0;
     const newlyAdded = [];
     const existingNames = new Set(games.map(g => (g.name || '').trim().toLowerCase()));
@@ -1882,10 +2071,10 @@ function commitSmartImport() {
         if (!name || isNaN(price) || price < 0) { skipped++; return; }
         if (isSuspiciousGameName(name)) { skipped++; return; }
         const nameKey = name.toLowerCase();
-        if (existingNames.has(nameKey)) { duplicates++; return; }
+        if (existingNames.has(nameKey)) { duplicates++; tr.remove(); return; }
         if (!getFullCurrencyList().includes(currency)) currency = defaultGameCurrency();
         if (isPriceTooHigh(price, currency)) { skipped++; return; }
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = todayStr;
+        if (!hasDate({ date })) date = '';      // no date on the receipt: left empty and listed under games to complete
 
         const newGame = { name, price, currency, source: defaultGameSource(), date, ownership: 'digital', priceChf: price * (rates[currency] || 1), id: newGameId() };
         if (games.length >= MAX_GAMES) { skipped++; return; }
@@ -1893,6 +2082,7 @@ function commitSmartImport() {
         existingNames.add(nameKey);
         newlyAdded.push(newGame);
         added++;
+        tr.remove();
     });
 
     if (added > 0) {
@@ -1908,6 +2098,8 @@ function commitSmartImport() {
         : (duplicates > 0 ? t('bulkAddAllDup').replace('{dup}', duplicates) : t('bulkAddNone'));
     showToastText(msg);
 
+    // rows that could not be added stay on the screen, so nothing typed in is lost
+    if (skipped) return;
     smartImportRows = [];
     toggleSmartImport(false);
 }
@@ -1956,6 +2148,7 @@ function lastSteamImport() {
     return present.length ? { at: rec.at, games: present } : null;
 }
 function undoSteamImport(skipConfirm) {
+    if (libraryBlocked()) return;
     const rec = lastSteamImport();
     if (!rec) { showToastText('Nothing from the last Steam import is left to remove.'); return; }
     const n = rec.games.length;
@@ -1976,7 +2169,7 @@ function renderSteamUndoNote() {
     ['steamUndoNote', 'missingUndoBtn'].forEach(id => { const el = $(id); if (el) el.hidden = !n; });
     const txt = $('steamUndoText');
     if (txt && n) {
-        const when = rec.at ? new Date(rec.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+        const when = rec.at ? new Date(rec.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
         txt.textContent = `Your last import${when ? ` on ${when}` : ''} added ${n} ${n === 1 ? 'game' : 'games'} that ${n === 1 ? 'is' : 'are'} still in your library.`;
     }
     const mb = $('missingUndoBtn');
@@ -2278,45 +2471,58 @@ function commitSteamImport() {
     }
 }
 
+const STORE_ALIASES = {
+    'steam': 'Steam', 'steampowered': 'Steam', 'gog': 'GOG', 'gog.com': 'GOG',
+    'epic': 'Epic Games', 'egs': 'Epic Games', 'epic games': 'Epic Games', 'epic games store': 'Epic Games', 'epic store': 'Epic Games',
+    'ps': 'PlayStation', 'ps3': 'PlayStation', 'ps4': 'PlayStation', 'ps5': 'PlayStation', 'psn': 'PlayStation', 'ps store': 'PlayStation', 'playstation': 'PlayStation', 'playstation store': 'PlayStation', 'playstation 4': 'PlayStation', 'playstation 5': 'PlayStation',
+    'xbox': 'Xbox', 'xbox one': 'Xbox', 'xbox series': 'Xbox', 'xbox series x': 'Xbox', 'xbox series s': 'Xbox', 'xbox store': 'Xbox', 'microsoft': 'Xbox', 'microsoft store': 'Xbox',
+    'nintendo': 'Nintendo', 'switch': 'Nintendo', 'switch 2': 'Nintendo', 'nintendo switch': 'Nintendo', 'nintendo switch 2': 'Nintendo', 'eshop': 'Nintendo', 'nintendo eshop': 'Nintendo',
+    'key': 'Kluczykarnia', 'keys': 'Kluczykarnia', 'key store': 'Kluczykarnia', 'key shop': 'Kluczykarnia', 'keyshop': 'Kluczykarnia', 'kluczykarnia': 'Kluczykarnia'
+};
+function storeFromText(text) {
+    const k = String(text || '').trim().toLowerCase();
+    if (!k) return defaultGameSource();
+    // any other shop sells keys (Kinguin, Eneba, Humble, Fanatical...)
+    return STORE_ALIASES[k] || STORE_ALIASES[k.replace(/\s+store$/, '')] || 'Kluczykarnia';
+}
+
+// One game per line: Title;Price;Currency;Source;Date. Lines that cannot be added stay in the box.
 function submitBulkAdd() {
     if (libraryBlocked()) return;
-    const raw = $('bulkAddTextarea').value;
-    const lines = raw.split('\n').map(l => l.trim()).filter(l => l.length > 0);
-    const todayStr = todayLocal();
-    let added = 0, skipped = 0, duplicates = 0;
-    const newlyAdded = [];
+    const box = $('bulkAddTextarea');
+    const lines = box.value.split('\n').map(l => l.trim()).filter(Boolean);
+    if (!lines.length) { showToastText('Paste at least one line first.'); return; }
+    let added = 0, duplicates = 0;
+    const left = [], newlyAdded = [];
     const existingNames = new Set(games.map(g => (g.name || '').trim().toLowerCase()));
 
-    lines.forEach(line => {
-        try {
-            const parts = line.split(';').map(p => p.trim());
-            const name = parts[0];
-            const price = parseFloat((parts[1] || '').replace(',', '.'));
-            if (!name || isNaN(price) || price < 0) { skipped++; return; }
-            if (isSuspiciousGameName(name)) { skipped++; return; }
-            const nameKey = name.trim().toLowerCase();
-            if (existingNames.has(nameKey)) { duplicates++; return; }
+    lines.forEach((line, n) => {
+        const parts = line.replace(/[\u00a0\u202f]/g, ' ').split(/[;\t]/).map(p => p.trim());
+        // a title may hold a semicolon ("Steins;Gate"): the price is the first part after it that is only an amount
+        const isAmount = (x) => /^[^\d-]{0,4}\d[\d .,']*[^\d]{0,4}$/.test(x);
+        const at = parts.findIndex((x, i) => i > 0 && isAmount(x));
+        if (at === -1) { if (n === 0 && /^(title|name|game)$/i.test(parts[0])) return; left.push(line); return; }
+        const name = parts.slice(0, at).join(';').trim();
+        const price = smartNormalizeNum(parts[at]);
+        if (!name || isNaN(price) || isSuspiciousGameName(name)) { left.push(line); return; }
+        const nameKey = name.toLowerCase();
+        if (existingNames.has(nameKey)) { duplicates++; return; }
 
-            let currency = (parts[2] || defaultGameCurrency()).trim().toUpperCase();
-            if (!getFullCurrencyList().includes(currency)) currency = defaultGameCurrency();
-            if (isPriceTooHigh(price, currency)) { skipped++; return; }
+        const all = getFullCurrencyList();
+        const inPrice = (smartTryParsePrice(parts[at]) || {}).currency;
+        const typed = (parts[at + 1] || '').toUpperCase();
+        const currency = all.includes(typed) ? typed : all.includes(inPrice) ? inPrice : defaultGameCurrency();
+        if (isPriceTooHigh(price, currency) || games.length >= MAX_GAMES) { left.push(line); return; }
 
-            let source = (parts[3] || defaultGameSource()).trim();
-            const knownPlatform = Object.keys(PLATFORM_META).find(p => p.toLowerCase() === source.toLowerCase());
-            source = knownPlatform || (source ? 'Kluczykarnia' : defaultGameSource());
+        const dateText = parts[at + 3] || '';
+        const date = dateText ? smartTryParseDate(dateText) : '';
+        if (date === null) { left.push(line); return; }      // something is written there, but it is not a date
 
-            let date = (parts[4] || '').trim();
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = todayStr;
-
-            const newGame = { name, price, currency, source, date, ownership: 'digital', priceChf: price * (rates[currency] || 1), id: newGameId() };
-            if (games.length >= MAX_GAMES) { skipped++; return; }
-            games.push(newGame);
-            existingNames.add(nameKey);
-            newlyAdded.push(newGame);
-            added++;
-        } catch (e) {
-            skipped++;
-        }
+        const newGame = { name, price, currency, source: storeFromText(parts[at + 2]), date, ownership: 'digital', priceChf: price * (rates[currency] || 1), id: newGameId() };
+        games.push(newGame);
+        existingNames.add(nameKey);
+        newlyAdded.push(newGame);
+        added++;
     });
 
     if (added > 0) {
@@ -2324,15 +2530,15 @@ function submitBulkAdd() {
         renderTable();
         persistData();
     }
-
+    const skipped = left.length;
     const msg = added > 0
         ? (duplicates > 0
             ? t('bulkAddResultDup').replace('{added}', added).replace('{skipped}', skipped).replace('{dup}', duplicates)
             : t('bulkAddResult').replace('{added}', added).replace('{skipped}', skipped))
-        : (duplicates > 0 ? t('bulkAddAllDup').replace('{dup}', duplicates) : t('bulkAddNone'));
+        : (duplicates > 0 && !skipped ? t('bulkAddAllDup').replace('{dup}', duplicates) : t('bulkAddNone'));
     showToastText(msg);
-
-    toggleBulkAdd(false);
+    if (skipped) box.value = left.join('\n');
+    else toggleBulkAdd(false);
 }
 
 let listHidden = false;
@@ -2493,7 +2699,7 @@ function renderGoals() {
     wishGoals.forEach((goal, idx) => {
         const target = Number(goal.targetAmount) || 0;
         const saved = Number(goal.savedAmount) || 0;
-        const pct = target > 0 ? Math.min(100, Math.round((saved / target) * 100)) : 0;
+        const pct = target > 0 ? Math.min(100, Math.floor((saved / target) * 100)) : 0;
         const reached = saved >= target && target > 0;
         const remaining = Math.max(0, target - saved);
         const card = document.createElement('div');
@@ -2520,7 +2726,7 @@ function renderGoals() {
 
 function updateGoalSaved(idx) {
     const input = $('goalSavedInput-' + idx);
-    if (!input || !wishGoals[idx]) return;
+    if (!input || !wishGoals[idx] || libraryBlocked()) return;
     const val = parseFloat(input.value);
     if (isNaN(val) || val < 0) return;
     wishGoals[idx].savedAmount = val;
@@ -2529,6 +2735,7 @@ function updateGoalSaved(idx) {
 }
 
 function deleteGoal(idx) {
+    if (libraryBlocked()) return;
     if (confirm(t('goalDeleteConfirm'))) {
         wishGoals.splice(idx, 1);
         renderGoals();
@@ -2552,6 +2759,7 @@ if (goalForm) {
         persistData();
         goalForm.reset();
         $('goalSavedAmount').value = 0;
+        $('goalCurrency').value = defaultGameCurrency();
     });
 }
 
@@ -2569,7 +2777,7 @@ const ACHIEVEMENTS = [
     { id: 'investor', icon: 'fa-sack-dollar', titleKey: 'achInvestorT', descKey: 'achInvestorD', kind: 'tier', tiers: [1000, 5000, 10000, 25000, 50000], unit: 'CHF',
         valueFn: (g) => g.reduce((s, x) => s + gameChf(x), 0) },
     { id: 'currencies', icon: 'fa-coins', titleKey: 'achCurrenciesT', descKey: 'achCurrenciesD', kind: 'tier', tiers: [2, 4, 6],
-        valueFn: (g) => new Set(g.map(x => (x.currency || 'PLN').toUpperCase())).size },
+        valueFn: (g) => new Set(g.filter(hasPrice).map(x => (x.currency || 'EUR').toUpperCase())).size },
     { id: 'veteran', icon: 'fa-hourglass-half', titleKey: 'achVeteranT', descKey: 'achVeteranD', kind: 'tier', tiers: [1, 3, 5], unit: 'years',
         valueFn: (g) => {
             if (g.length === 0) return 0;
@@ -2606,13 +2814,13 @@ function renderAchievements() {
             done = tierIdx >= 0;
             const maxed = tierIdx === tiers.length - 1;
             const next = maxed ? tiers[tierIdx] : tiers[tierIdx + 1];
-            pct = maxed ? 100 : Math.min(100, Math.round((value / next) * 100));
+            pct = maxed ? 100 : Math.min(100, Math.floor((value / next) * 100));
             state = maxed ? 'Done' : tierIdx < 0 ? 'Not yet' : `Level ${tierIdx + 1} of ${tiers.length}`;
             const num = (v) => Math.round(v).toLocaleString(currentLang);
             if (maxed) progress = `All ${tiers.length} levels done.`;
             else if (money) progress = `${amt(num(value))} of ${num(next)} ${displayCurrency()} for the next level.`;
             else if (def.unit === 'years') progress = `${Math.floor(value * 12)} of ${next * 12} months for the next level.`;
-            else progress = `${Math.round(value)} of ${next} ${ACH_NOUN[def.id] || ''} for the next level.`;
+            else progress = `${Math.floor(value)} of ${next} ${ACH_NOUN[def.id] || ''} for the next level.`;
             def._target = money ? `${num(next)} ${displayCurrency()}`
                 : def.unit === 'years' ? `${next} year${next === 1 ? '' : 's'}` : next;
         }
@@ -2947,7 +3155,7 @@ function renderList() {
     const dateFromF = $('dateFromFilter') ? $('dateFromFilter').value : '';
     const dateToF = $('dateToFilter') ? $('dateToFilter').value : '';
     const filterCur = getDisplayCurrency();
-    const toChf = (v) => (filterCur === 'CHF') ? v : v * (rates[filterCur] || 1);
+    const toChf = (v) => v * (rates[filterCur] || 1);
     updateFilterCurrencyLabels(filterCur);
     const indexed = games.map((g, i) => ({ g, i }));
 
@@ -2955,16 +3163,21 @@ function renderList() {
         const matchesSearch = g.name.toLowerCase().includes(q);
         const matchesSource = (srcFilter === 'all') || ((g.source || 'Steam') === srcFilter);
         const matchesOwnership = (ownFilter === 'all') || ((g.ownership || 'digital') === ownFilter);
-        const matchesPriceMin = isNaN(priceMinF) || gameChf(g, filterCur) >= toChf(priceMinF);
-        const matchesPriceMax = isNaN(priceMaxF) || gameChf(g, filterCur) <= toChf(priceMaxF);
+        const matchesPriceMin = isNaN(priceMinF) || (hasPrice(g) && gameChf(g, filterCur) >= toChf(priceMinF) - 1e-6);
+        const matchesPriceMax = isNaN(priceMaxF) || (hasPrice(g) && gameChf(g, filterCur) <= toChf(priceMaxF) + 1e-6);
         const matchesDateFrom = !dateFromF || (g.date && g.date >= dateFromF);
         const matchesDateTo = !dateToF || (g.date && g.date <= dateToF);
         const matchesMissing = !onlyMissing || isIncomplete(g);
         return matchesSearch && matchesSource && matchesOwnership && matchesPriceMin && matchesPriceMax && matchesDateFrom && matchesDateTo && matchesMissing;
     });
+    const byValue = sortKey === 'price' || sortKey === 'priceChf';
+    const hasKey = byValue ? hasPrice : sortKey === 'date' ? hasDate : () => true;
     visible.sort((a, b) => {
+        // games without a price or date come last, whichever way the list is sorted
+        const ka = hasKey(a.g), kb = hasKey(b.g);
+        if (!ka || !kb) return ka === kb ? nameOrder.compare(a.g.name, b.g.name) : ka ? -1 : 1;
         let va = a.g[sortKey], vb = b.g[sortKey];
-        if (sortKey === 'priceChf') { va = gameChf(a.g, filterCur); vb = gameChf(b.g, filterCur); }
+        if (byValue) { va = gameChf(a.g, filterCur); vb = gameChf(b.g, filterCur); }
         if (sortKey === 'source') { va = va || 'Steam'; vb = vb || 'Steam'; }
         if (sortKey === 'ownership') { va = va || 'digital'; vb = vb || 'digital'; }
         if (typeof va === 'string') return nameOrder.compare(va, vb) * sortDir;
@@ -3103,7 +3316,14 @@ function updateTotalDisplay() {
 }
 
 function onTotalCurrencyChange() {
-    localStorage.setItem('totalCurrencyManual', $('totalCurrency').value);
+    const cur = $('totalCurrency').value;
+    localStorage.setItem('totalCurrencyManual', cur);
+    // the same setting as "Preferred display currency": without saving it, the old one would be back after a reload
+    if (currentUser && syncBase && userProfile.currency !== cur) {
+        userProfile.currency = cur;
+        if ($('profCurrency')) $('profCurrency').value = cur;
+        writeProfile();
+    }
     updateFilterCurrencyLabels();
     rerenderAmounts();
 }
@@ -3160,7 +3380,7 @@ function renderOldestBacklog() {
 
 function setOldestStatus(index, status) {
     const g = games[index];
-    if (!g) return;
+    if (!g || libraryBlocked()) return;
     g.status = status;
     renderTable();
     persistData();
@@ -3310,14 +3530,14 @@ function renderSideCards() {
 
     const bySrc = {};
     games.forEach(g => { const s = g.source || 'Steam'; bySrc[s] = (bySrc[s] || 0) + gameChf(g); });
-    const rows = Object.entries(bySrc).sort((x, y) => y[1] - x[1]).slice(0, 6);
+    const rows = Object.entries(bySrc).filter(([, v], i, all) => v > 0 || all.every(x => !x[1])).sort((x, y) => y[1] - x[1]);
     const top = rows.length ? (rows[0][1] || 1) : 1;
-    bars.innerHTML = rows.map(([s, v]) => `<div class="bar-row"><span class="bar-name">${platformMeta(s).label()}</span><span class="bar-val">${fmt(v)} <small>${cur}</small></span><span class="bar-track"><i style="width:${Math.max(2, Math.round(v / top * 100))}%"></i></span></div>`).join('');
+    bars.innerHTML = rows.map(([s, v]) => `<div class="bar-row"><span class="bar-name">${platformMeta(s).label()}</span><span class="bar-val">${fmt(v)} <small>${cur}</small></span><span class="bar-track"><i style="width:${v > 0 ? Math.max(2, Math.round(v / top * 100)) : 0}%"></i></span></div>`).join('');
 
     const dated = games.filter(g => g.date && g.date.length >= 10).map(g => g.date).sort();
     const sumChf = games.reduce((s, g) => s + gameChf(g), 0);
     const priced = games.filter(hasPrice);
-    const priciest = games.reduce((m, g) => gameChf(g) > gameChf(m) ? g : m, games[0]);
+    const priciest = priced.reduce((m, g) => !m || gameChf(g) > gameChf(m) ? g : m, null);
     const physical = games.filter(g => (g.ownership || 'digital') === 'physical').length;
     const tracked = games.filter(g => g.status).length;
     const niceDate = humanDate;
@@ -3328,7 +3548,7 @@ function renderSideCards() {
         [dated.length ? niceDate(dated[0]) : '-', 'First purchase', ''],
         [dated.length ? niceDate(dated[dated.length - 1]) : '-', 'Latest purchase', ''],
         [priced.length ? `${fmt(sumChf / priced.length)} ${cur}` : '-', 'Average price per game', priced.length < games.length ? `Games without a price are left out.` : ''],
-        [`${fmt(gameChf(priciest))} ${cur}`, 'Most expensive game', priciest.name || ''],
+        [priciest ? `${fmt(gameChf(priciest))} ${cur}` : '-', 'Most expensive game', priciest ? priciest.name : ''],
         [String(boughtThisYear), 'Games bought this year', ''],
         [`${games.length - physical} / ${physical}`, 'Digital / physical copies', ''],
         [String(untracked), untracked === 1 ? 'Game without a status' : 'Games without a status', untracked ? 'Set a status so the numbers above are accurate.' : 'Every game has a status.']
@@ -3360,7 +3580,7 @@ function renderSideCards() {
             [`${fmt(deadChf)} ${cur}`, 'Sitting in games you have not played through',
                 `${dead.length} of ${games.length} games (${deadPct}% of what you spent) have no status or are marked Will play.`],
             [`${fmt(thisYearChf)} ${cur}`, 'Spent this year',
-                samePeriodChf > 0 ? `${change} compared with ${fmt(samePeriodChf)} ${cur} by this date last year.` : 'Nothing was bought by this date last year.']
+                samePeriodChf > 0 ? `${change} compared with ${fmt(samePeriodChf)} ${cur} by this date last year.` : 'No spending recorded by this date last year.']
         ];
         costEl.innerHTML = `<dl class="facts">${costFacts.map(([v, l, n]) => `<div class="fact"><dd>${escapeHtml(String(v))}</dd><dt>${escapeHtml(l)}</dt><small>${escapeHtml(String(n))}</small></div>`).join('')}</dl>`;
     }
@@ -3369,9 +3589,9 @@ function renderSideCards() {
     const habitsEl = $('habitsList');
     if (habitsEl) {
         const MS_DAY = 86400000;
-        const dayNum = (d) => Math.floor(new Date(d + 'T12:00:00').getTime() / MS_DAY);
+        const dayNum = (d) => Math.round(Date.parse(d + 'T00:00:00Z') / MS_DAY);
         const dates = [...new Set(games.map(g => g.date).filter(d => d && d.length >= 10 && !isNaN(new Date(d + 'T12:00:00'))))].sort();
-        const todayNum = Math.floor(Date.now() / MS_DAY);
+        const todayNum = dayNum(todayLocal());
         const monthName = (i) => new Date(2000, i, 15).toLocaleDateString('en-GB', { month: 'long' });
         const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
         const habitFacts = [];
@@ -3429,20 +3649,22 @@ function renderSideCards() {
         const band = (lo) => pcts[edges.indexOf(lo)];
         const nf = (n) => n.toLocaleString(currentLang, { maximumFractionDigits: 2 });
         habitFacts.push([`${fmt(medianChf)} ${cur}`, 'Median price per game',
-            `Half of your games cost less than this. By price: ${band(0, limits[0])}% under ${nf(limits[0])} ${cur}, ${band(limits[0], limits[1])}% ${nf(limits[0])}-${nf(limits[1])} ${cur}, ${band(limits[1], limits[2])}% ${nf(limits[1])}-${nf(limits[2])} ${cur}, ${band(limits[2], Infinity)}% over ${nf(limits[2])} ${cur}.`]);
+            `Half of your games cost this much or less. By price: ${band(0, limits[0])}% under ${nf(limits[0])} ${cur}, ${band(limits[0], limits[1])}% ${nf(limits[0])}-${nf(limits[1])} ${cur}, ${band(limits[1], limits[2])}% ${nf(limits[1])}-${nf(limits[2])} ${cur}, ${band(limits[2], Infinity)}% over ${nf(limits[2])} ${cur}.`]);
         }
 
         // which currencies you pay in
         const byCur = {};
-        games.forEach(g => { const c = g.currency || 'EUR'; byCur[c] = (byCur[c] || 0) + 1; });
+        priced.forEach(g => { const c = g.currency || 'EUR'; byCur[c] = (byCur[c] || 0) + 1; });
         const curRows = Object.entries(byCur).sort((a, b) => b[1] - a[1]);
-        const curPct = curRows.slice(0, 3).map(([c, n]) => [c, Math.round(n / games.length * 100)]);
+        if (curRows.length) {
+        const curPct = curRows.slice(0, 3).map(([c, n]) => [c, Math.round(n / priced.length * 100)]);
         const tied = curRows.filter(([, n]) => n === curRows[0][1]).map(([c]) => c);
         habitFacts.push(tied.length > 1
             ? [tied.slice(0, 3).join(' / '), 'Currencies you pay in most', `A tie: ${tied.length === curRows.length ? 'each currency' : 'each of these'} has ${curPct[0][1]}% of your purchases.`]
             : [curRows[0][0], 'Currency you pay in most', curRows.length === 1
                 ? `All of your purchases were in ${curRows[0][0]}.`
                 : `${curPct[0][1]}% of your purchases were in ${curPct[0][0]}` + curPct.slice(1).map(([c, p]) => `, ${p}% in ${c}`).join('') + '.']);
+        }
 
         habitsEl.innerHTML = `<dl class="facts">${habitFacts.map(([v, l, n]) => `<div class="fact"><dd>${escapeHtml(String(v))}</dd><dt>${escapeHtml(l)}</dt><small>${escapeHtml(String(n))}</small></div>`).join('')}</dl>`;
     }
@@ -3488,7 +3710,7 @@ function updateStats() {
             else {
                 // spending less is the good direction for a wallet
                 spentTrendEl.classList.add(pct > 0 ? 'trend-up' : 'trend-down');
-                spentTrendEl.innerHTML = `<i class="fa-solid fa-arrow-${pct > 0 ? 'up' : 'down'}"></i> ${pct > 0 ? '+' : ''}${pct}% vs 1-${now.getDate()} ${monthLabel(prevYm)}`;
+                spentTrendEl.innerHTML = `<i class="fa-solid fa-arrow-${pct > 0 ? 'up' : 'down'}"></i> ${pct > 0 ? '+' : ''}${pct}% vs 1-${Math.min(now.getDate(), new Date(now.getFullYear(), now.getMonth(), 0).getDate())} ${monthLabel(prevYm)}`;
             }
         } else {
             spentTrendEl.textContent = '';
@@ -3648,7 +3870,7 @@ function updateCharts() {
     $('chartGranularity').style.display = (type === 'sources' || type === 'ownership' || type === 'yoy') ? 'none' : '';
 
     if (mainChart) mainChart.destroy();
-    try { const sel = $('chartType'); $('mainChart').setAttribute('aria-label', 'Chart: ' + sel.options[sel.selectedIndex].text + (gran && sel.value !== 'sources' ? ' (' + gran + ')' : '')); } catch (e) {}
+    try { const sel = $('chartType'); $('mainChart').setAttribute('aria-label', 'Chart: ' + sel.options[sel.selectedIndex].text + ($('chartGranularity').style.display !== 'none' ? ' (per ' + gran + ')' : '')); } catch (e) {}
     const ctx = $('mainChart');
     const gridColor = cssVar('--border');
 
@@ -3792,7 +4014,23 @@ function updateCharts() {
     }), gran);
     labels.forEach(l => { counts[l] = counts[l] || 0; });
 
-    if (type === 'purchases') {
+    if (type === 'spend') {
+        const cur = displayCurrency(), rate = rates[cur] || 1;
+        const sums = {};
+        games.forEach(g => { const k = periodKey(g.date, gran); if (k) sums[k] = (sums[k] || 0) + gameChf(g) / rate; });
+        mainChart = new Chart(ctx, {
+            type: 'bar',
+            data: { labels: periodLabels(labels, gran), datasets: [{ label: cur, data: labels.map(l => Math.round((sums[l] || 0) * 100) / 100), backgroundColor: labels.map(l => l === periodKey(todayLocal(), gran) ? cssVar('--steam-blue') : cssVar('--text-dim')), hoverBackgroundColor: cssVar('--text-light'), borderRadius: 0, maxBarThickness: 28 }] },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, ticks: moneyTicks(), grid: { color: gridColor }, border: { display: false } },
+                    x: { grid: { display: false }, border: { display: false }, ticks: X_TICKS }
+                },
+                plugins: { legend: { display: false }, title: chartTitle(t('chartSpendTitle').replace('{gran}', gran).replace('{cur}', cur)), tooltip: moneyTooltip() }
+            }
+        });
+    } else if (type === 'purchases') {
         const maxCount = Math.max(1, ...labels.map(l => counts[l]));
         mainChart = new Chart(ctx, {
             type: 'bar',
@@ -3947,7 +4185,7 @@ function layoutReceipt(ctx, period, draw) {
     pair('Printed', new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }));
     const nick = (userProfile && userProfile.nickname) || '';
     if (nick) pair('Customer', nick.length > 28 ? nick.slice(0, 27) + '…' : nick);
-    pair('Amounts in', `${cur}, today's rates`);
+    pair('Amounts in', cur);
     rule(16, 14);
 
     // items
@@ -4105,10 +4343,15 @@ function updateCookieConsentTexts() {
     $('cookieMoreInfoBtn').textContent = 'Privacy';
     $('cookieAcceptBtn').textContent = t('cookieAcceptBtn');
 }
-function clearLocalData() {
-    if (!confirm(t('clearLocalConfirm'))) return;
+async function clearLocalData() {
+    if (!confirm(t('clearLocalConfirm') + (pendingSave ? ' Some changes are not saved to your account yet and will be lost.' : ''))) return;
+    pendingSave = false; clearTimeout(saveRetryTimer);
+    try { if (auth && currentUser) await auth.signOut(); } catch (e) {}
     try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
-    location.reload();
+    // files kept for working offline, and the language files of the text reader
+    try { if (window.caches) await Promise.all((await caches.keys()).map(k => caches.delete(k))); } catch (e) {}
+    try { indexedDB.deleteDatabase('keyval-store'); } catch (e) {}
+    location.href = '/';
 }
 
 function dismissStorageNotice() {
@@ -4132,6 +4375,8 @@ function cssVar(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
+let themePickedAt = 0;
+function currentTheme() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
 function applyTheme(theme, persist) {
     theme = (theme === 'light') ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', theme);
@@ -4141,7 +4386,8 @@ function applyTheme(theme, persist) {
     const ps = document.getElementById('profTheme');
     if (ps) ps.value = theme;
     if (typeof Chart !== 'undefined') Chart.defaults.color = cssVar('--text-dim');
-    if (persist) localStorage.setItem('theme', theme);
+    if (persist) { localStorage.setItem('theme', theme); themePickedAt = Date.now(); }
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', theme === 'light' ? '#f1f2f6' : '#0b0c10'));
     try { if (typeof updateCharts === 'function') updateCharts(); } catch (e) {}
 }
 function toggleTheme() {
@@ -4163,6 +4409,10 @@ document.addEventListener('keydown', (e) => {
 // no saved choice: follow the system setting
 function systemTheme() { return (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark'; }
 function initTheme() { applyTheme(localStorage.getItem('theme') || systemTheme(), false); }
+if (window.matchMedia) {
+    const mq = matchMedia('(prefers-color-scheme: light)');
+    if (mq.addEventListener) mq.addEventListener('change', () => { if (!localStorage.getItem('theme')) initTheme(); });
+}
 
 function updateHomeGate() {
     const logged = !!currentUser;
@@ -4183,7 +4433,7 @@ function updateHomeGate() {
 function showBanGate(reason, until) {
     banGateActive = true;
     if ($('banGateReason')) $('banGateReason').textContent = reason || t('banGateNoReason');
-    if ($('banGateUntil')) $('banGateUntil').textContent = until ? (t('banGateUntilPrefix') + ' ' + until.toLocaleString(currentLang)) : t('banGatePermanent');
+    if ($('banGateUntil')) $('banGateUntil').textContent = until ? (t('banGateUntilPrefix') + ' ' + until.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) + '.') : t('banGatePermanent');
     updateHomeGate();
 }
 
@@ -4199,7 +4449,7 @@ async function resendVerificationEmail() {
         await currentUser.sendEmailVerification();
         showToast('verifyEmailSent');
     } catch (e) {
-        showToast('authErrGeneric');
+        showToast(mapAuthError(e && e.code));
     }
 }
 
@@ -4209,13 +4459,14 @@ async function recheckVerification() {
         await currentUser.reload();
         currentUser = auth.currentUser;
         if (currentUser && currentUser.emailVerified) {
+            try { await currentUser.getIdToken(true); } catch (e) {}   // the login token still says "not verified" until it is renewed
             showToast('verifyNowVerified');
             updateHomeGate();
             updateAuthUI();
         } else {
             showToast('verifyStillNotVerified');
         }
-    } catch (e) {}
+    } catch (e) { showToast(mapAuthError(e && e.code)); }
 }
 
 function goRegister() { showView('auth'); setAuthMode('register'); }
@@ -4228,7 +4479,9 @@ async function writeProfile() {
     try {
         await db.collection('users').doc(currentUser.uid).set({ profile }, { merge: true });
         if (syncBase) syncBase.profile = profile;
+        writeOfflineCopy();
         syncSharedLibrary();
+        updateLeaderboardEntry();      // the ranking shows the nickname too
         return true;
     } catch (e) { console.warn('writeProfile', e); return false; }
 }
@@ -4246,6 +4499,7 @@ function applyGameFormDefaults() {
     if (editingIndex !== -1) return;
     if ($('gameCurrency')) $('gameCurrency').value = defaultGameCurrency();
     if ($('gameSource')) $('gameSource').value = defaultGameSource();
+    if ($('goalCurrency')) $('goalCurrency').value = defaultGameCurrency();
 }
 function fillDefaultSelects() {
     const ds = $('profDefSource'), dc = $('profDefCurrency');
@@ -4263,7 +4517,8 @@ function applyProfile() {
     if ($('profCurrency')) $('profCurrency').value = (userProfile && userProfile.currency) || $('totalCurrency').value;
     const th = (userProfile && userProfile.theme) ? userProfile.theme : (localStorage.getItem('theme') || systemTheme());
     applyTheme(th, false);
-    localStorage.setItem('theme', th);
+    // only a real choice is remembered; without one the app keeps following the system setting
+    if (userProfile && userProfile.theme) localStorage.setItem('theme', th);
     if ($('loggedEmail') && currentUser) $('loggedEmail').textContent = nick || currentUser.email;
     if (userProfile && userProfile.currency) {
         $('totalCurrency').value = userProfile.currency;
@@ -4292,6 +4547,7 @@ function updateAccountMetaUI() {
         const msg = $('profileMsg'); msg.className = 'auth-msg';
         if (libraryBlocked()) return;
         const newNick = $('profNickname').value.trim().slice(0, 32);
+        if (newNick && isBadNickname(newNick)) { msg.textContent = t('authErrNickname'); msg.className = 'auth-msg show error'; return; }
         const oldKey = ((userProfile && userProfile.nickname) || '').trim().toLowerCase();
         const newKey = newNick.toLowerCase();
         // a changed nickname must be free; its record is claimed before the profile is saved
@@ -4414,7 +4670,7 @@ async function handleImportFile(event) {
             const ownership = g.ownership === 'physical' ? 'physical' : 'digital';
             const validStatuses = ['completed', 'not_completed', 'in_progress', 'endless', 'wont_play'];
             const status = validStatuses.includes(g.status) ? g.status : null;
-            const date = (typeof g.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(g.date)) ? g.date : (g.date === '' ? '' : todayLocal());
+            const date = (typeof g.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(g.date)) ? g.date : '';
             // keep the value from the day it was bought, unless the file holds something out of proportion
             const nowChf = noPrice ? 0 : price * (rates[currency] || 1), savedChf = Number(g.priceChf);
             const priceChf = (savedChf > nowChf / 5 && savedChf < nowChf * 5) ? savedChf : nowChf;
@@ -4473,7 +4729,10 @@ async function deleteMyAccount() {
             }
             await db.collection('users').doc(uid).delete();
         }
+        const goneUid = currentUser.uid;
+        pendingSave = false; clearTimeout(saveRetryTimer);
         await currentUser.delete();
+        try { ['bwPending:' + goneUid, 'steamLastImport:' + goneUid, 'steamProfile'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
         games = [];
         userProfile = { nickname: '', currency: '', theme: '' };
         showToastText(t('accountDeleted'));
@@ -4556,7 +4815,7 @@ function yearStats(year, untilMd) {
     yGames.forEach(g => { const m = (g.date || '').slice(0, 7); if (m) monthCounts[m] = (monthCounts[m] || 0) + 1; });
     const topMonth = Object.entries(monthCounts).sort((a, b) => b[1] - a[1])[0] || null;
 
-    const priciest = yGames.slice().sort((a, b) => gameChf(b) - gameChf(a))[0] || null;
+    const priciest = yGames.filter(hasPrice).sort((a, b) => gameChf(b) - gameChf(a))[0] || null;
     const completed = yGames.filter(g => g.status === 'completed').length;
 
     return {
@@ -4584,6 +4843,10 @@ function monthLabel(monthKey) {
     return names[mIdx] || monthKey;
 }
 
+// "Mar" inside one year, "Mar 2024" when all years are shown together
+function topMonthText(stats) { return stats.topMonth ? monthLabel(stats.topMonth[0]) + (stats.year === 'all' ? ' ' + stats.topMonth[0].slice(0, 4) : '') : '-'; }
+function gamesBought(n) { return `${n} ${n === 1 ? 'game' : 'games'} bought`; }
+
 function renderYearReview() {
     const year = $('yearReviewSelect').value || String(new Date().getFullYear());
     const A = yearStats(year);
@@ -4606,7 +4869,7 @@ function renderYearReview() {
         $('yrTotal').innerHTML = `${moneyStr(A.totalChf)} <small>${displayCurrency()}</small>`;
         $('yrGames').textContent = A.count;
         $('yrTopPlatform').textContent = A.topPlatform ? platformMeta(A.topPlatform[0]).label() : '-';
-        $('yrTopMonth').textContent = A.topMonth ? `${monthLabel(A.topMonth[0])} (${A.topMonth[1]})` : '-';
+        $('yrTopMonth').textContent = A.topMonth ? `${topMonthText(A)} (${A.topMonth[1]})` : '-';
         $('yrExpensive').innerHTML = A.priciest
             ? `${t('yrMostExpensive')}: <strong style="color:var(--text-white);">${escapeHtml(A.priciest.name)}</strong> (${moneyStr(gameChf(A.priciest))} ${displayCurrency()})`
             : '';
@@ -4779,14 +5042,17 @@ function showAllYearsChart() {
     wrap.style.display = open ? 'block' : 'none';
     if (!open) return;
 
-    const years = Array.from(new Set(games.map(g => (g.date || '').slice(0, 4)).filter(Boolean))).sort();
+    const known = games.filter(hasDate).map(g => +g.date.slice(0, 4));
+    if (!known.length) { wrap.style.display = 'none'; showToastText('Add a purchase date to your games first.'); return; }
+    // years without a purchase keep their place, so a gap looks like a gap
+    const firstY = Math.max(Math.min(...known), Math.max(...known) - 60);
+    const years = Array.from({ length: Math.max(...known) - firstY + 1 }, (_, i) => String(firstY + i));
     const totals = years.map(y => Math.round(chfToDisplay(games.filter(g => (g.date || '').startsWith(y))
         .reduce((s, g) => s + gameChf(g), 0)) * 100) / 100);
     const counts = years.map(y => games.filter(g => (g.date || '').startsWith(y)).length);
 
     const css = getComputedStyle(document.documentElement);
-    const coin = css.getPropertyValue('--coin').trim() || '#f0b429';
-    const accent = css.getPropertyValue('--steam-blue').trim() || '#ff6b3d';
+    const accent = css.getPropertyValue('--steam-blue').trim() || '#7084ff';
     const dim = css.getPropertyValue('--text-dim').trim() || '#78829a';
     const border = css.getPropertyValue('--border').trim() || '#232a38';
 
@@ -4796,8 +5062,8 @@ function showAllYearsChart() {
         data: {
             labels: years,
             datasets: [
-                { type: 'bar', label: t('yrTotalSpent') + ` (${displayCurrency()})`, data: totals, backgroundColor: coin, borderRadius: 0, yAxisID: 'y' },
-                { type: 'line', label: t('yrGamesLabel'), data: counts, borderColor: accent, backgroundColor: accent, borderWidth: 2, pointRadius: 2, tension: 0, yAxisID: 'y1' }
+                { type: 'bar', label: t('yrTotalSpent') + ` (${displayCurrency()})`, data: totals, backgroundColor: dim, borderRadius: 0, yAxisID: 'y', order: 1 },
+                { type: 'line', label: t('yrGamesLabel'), data: counts, borderColor: accent, backgroundColor: accent, borderWidth: 2, pointRadius: 2, tension: 0, yAxisID: 'y1', order: 0 }
             ]
         },
         options: {
@@ -4828,10 +5094,10 @@ function buildWrappedSlides(year) {
     if (A.count > 0) {
         slides.push({ kind: 'stat', icon: 'fa-coins', label: t(isAll ? 'yrTotalSpentAll' : 'yrTotalSpent'), value: moneyStr(A.totalChf), unit: displayCurrency(), numeric: !amountsHidden });
         slides.push({ kind: 'stat', icon: 'fa-layer-group', label: t('yrGamesLabel'), value: String(A.count), unit: '', numeric: true });
-        if (A.topPlatform) slides.push({ kind: 'stat', icon: 'fa-gamepad', label: t('yrPlatformLabel'), value: platformMeta(A.topPlatform[0]).label(), unit: '', sub: `${A.topPlatform[1]} ${t('yrGamesLabel').toLowerCase()}` });
+        if (A.topPlatform) slides.push({ kind: 'stat', icon: 'fa-gamepad', label: t('yrPlatformLabel'), value: platformMeta(A.topPlatform[0]).label(), unit: '', sub: gamesBought(A.topPlatform[1]) });
         if (A.priciest) slides.push({ kind: 'stat', icon: 'fa-crown', label: t('yrMostExpensive'), value: A.priciest.name, unit: '', sub: `${moneyStr(gameChf(A.priciest))} ${displayCurrency()}` });
-        if (firstGame) slides.push({ kind: 'stat', icon: 'fa-flag-checkered', label: t('yrFirstGame'), value: firstGame.name, unit: '', sub: firstGame.date });
-        if (A.topMonth) slides.push({ kind: 'stat', icon: 'fa-calendar-days', label: t('yrMonthLabel'), value: monthLabel(A.topMonth[0]), unit: '', sub: `${A.topMonth[1]} ${t('yrGamesLabel').toLowerCase()}` });
+        if (firstGame) slides.push({ kind: 'stat', icon: 'fa-flag-checkered', label: t('yrFirstGame'), value: firstGame.name, unit: '', sub: humanDate(firstGame.date) });
+        if (A.topMonth) slides.push({ kind: 'stat', icon: 'fa-calendar-days', label: t('yrMonthLabel'), value: topMonthText(A), unit: '', sub: gamesBought(A.topMonth[1]) });
         slides.push({ kind: 'stat', icon: 'fa-check-double', label: t('yrCompletedLabel'), value: String(A.completed), unit: `/ ${A.count}`, numeric: true });
     }
     slides.push({ kind: 'outro', year: yl, all: isAll });
@@ -4896,8 +5162,8 @@ async function downloadWrappedSlide() {
     const ctx = canvas.getContext('2d');
 
     const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, '#1c1b19');
-    grad.addColorStop(1, '#121110');
+    grad.addColorStop(0, '#16171d');
+    grad.addColorStop(1, '#0b0c10');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
@@ -4924,7 +5190,7 @@ async function downloadWrappedSlide() {
         ctx.fillStyle = '#a8a296';
         ctx.font = `600 13px ${CANVAS_SANS}`;
         ctx.fillText(s.label, w / 2, h / 2 - 60);
-        ctx.fillStyle = '#f0b429';
+        ctx.fillStyle = '#7084ff';
         const valueFace = s.numeric ? CANVAS_NUM : CANVAS_SANS;
         ctx.font = s.value.length > 16 ? `600 40px ${valueFace}` : `700 64px ${valueFace}`;
         wrapCanvasText(ctx, s.value, w / 2, h / 2, w - 140, 56);
@@ -4947,71 +5213,47 @@ async function downloadYearReviewImage() {
     if (!canvasFontsReady) await ensureCanvasFonts();
     const year = $('yrYear').textContent;
     const isAll = $('yearReviewSelect').value === 'all';
-    const w = 800, h = 1000;
+    const w = 1080, h = 1080;
     const canvas = document.createElement('canvas');
     canvas.width = w; canvas.height = h;
     const ctx = canvas.getContext('2d');
-
-    const grad = ctx.createLinearGradient(0, 0, w * 0.3, h);
-    grad.addColorStop(0, '#1c1b19');
-    grad.addColorStop(0.7, '#121110');
-    ctx.fillStyle = grad;
+    ctx.fillStyle = '#0b0c10';
     ctx.fillRect(0, 0, w, h);
 
     ctx.textAlign = 'center';
-    ctx.strokeStyle = '#ff6b3d';
-    ctx.lineWidth = 1.5;
-    
-    ctx.strokeRect(60, 60, 160, 36);
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#ff6b3d';
-    ctx.font = `600 14px ${CANVAS_SANS}`;
-    ctx.fillText('BACKLOG WALLET', 140, 83);
-
-    ctx.fillStyle = '#8a96a3';
-    ctx.font = `500 26px ${CANVAS_NUM}`;
-    ctx.fillText(year, w / 2, 170);
-
-    ctx.fillStyle = '#8a96a3';
-    ctx.font = `600 11px ${CANVAS_SANS}`;
-    ctx.fillText(t(isAll ? 'yrTotalSpentAll' : 'yrTotalSpent'), w / 2, 220);
-
-    ctx.fillStyle = '#f5f1e8';
-    ctx.font = `600 72px ${CANVAS_NUM}`;
-    ctx.fillText($('yrTotal').textContent.replace('CHF', '').trim(), w / 2, 310);
-    ctx.fillStyle = '#8a96a3';
-    ctx.font = `400 20px ${CANVAS_SANS}`;
-    ctx.fillText('CHF', w / 2, 345);
+    // text that is too wide for its place is set smaller instead of running into its neighbour
+    const line = (text, x, y, weight, size, color, maxW) => {
+        ctx.fillStyle = color;
+        do { ctx.font = `${weight} ${size}px ${CANVAS_SANS}`; size -= 2; } while (size > 14 && ctx.measureText(text).width > maxW);
+        ctx.fillText(text, x, y);
+    };
+    const dim = '#9ba0ad', white = '#f4f5f8', blue = '#7084ff';
+    line('Backlog Wallet', w / 2, 130, 700, 34, white, 900);
+    line(year, w / 2, 262, 500, 54, dim, 900);
+    line(t(isAll ? 'yrTotalSpentAll' : 'yrTotalSpent'), w / 2, 352, 500, 28, dim, 900);
+    line(moneyStr(yearStats($('yearReviewSelect').value).totalChf), w / 2, 484, 700, 128, white, 920);
+    line(displayCurrency(), w / 2, 544, 500, 34, dim, 900);
 
     const stats = [
         [$('yrGames').textContent, t('yrGamesLabel')],
         [$('yrTopPlatform').textContent, t('yrPlatformLabel')],
         [$('yrTopMonth').textContent, t('yrMonthLabel')]
     ];
-    const colW = w / 3;
-    stats.forEach((s, i) => {
-        const cx = colW * i + colW / 2;
-        ctx.fillStyle = '#ff6b3d';
-        ctx.font = `600 24px ${CANVAS_NUM}`;
-        ctx.fillText(s[0], cx, 430);
-        ctx.fillStyle = '#8a96a3';
-        ctx.font = `600 10px ${CANVAS_SANS}`;
-        ctx.fillText(String(s[1]), cx, 452);
+    const colW = (w - 120) / 3;
+    stats.forEach((st, i) => {
+        const cx = 60 + colW * i + colW / 2;
+        line(st[0], cx, 690, 600, 42, blue, colW - 30);
+        line(String(st[1]), cx, 734, 500, 24, dim, colW - 30);
     });
 
-    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-    
-    ctx.beginPath(); ctx.moveTo(80, 500); ctx.lineTo(w - 80, 500); ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.fillStyle = '#262832';
+    ctx.fillRect(100, 800, w - 200, 2);
 
-    ctx.fillStyle = '#dce3e9';
-    ctx.font = `400 14px ${CANVAS_SANS}`;
-    const highlightText = $('yrExpensive').textContent || '';
-    wrapCanvasText(ctx, highlightText, w / 2, 540, w - 160, 20);
+    ctx.fillStyle = white;
+    ctx.font = `400 28px ${CANVAS_SANS}`;
+    wrapCanvasText(ctx, $('yrExpensive').textContent || '', w / 2, 866, w - 220, 38);
 
-    ctx.fillStyle = '#6e7982';
-    ctx.font = `400 11px ${CANVAS_NUM}`;
-    ctx.fillText('backlogwallet.com', w / 2, h - 40);
+    line('backlogwallet.com', w / 2, h - 60, 400, 24, dim, 900);
 
     savePng(canvas, `backlog-wallet-${isAll ? 'all-time' : year}.png`);
 }
@@ -5090,9 +5332,9 @@ function setRankingCta(kind) {
     const box = $('rankingEmptyMsg');
     if (!box) return;
     const texts = {
-        empty: ['Nobody is in the ranking yet', 'Join it and your library value is the first entry. Only your nickname and the total are shown.'],
+        empty: ['Nobody is in the ranking yet', 'Join it and your library value is the first entry. Only your nickname, the total and the number of games are shown.'],
         alone: ['Nobody else has joined yet', 'You are in the ranking. Other players appear here once they join.'],
-        join: ['', 'You are not in the ranking. Only your nickname and your library value would be shown.'],
+        join: ['', 'You are not in the ranking. Only your nickname, your library value and the number of games would be shown.'],
         error: ['Could not load the ranking', 'Check your connection and open this page again.']
     };
     if (!kind) { box.hidden = true; return; }
@@ -5107,15 +5349,18 @@ async function joinRankingFromView() {
     updateRankingUI();
     renderRanking();
 }
+let rankingToken = 0;
 async function renderRanking() {
     const tbody = $('rankingTbody');
     const wrap = $('rankingTableWrap');
     if (!tbody) return;
-    tbody.innerHTML = '';
+    const token = ++rankingToken;      // only the newest of two overlapping loads may draw
     const showTable = (on) => { if (wrap) wrap.hidden = !on; };
     if (!db) { showTable(false); setRankingCta('error'); return; }
     try {
         const snap = await db.collection('leaderboard').orderBy('totalEur', 'desc').limit(100).get();
+        if (token !== rankingToken) return;
+        tbody.innerHTML = '';
         const others = snap.docs ? snap.docs.filter(d => !currentUser || d.id !== currentUser.uid).length : snap.size;
         if (snap.empty) { showTable(false); setRankingCta(rankingOptIn ? 'alone' : 'empty'); return; }
         showTable(true);
@@ -5128,10 +5373,11 @@ async function renderRanking() {
             const name = escapeHtml(String(d.nickname || t('anonNickname')).slice(0, 40));
             const tr = document.createElement('tr');
             if (isYou) tr.style.color = 'var(--steam-blue)';
-            tr.innerHTML = `<td>${rank}</td><td>${name}${isYou ? ' <em>(' + t('rankingYou') + ')</em>' : ''}</td><td>${amt((Number(d.totalEur) || 0).toFixed(2))}</td>`;
+            tr.innerHTML = `<td>${rank}</td><td>${name}${isYou ? ' <em>(' + t('rankingYou') + ')</em>' : ''}</td><td>${amt((Number(d.totalEur) || 0).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}</td><td>${Number(d.gamesCount) || 0}</td>`;
             tbody.appendChild(tr);
         });
     } catch (e) {
+        if (token !== rankingToken) return;
         console.error(e);
         showTable(false);
         setRankingCta('error');
@@ -5151,7 +5397,7 @@ function updateRankingUI() {
 function renderStoredSummary() {
     const el = $('storedSummary');
     if (!el || !currentUser) return;
-    const fmt = (iso) => { const d = iso ? new Date(iso) : null; return (d && !isNaN(d)) ? d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '-'; };
+    const fmt = (iso) => { const d = iso ? new Date(iso) : null; return (d && !isNaN(d)) ? d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' }) : '-'; };
     const registered = userMeta.registeredAt || (currentUser.metadata && currentUser.metadata.creationTime) || null;
     const rows = [
         ['stEmail', currentUser.email || '-'],
@@ -5170,13 +5416,18 @@ async function toggleRanking(enabled) {
     if (!db || !currentUser) return;
     if (libraryBlocked()) { updateRankingUI(); return; }
     try {
+        switchRev++;
         await db.collection('users').doc(currentUser.uid).set({ rankingOptIn: enabled }, { merge: true });
         rankingOptIn = enabled;
-        rankingCleaned = false;
-        await updateLeaderboardEntry();
+        rankingCleaned = !enabled;
+        switchRev++;
+        // leaving: if the entry cannot be removed, say so instead of "no longer listed"
+        if (enabled) await updateLeaderboardEntry(); else await db.collection('leaderboard').doc(currentUser.uid).delete();
+        updateRankingUI();
         showToastText(enabled ? t('rankOnMsg') : t('rankOffMsg'));
     } catch (e) {
-        showToastText('Could not change the ranking setting.');
+        showToastText(enabled ? 'Could not join the ranking. Try again.' : 'You may still be listed. Check your connection and turn it off again.');
+        if (!enabled) rankingOptIn = true;
         updateRankingUI();
     }
 }
@@ -5214,8 +5465,10 @@ async function syncSharedLibrary(force) {
     if (!force && sig === lastSharedSig) return;
     try {
         payload.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
-        await db.collection('shared').doc(currentUser.uid).set(payload);
+        const ref = db.collection('shared').doc(currentUser.uid);
+        await ref.set(payload);
         lastSharedSig = sig;
+        if (!publicShareEnabled) { lastSharedSig = ''; await ref.delete(); }      // switched off while this was being sent
     } catch (e) { console.warn('shared sync', e && e.code); }
 }
 
@@ -5223,15 +5476,19 @@ async function togglePublicShare(enabled) {
     if (!db || !currentUser) return;
     if (libraryBlocked()) { updatePublicShareUI(); return; }
     try {
+        switchRev++;
         await db.collection('users').doc(currentUser.uid).set({ publicShare: enabled }, { merge: true });
         publicShareEnabled = enabled;
+        switchRev++;
         if (enabled) await syncSharedLibrary(true);
-        else { lastSharedSig = ''; try { await db.collection('shared').doc(currentUser.uid).delete(); } catch (e) {} }
+        // if the public copy cannot be removed, say so instead of "sharing disabled"
+        else { lastSharedSig = ''; await db.collection('shared').doc(currentUser.uid).delete(); }
         updatePublicShareUI();
         showToastText(enabled ? t('shareEnabledMsg') : t('shareDisabledMsg'));
     } catch (e) {
-        showToastText('Could not change the sharing setting.');
-        if ($('publicShareToggle')) $('publicShareToggle').checked = publicShareEnabled;
+        showToastText(enabled ? 'Could not turn on the public link. Try again.' : 'The public link may still work. Check your connection and turn it off again.');
+        if (!enabled) publicShareEnabled = true;      // still on until the public copy is really gone
+        updatePublicShareUI();
     }
 }
 
@@ -5239,7 +5496,8 @@ function copyPublicShareLink() {
     const input = $('publicShareLink');
     input.select();
     input.setSelectionRange(0, 99999);
-    navigator.clipboard && navigator.clipboard.writeText(input.value).then(() => showToastText(t('linkCopiedMsg')));
+    const old = () => { let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} showToastText(ok ? t('linkCopiedMsg') : 'Could not copy. Select the link and copy it by hand.'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(input.value).then(() => showToastText(t('linkCopiedMsg')), old); else old();
 }
 
 async function initPublicShareIfNeeded() {
@@ -5268,7 +5526,7 @@ async function initPublicShareIfNeeded() {
                 const meta = platformMeta(g.source || 'Steam');
                 const st = STATUS_BUTTON[g.status];
                 const statusIcon = g.status && st ? `<span class="pill pill-static pill-${escapeHtml(g.status)}">${escapeHtml(t(st.key))}</span>` : '';
-                return `<tr><td>${escapeHtml(g.name)}${statusIcon}</td><td><span class="source-txt ${meta.cls}">${meta.label()}</span></td><td>${escapeHtml(g.date || '-')}</td></tr>`;
+                return `<tr><td>${escapeHtml(g.name)}${statusIcon}</td><td><span class="source-txt ${meta.cls}">${meta.label()}</span></td><td>${escapeHtml(humanDate(g.date) || '-')}</td></tr>`;
             }).join('');
         $('publicShareBody').innerHTML = `
             <div class="stats-row" style="margin-bottom:20px;">
@@ -5315,7 +5573,7 @@ async function loadAdminPanel() {
             const nick = (d.profile && d.profile.nickname) || doc.id.slice(0, 8) + '…';
             const banned = d.banned === true;
             const registeredAt = d.registeredAt ? new Date(d.registeredAt) : null;
-            const registeredLabel = registeredAt && !isNaN(registeredAt) ? registeredAt.toLocaleDateString('pl-PL') : '-';
+            const registeredLabel = registeredAt && !isNaN(registeredAt) ? registeredAt.toLocaleDateString('en-GB') : '-';
 
             adminUsersCache[doc.id] = d;
             rows.push({ uid: doc.id, nick, uGamesLen: uGames.length, userChf, banned, registeredLabel });

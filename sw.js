@@ -1,6 +1,7 @@
 // Backlog Wallet - service worker
 //
-// Goal: behave like an installable app and open without a network too.
+// Goal: behave like an installable app and open without a network too (app.js then shows a
+// read-only copy of the library it keeps in this browser).
 // We cache ONLY the static shell (HTML/CSS/JS/icons/fonts/CDN libraries).
 // Firebase Auth and Firestore requests are NEVER intercepted below - they
 // always go straight to the network, because that is live user data and must
@@ -19,7 +20,7 @@
 // <script>/<link> tags in index.html (the paths in APP_SHELL below must match
 // them exactly, otherwise the precache grabs the old version).
 
-const CACHE_VERSION = 'v127';
+const CACHE_VERSION = 'v128';
 const CACHE_NAME = `backlog-wallet-${CACHE_VERSION}`;
 
 // Our own files - they must always match what is actually deployed.
@@ -27,8 +28,8 @@ const CACHE_NAME = `backlog-wallet-${CACHE_VERSION}`;
 const APP_SHELL = [
   '/',
   '/index.html',
-  '/styles.css?v=127',
-  '/app.js?v=127',
+  '/styles.css?v=128',
+  '/app.js?v=128',
   '/manifest.json',
   '/static.css?v=7',
   '/features/',
@@ -57,12 +58,21 @@ const APP_SHELL = [
 const RUNTIME_CACHEABLE_HOSTS = [
   'www.gstatic.com'
 ];
+// Without these the app cannot tell who is signed in, so they are fetched ahead, when possible.
+// Keep in step with the <script> tags in index.html.
+const FIREBASE_FILES = ['app', 'auth', 'firestore'].map((n) => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}-compat.js`);
+
+// asked for with CORS, so a failed download is recognised and never stored
+function fetchLibrary(url) { return fetch(url, { mode: 'cors', credentials: 'omit' }); }
+function precacheLibraries(cache) {
+  return Promise.all(FIREBASE_FILES.map((u) => fetchLibrary(u).then((res) => (res.ok ? cache.put(u, res) : null)).catch(() => null)));
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       // cache: 'reload' skips the browser's HTTP cache, so the new version is stored, not an old copy
-      .then((cache) => cache.addAll(APP_SHELL.map((u) => new Request(u, { cache: 'reload' }))))
+      .then((cache) => cache.addAll(APP_SHELL.map((u) => new Request(u, { cache: 'reload' }))).then(() => precacheLibraries(cache)))
       .then(() => self.skipWaiting())
   );
 });
@@ -85,8 +95,8 @@ function isRuntimeCacheableRequest(url) {
   return RUNTIME_CACHEABLE_HOSTS.includes(url.hostname);
 }
 
-// Firebase Auth/Firestore i wszystko inne spoza tych dwoch kategorii
-// przechodzi obok service workera bez ingerencji - patrz komentarz na gorze.
+// Firebase Auth/Firestore and everything outside these two groups passes by the service worker
+// untouched - see the note at the top.
 function isNeverCached(url) {
   return url.hostname.includes('firebaseio.com') ||
          url.hostname.includes('googleapis.com') ||
@@ -131,7 +141,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
       cache.match(req, { ignoreSearch: isPage }).then((cached) => {
-        const network = fetch(req)
+        const network = (isAppShellRequest(url) ? fetch(req) : fetchLibrary(req.url).catch(() => fetch(req)))
           .then((res) => {
             if (res && res.status === 200 && !isPage) cache.put(req, res.clone());
             else if (res && res.status === 200 && !url.search) cache.put(req, res.clone());
