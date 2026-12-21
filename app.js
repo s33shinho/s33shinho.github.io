@@ -1539,8 +1539,10 @@ function smartTryParsePrice(text) {
     return null;
 }
 
+// how it was paid, on Steam's purchase page: "8,90 zł Visa ending in 97", "PayPal"
+const SMART_PAYMENT_RE = /(^|[^\p{L}])(visa|mastercard|master card|maestro|amex|american express|paypal|apple pay|google pay|blik|paysafecard|klarna|ending in|kończącym się|konczacym sie|koriczacym sie|endet auf|endend auf|se terminant par|terminada en|terminado em|terminando en|terminante in|che termina con|eindigend op)(?![\p{L}])/iu;
 function smartLooksLikeNonGame(title) {
-    return /wallet|top.?up|refund|gift card|subscription|dlc bundle only|guthaben|geldbörse|portemonnaie|portefeuille|cartera|portafoglio|carteira|portemonnee|tegoed|portfel|zwrot|rückerstattung|remboursement|reembolso|rimborso/i.test(title);
+    return SMART_PAYMENT_RE.test(title) || /wallet|top.?up|refund|gift card|subscription|dlc bundle only|guthaben|geldbörse|portemonnaie|portefeuille|cartera|portafoglio|carteira|portemonnee|tegoed|portfel|zwrot|rückerstattung|remboursement|reembolso|rimborso/i.test(title);
 }
 // lines on a shop receipt that are not something you bought
 function smartLooksLikeReceiptLine(title) {
@@ -1628,8 +1630,16 @@ function smartJoinRows(rows, opts) {
         const cur = (rows.find(r => smartLooksLikeReceiptLine(r.name) && r.currency) || {}).currency;
         if (cur) rows.forEach(r => { if (priced(r) && !r.currency) r.currency = cur; });
     } else {
-        // purchase lists: "title  price" with "date  type" on the line below it (or above it)
         const used = new Set();
+        // Steam's purchase page: "Purchased: 18 Dec" on its own, then the games and the totals without
+        // a date. That date belongs to all of them, up to the next date (the page repeats it further down).
+        if (!withBoth) rows.forEach((r, i) => {
+            if (!dateOnly(r)) return;
+            const block = [];
+            for (let j = i + 1; j < rows.length && !rows[j].date; j++) if (priced(rows[j])) block.push(rows[j]);
+            if (block.length >= 2) { block.forEach(b => { b.date = r.date; }); used.add(i); }
+        });
+        // purchase lists: "title  price" with "date  type" on the line below it (or above it)
         rows.forEach((r, i) => {
             if (used.has(i) || !priced(r) || r.date) return;
             const below = rows[i + 1], above = rows[i - 1];
@@ -1701,7 +1711,7 @@ function smartPreparedCopy(src) {
     c.width = src.width; c.height = src.height;
     const ctx = c.getContext('2d', { willReadFrequently: true });
     ctx.drawImage(src, 0, 0);
-    smartPrepareForOcr(ctx, c.width, c.height);
+    c.dark = smartPrepareForOcr(ctx, c.width, c.height);
     return c;
 }
 // The text reader works best with dark text on a light background. Screenshots in dark mode
@@ -1710,7 +1720,7 @@ function smartPreparedCopy(src) {
 // the background is dark, and its contrast is stretched.
 function smartPrepareForOcr(ctx, w, h) {
     let img;
-    try { img = ctx.getImageData(0, 0, w, h); } catch (e) { return; }
+    try { img = ctx.getImageData(0, 0, w, h); } catch (e) { return false; }
     const d = img.data, n = w * h, hist = new Uint32Array(256);
     let sum = 0;
     for (let i = 0; i < d.length; i += 4) {
@@ -1731,6 +1741,7 @@ function smartPrepareForOcr(ctx, w, h) {
         d[i] = d[i + 1] = d[i + 2] = v;
     }
     ctx.putImageData(img, 0, 0);
+    return dark;
 }
 async function smartImportFromImage(input) {
     const file = input.files && input.files[0];
@@ -1754,11 +1765,12 @@ async function smartImportFromImage(input) {
         const read = async (img) => { const r = await worker.recognize(img); return ((r.data && r.data.text) || '').trim(); };
         let text = await read(picture);
         let best = score(text);
-        // No price found: coloured text on a dark screen (Steam's blue prices) can be skipped, so read a
-        // prepared copy (grey, inverted, more contrast), and then once more in the mode for scattered text.
-        if (!parseSmartImport(text, { fromImage: true }).some(r => !r.flagged && r.price !== null && r.price !== undefined)) {
+        // Coloured text on a dark screen (Steam's blue games and prices) can be skipped, while the white
+        // lines around it are read. So a dark picture, or one where no game with a price was found, is read
+        // again as a prepared copy (grey, inverted, more contrast), and then in the mode for scattered text.
+        const prepared = smartPreparedCopy(picture);
+        if (prepared.dark || !parseSmartImport(text, { fromImage: true }).some(r => !r.flagged && r.price !== null && r.price !== undefined)) {
             say('Reading the picture once more...');
-            const prepared = smartPreparedCopy(picture);
             const tries = [prepared];
             for (const [i, img] of tries.entries()) {
                 const t2 = await read(img);
