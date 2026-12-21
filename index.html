@@ -63,7 +63,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 
-    <link rel="stylesheet" href="styles.css?v=127">
+    <link rel="stylesheet" href="styles.css?v=128">
 </head>
 <body class="auth-pending">
     <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -174,6 +174,7 @@
     </div>
 
     <main class="main-wrap" id="mainContent" tabindex="-1">
+        <div id="offlineBar" class="offline-bar" role="status" hidden><span id="offlineBarText"></span><button type="button" class="btn-tool" onclick="retryLoadCloudData()">Try again</button></div>
 
         <section class="view active" id="view-home">
 
@@ -287,7 +288,7 @@
                 <div class="points">
                     <div class="points-row"><h3 data-i18n="feat1T">Purchases</h3><p data-i18n="feat1D">Title, price, store, date, digital or physical. Add games one at a time, or paste a whole list.</p></div>
                     <div class="points-row"><h3 data-i18n="feat2T">Spending</h3><p data-i18n="feat2D">Totals per month and per year, charts, savings goals and a summary of your year.</p></div>
-                    <div class="points-row"><h3 data-i18n="feat3T">Currencies</h3><p data-i18n="feat3D">Prices stay as you paid them. Totals can be shown in any of 20+ currencies using live rates.</p></div>
+                    <div class="points-row"><h3 data-i18n="feat3T">Currencies</h3><p data-i18n="feat3D">Prices stay as you paid them. Totals can be shown in any of 20+ currencies.</p></div>
                     <div class="points-row"><h3 data-i18n="feat4T">Sync</h3><p data-i18n="feat4D">Your library lives in your account, so it is the same on your phone and your computer.</p></div>
                     <div class="points-row"><h3 data-i18n="privHead">Privacy</h3><div><p data-i18n="priv1">Your data is not sold and not shared for marketing.</p><p data-i18n="priv2">It is stored only to run the app and sync your library.</p><p data-i18n="priv3">You can export or delete everything from your account at any time.</p></div></div>
                 </div>
@@ -321,7 +322,7 @@
                         <h3 class="gate-title" data-i18n="banGateTitle">This account has been suspended</h3>
                         <p style="max-width:480px; margin:0 auto 6px; color:var(--text-main); line-height:1.6;"><strong data-i18n="banGateReasonLabel">Reason</strong>: <span id="banGateReason"></span></p>
                         <p style="max-width:480px; margin:0 auto 20px; color:var(--text-dim); line-height:1.6;" id="banGateUntil"></p>
-                        <p style="max-width:480px; margin:0 auto 20px; color:var(--text-main); line-height:1.6;" data-i18n="banGateContact">If you believe this is a mistake, please write to the address given in the footer.</p>
+                        <p style="max-width:480px; margin:0 auto 20px; color:var(--text-main); line-height:1.6;" data-i18n="banGateContact">If you believe this is a mistake, please get in touch through Feedback &amp; contact (linked in the footer).</p>
                         <button type="button" class="btn-tool" style="width:auto; padding:0 20px;" onclick="dismissBanGate()"><span data-i18n="banGateBackBtn">Back to home page</span></button>
                     </div>
                 </div>
@@ -491,7 +492,7 @@
                         </div>
                         <div class="input-group span-2" style="flex-direction:row; gap:8px;">
                             <button type="submit" id="submitBtn" class="btn-primary" style="min-width:110px;"><span data-i18n="addBtn">Add</span></button>
-                            <button type="button" id="cancelEditBtn" class="btn-tool" style="display:none;" onclick="cancelEdit()"><span data-i18n="cancelBtn">Cancel</span></button>
+                            <button type="button" id="cancelEditBtn" class="btn-tool" style="display:none;" onclick="finishEdit()"><span data-i18n="cancelBtn">Cancel</span></button>
                             <button type="button" id="deleteEditBtn" class="btn-tool btn-delete-edit" style="display:none;" onclick="deleteFromEdit()">Delete</button>
                         </div>
                     </form>
@@ -541,7 +542,7 @@
                             </div>
                         </div>
                         <div id="bulkAddPanel" class="add-panel" role="tabpanel" style="display:none;">
-                            <p class="add-panel-text" id="bulkAddHintText" data-i18n="bulkAddHint">Paste one game per line, in the format: Title;Price;Currency;Source;Date (YYYY-MM-DD). Currency, Source and Date are optional: without them your default currency and store and today's date are used.</p>
+                            <p class="add-panel-text" id="bulkAddHintText" data-i18n="bulkAddHint">Paste one game per line, in the format: Title;Price;Currency;Source;Date (YYYY-MM-DD). Only the title and price are required: without the rest, your default currency and store are used and the date stays empty.</p>
                             <textarea id="bulkAddTextarea" aria-label="Paste one game per line" rows="6" style="height:auto; padding:10px; resize:vertical; font-family:var(--font-mono); font-size:12px; line-height:1.5;" placeholder="Hollow Knight;54.99;PLN;Steam;2024-03-12"></textarea>
                             <div style="display:flex; gap:8px; margin-top:10px;">
                                 <button type="button" class="btn-primary" style="width:auto; padding:0 16px;" onclick="submitBulkAdd()"><span data-i18n="bulkAddSubmit">Add all</span></button>
@@ -697,6 +698,7 @@
                         <button type="button" class="btn-chip" onclick="exportMainChart()" title="Download PNG"><i class="fa-solid fa-download"></i> <span data-i18n="chartDownloadPng">Download PNG</span></button>
                         <select id="chartType" aria-label="Chart type" onchange="updateCharts()">
                             <option value="purchases" data-i18n-opt="chartOptPurchases">Purchases over time</option>
+                            <option value="spend" data-i18n-opt="chartOptSpend">Spending over time</option>
                             <option value="cumulative" data-i18n-opt="chartOptCumulative">Total games over time</option>
                             <option value="cumspend" data-i18n-opt="chartOptCumSpend">Total spent over time</option>
                             <option value="sources" data-i18n-opt="chartOptSources">Sources</option>
@@ -909,7 +911,7 @@
                 <div class="card-head"><span>About Backlog Wallet</span></div>
                 <div class="card-body">
                     <p>It is free. You sign in with your e-mail and a password, and your library is kept in your account, so it is the same on your phone and your computer.</p>
-                    <p>Prices can be shown in more than 20 currencies at today's rates. You can paste a purchase list to bring games in, and take everything out again as JSON or CSV.</p>
+                    <p>Prices can be shown in more than 20 currencies. You can paste a purchase list to bring games in, and take everything out again as JSON or CSV.</p>
                     <p class="auth-info-links"><a href="/features/">What it does</a> <a href="/faq/">FAQ</a> <a href="/privacy/">Privacy</a></p>
                 </div>
             </aside>
@@ -959,6 +961,7 @@
                                     <th scope="col" data-i18n="rankingColRank">Rank</th>
                                     <th scope="col" data-i18n="rankingColNickname">Player</th>
                                     <th scope="col" data-i18n="rankingColValue">Value (EUR)</th>
+                                    <th scope="col" data-i18n="rankingColGames">Games</th>
                                 </tr>
                             </thead>
                             <tbody id="rankingTbody"></tbody>
@@ -1341,7 +1344,7 @@
     </div>
     <div class="footer-meta">
         <span class="footer-note" data-i18n="footerNote">Built by one person, updated when I get to it.</span>
-        <span class="footer-build">v1.9.9, build 2026-12-21 22:14 UTC+1</span>
+        <span class="footer-build">v2.0.0, build 2026-12-21 22:33 UTC+1</span>
     </div>
 </footer>
 
@@ -1390,7 +1393,7 @@
         <button type="button" class="btn-primary" id="cookieAcceptBtn" onclick="dismissStorageNotice()"></button>
     </div>
 
-    <script src="app.js?v=127" defer></script>
+    <script src="app.js?v=128" defer></script>
     <script>
         // PWA: register the service worker. It blocks nothing if it fails
         // (e.g. an older browser) - the app works normally, just without offline mode.

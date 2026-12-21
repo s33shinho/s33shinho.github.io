@@ -76,15 +76,15 @@ const cta = `<p class="cta"><a class="btn" href="/">Open Backlog Wallet</a></p>`
 const features = [
     ['Purchases', 'Log the title, price, currency, store, date and whether you own it digitally or physically. Add games one at a time, paste a whole list, import the games on your Steam account, or use Smart import on a Steam purchase history, a screenshot or a photo of a receipt (read on your device, never uploaded) and review the result before anything is saved.'],
     ['Statuses', 'Mark each game as completed, in progress, will play, endless or one you will not play. Set statuses in bulk for many games at once.'],
-    ['Currencies', 'Prices stay exactly as you paid them. Totals can be shown in any of 20+ currencies using live exchange rates, with saved rates as a fallback when you are offline.'],
-    ['Spending charts', 'Spending per month, per year and per store, digital versus physical, and year-over-year comparison. Every chart can be saved as a PNG.'],
+    ['Currencies', 'Prices stay exactly as you paid them. Totals can be shown in any of 20+ currencies. A price in another currency is converted at the rate from the day you add the game.'],
+    ['Spending charts', 'Spending per month, quarter or year, spending per store, digital versus physical, and year-over-year comparison. Every chart can be saved as a PNG.'],
     ['Cost insights', 'Cost per completed game, the value of your unplayed backlog, and how this year compares with the same period last year.'],
-    ['Year in Review', 'A summary of your year in games: total spent, number of purchases, favorite platform, most active month and priciest purchase, with a purchase heatmap and slides you can download as images.'],
+    ['Year in Review', 'A summary of your year in games: total spent, number of purchases, the store you used most, most active month and priciest purchase, with a purchase heatmap and slides you can download as images.'],
     ['Savings goals', 'Save up for a game you want and track how far along you are.'],
     ['Virtual shelf, achievements and What to play?', 'See your library as a shelf of generated covers, unlock badges as it grows, or let the app pick something from your backlog when you cannot decide.'],
     ['Sync and backup', 'Your library lives in your account, so it is the same on your phone and your computer. Changes made on two devices are merged. Export to JSON or CSV whenever you like.'],
-    ['Installable and works offline', 'Backlog Wallet can be installed like an app from your browser and opens without a network connection.'],
-    ['Private by design', 'Only your account can read your library. You can share a read-only public link if you choose to, take part in the optional ranking, and delete your account and all data at any time.']
+    ['Installable and works offline', 'Backlog Wallet can be installed like an app from your browser. Without a connection it shows the last saved copy of your library; changes need a connection.'],
+    ['Private by design', 'Other users cannot see your library unless you share it. You can share a read-only public link if you choose to, take part in the optional ranking, and delete your account and all data at any time.']
 ];
 const featuresBody = '        <p class="lead">A ledger for the games you buy. Log what you paid, where you bought it and when. Backlog Wallet adds it up, converts it to your currency and shows how much of your library is still unplayed. It is free.</p>\n' +
     features.map(([t, d]) => `        <section class="feature"><h2>${esc(t)}</h2><p>${esc(d)}</p></section>`).join('\n') + '\n        ' + cta;
