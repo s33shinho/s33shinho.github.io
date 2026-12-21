@@ -1639,7 +1639,11 @@ function smartJoinRows(rows, opts) {
         });
         rows = rows.filter((r, i) => !used.has(i));
     }
-    if (opts && opts.fromImage) rows = rows.filter(r => priced(r) || r.date);
+    if (opts && opts.fromImage) {
+        rows = rows.filter(r => priced(r) || r.date);
+        // from a picture, a line without a price is rarely a purchase ("Purchased: 18 Dec 17:37"): shown, not ticked
+        rows.forEach(r => { if (!priced(r)) r.flagged = true; });
+    }
     return rows.filter(r => r.name);
 }
 
@@ -1692,6 +1696,42 @@ async function smartImageForOcr(file) {
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
     return c;
 }
+function smartPreparedCopy(src) {
+    const c = document.createElement('canvas');
+    c.width = src.width; c.height = src.height;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(src, 0, 0);
+    smartPrepareForOcr(ctx, c.width, c.height);
+    return c;
+}
+// The text reader works best with dark text on a light background. Screenshots in dark mode
+// (Steam, store apps) have light or coloured text on a dark background, and coloured text such
+// as Steam's blue prices could be skipped entirely. So the picture becomes grey, is inverted when
+// the background is dark, and its contrast is stretched.
+function smartPrepareForOcr(ctx, w, h) {
+    let img;
+    try { img = ctx.getImageData(0, 0, w, h); } catch (e) { return; }
+    const d = img.data, n = w * h, hist = new Uint32Array(256);
+    let sum = 0;
+    for (let i = 0; i < d.length; i += 4) {
+        const y = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000 | 0;
+        d[i] = y; hist[y]++; sum += y;
+    }
+    const dark = sum / n < 128;
+    // stretch between the 1st and 99th percentile, so faint text gets the full range
+    let lo = 0, hi = 255, acc = 0;
+    for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= n * 0.01) { lo = v; break; } }
+    acc = 0;
+    for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc >= n * 0.01) { hi = v; break; } }
+    const span = Math.max(1, hi - lo);
+    for (let i = 0; i < d.length; i += 4) {
+        let v = (d[i] - lo) * 255 / span;
+        v = v < 0 ? 0 : v > 255 ? 255 : v;
+        if (dark) v = 255 - v;
+        d[i] = d[i + 1] = d[i + 2] = v;
+    }
+    ctx.putImageData(img, 0, 0);
+}
 async function smartImportFromImage(input) {
     const file = input.files && input.files[0];
     input.value = '';
@@ -1709,8 +1749,25 @@ async function smartImportFromImage(input) {
             workerBlobURL: false, gzip: true,
             logger: (m) => { if (m.status === 'recognizing text') say(`Reading the picture... ${Math.round((m.progress || 0) * 100)}%`); }
         });
-        const { data } = await worker.recognize(picture);
-        const text = ((data && data.text) || '').trim();
+        // How good a reading is: games with a price count most, a date on top of that helps.
+        const score = (t) => parseSmartImport(t, { fromImage: true }).reduce((s, r) => s + (r.flagged ? 0 : (r.price !== null && r.price !== undefined ? 2 : 0) + (r.date ? 1 : 0)), 0);
+        const read = async (img) => { const r = await worker.recognize(img); return ((r.data && r.data.text) || '').trim(); };
+        let text = await read(picture);
+        let best = score(text);
+        // No price found: coloured text on a dark screen (Steam's blue prices) can be skipped, so read a
+        // prepared copy (grey, inverted, more contrast), and then once more in the mode for scattered text.
+        if (!parseSmartImport(text, { fromImage: true }).some(r => !r.flagged && r.price !== null && r.price !== undefined)) {
+            say('Reading the picture once more...');
+            const prepared = smartPreparedCopy(picture);
+            const tries = [prepared];
+            for (const [i, img] of tries.entries()) {
+                const t2 = await read(img);
+                const s2 = score(t2);
+                if (s2 > best) { best = s2; text = t2; }
+                if (best > 0) break;
+                if (i === 0) { await worker.setParameters({ tessedit_pageseg_mode: '11' }); tries.push(prepared); }
+            }
+        }
         if (!text) { say("No text found in that picture. Try a sharper photo, or a screenshot."); return; }
         const ta = $('smartImportTextarea');
         ta.value = text;
