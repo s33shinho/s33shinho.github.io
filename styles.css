@@ -2403,6 +2403,7 @@ html[data-theme="light"] .story-receipt { box-shadow: 0 0 0 1px #d9d3c6, 0 18px 
 @media (max-width: 640px) {
     .steam-item label, .steam-list-plain .steam-item { flex-wrap: wrap; padding: 10px 2px; font-size: 15px; }
     .steam-meta { flex-basis: 100%; max-width: none; text-align: left; padding-left: 26px; }
+    .steam-item label .steam-name { flex-basis: 0; }   /* a long title wraps beside its box, not under it */
     .steam-list-plain .steam-meta { padding-left: 0; }
     .steam-list { max-height: 420px; }
     .steam-form .btn-primary { flex: 1 1 auto; }
