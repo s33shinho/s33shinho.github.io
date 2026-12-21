@@ -2034,6 +2034,7 @@ async function loadSteamGames() {
 // Titles are compared the way Library check compares them: edition words dropped, then equal.
 // Only Steam and key-store entries can stand for a Steam copy; the same game on a console is a second copy.
 const STEAM_LIKE_SOURCES = ['Steam', 'Kluczykarnia'];
+const STEAM_EXTRA_RE = /\b(test server|public test|pts|playtest|open beta|closed beta|beta|dedicated server|sdk|soundtrack|sneak peek|benchmark)\b/i;
 function matchSteamGames(data) {
     const steamLike = (g) => STEAM_LIKE_SOURCES.includes(g.source || 'Steam');
     const lib = games.map(g => ({ g, key: titleKey(g.name) }));
@@ -2047,6 +2048,26 @@ function matchSteamGames(data) {
         const short = a.length < b.length ? a : b, long = short === a ? b : a;
         if (short.length < 4) return false;
         return squash(a) === squash(b) || (' ' + long + ' ').includes(' ' + short + ' ');
+    };
+    const STOP = new Set(['of', 'and', 'the', 'a', 'in', 'to']);
+    const words = (k) => k.split(' ').filter(w => w && !STOP.has(w));
+    const nums = (k) => k.match(/\b\d+\b/g) || [];
+    // "Fear 2" and "Fear 3" are different games; "Left 4 Dead 2" and "Left for Dead 2" may be the same
+    const numsClash = (a, b) => { const x = nums(a), y = nums(b); return !x.every(n => y.includes(n)) && !y.every(n => x.includes(n)); };
+    const sameWord = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && editDistance(a, b, 1) <= 1);
+    // how alike two titles are, 0 when not alike enough to ask about. Typos ("Terarria", "Hitman World of
+    // Assasination Part One") count, a different number does not ("Fear 2" is not "Fear 3").
+    const likeness = (a, b) => {
+        const ratio = Math.min(a.length, b.length) / Math.max(a.length, b.length);
+        if (near(a, b)) return 0.5 + ratio / 2;
+        // past this point the sequel number at the end must agree: "Half-Life 2" is not "Half-Life Limited"
+        const last = (k) => (k.match(/ (\d+)$/) || [])[1] || '';
+        if (numsClash(a, b) || last(a) !== last(b)) return 0;
+        if (Math.min(a.length, b.length) >= 6 && editDistance(a, b, 2) <= 2) return 0.5 + ratio / 2;
+        const wa = words(a), wb = words(b);
+        const shared = wa.filter(w => wb.some(v => sameWord(w, v))).length;
+        const dice = wa.length + wb.length ? 2 * shared / (wa.length + wb.length) : 0;
+        return shared >= 2 && dice >= 0.6 ? dice * 0.9 : 0;
     };
     const linking = new Set();      // library games that get a Steam app id in this import
     const matchedLib = new Set();   // library games that stand for something on the account
@@ -2072,14 +2093,26 @@ function matchSteamGames(data) {
         free.forEach(x => matchedLib.add(x.g.id));
     });
     // second pass, for what is left: a similar title you should look at, or the same game on another platform
+    const open = [];
     rows.forEach(row => {
         if (row.kind !== 'new' || !row.key) return;
         const same = byKey.get(row.key) || [];
         const sameSteam = same.find(x => steamLike(x.g));     // same name, but tied to another Steam app
         if (sameSteam) { row.kind = 'check'; row.libId = sameSteam.g.id; matchedLib.add(sameSteam.g.id); return; }
-        const close = lib.find(x => x.key && steamLike(x.g) && !x.g.steamAppId && !linking.has(x.g.id) && !matchedLib.has(x.g.id) && near(row.key, x.key));
-        if (close) { row.kind = 'check'; row.libId = close.g.id; matchedLib.add(close.g.id); return; }
         if (same.length) row.note = `also on ${platformMeta(same[0].g.source).label()}`;
+        // betas, test servers and playtests come with the account but aren't games of their own
+        if (STEAM_EXTRA_RE.test(row.name)) { row.kind = 'extra'; return; }
+        open.push(row);
+    });
+    // similar titles, closest pairs first, so "Assassin's Creed" goes to "Assassin's Creed Director's Cut"
+    // and not to the first "Assassin's Creed ..." in the library
+    const spare = lib.filter(x => x.key && steamLike(x.g) && !x.g.steamAppId && !linking.has(x.g.id) && !matchedLib.has(x.g.id));
+    const pairs = [];
+    open.forEach(row => spare.forEach(x => { const v = likeness(row.key, x.key); if (v) pairs.push({ row, x, v }); }));
+    pairs.sort((p, q) => q.v - p.v);
+    pairs.forEach(({ row, x }) => {
+        if (row.kind !== 'new' || matchedLib.has(x.g.id)) return;
+        row.kind = 'check'; row.libId = x.g.id; matchedLib.add(x.g.id);
     });
     const onSteam = new Set(rows.map(r => r.appid));
     const notOnSteam = games.filter(g => (g.source || 'Steam') === 'Steam' && !matchedLib.has(g.id) &&
@@ -2102,6 +2135,7 @@ function renderSteamImport() {
     const fresh = S.rows.filter(r => r.kind === 'new');
     const check = S.rows.filter(r => r.kind === 'check');
     const owned = S.rows.filter(r => r.kind === 'owned');
+    const extra = S.rows.filter(r => r.kind === 'extra');
     const item = (r, checked, note) => `<li class="steam-item"><label><input type="checkbox" class="steam-cb" data-appid="${r.appid}"${checked ? ' checked' : ''} onchange="updateSteamCommit()"><span class="steam-name">${escapeHtml(r.name)}</span><span class="steam-meta">${note}</span></label></li>`;
     const whereNote = (g) => g && (g.source || 'Steam') !== 'Steam' ? ` on ${platformMeta(g.source).label()}` : '';
     const who = S.persona ? `<b>${escapeHtml(S.persona)}</b> has` : 'This account has';
@@ -2116,6 +2150,11 @@ function renderSteamImport() {
         html += `<div class="steam-group"><div class="steam-group-head"><h5>Check these <span class="check-count">${check.length}</span></h5></div>
             <p class="steam-sub">Your library has a game with a similar title. Tick one only if it is a different game, for example a sequel.</p>
             <ul class="steam-list">${check.map(r => { const g = libGame(r.libId); return item(r, false, g ? `you have ${escapeHtml(g.name)}${escapeHtml(whereNote(g))}` : ''); }).join('')}</ul></div>`;
+    }
+    if (extra.length) {
+        html += `<details class="steam-group steam-fold"><summary>Betas and test servers <span class="check-count">${extra.length}</span></summary>
+            <p class="steam-sub">They come with your account but aren't games of their own. Tick one to add it anyway.</p>
+            <ul class="steam-list">${extra.map(r => item(r, false, escapeHtml(played(r.minutes)))).join('')}</ul></details>`;
     }
     if (owned.length) {
         html += `<details class="steam-group steam-fold"><summary>Already in your library <span class="check-count">${owned.length}</span></summary>
@@ -3093,16 +3132,46 @@ function updateMissingBar() {
 }
 
 // ---- library check (home page): entries that would make the statistics wrong ----
+const TITLE_ROMAN = { ii: '2', iii: '3', iv: '4', vi: '6', vii: '7', viii: '8', ix: '9', xi: '11', xii: '12' };
+// names a game is known by in more than one way (renamed on Steam, or the Polish title)
+const TITLE_ALIASES = [[/^counter strike global offensive$/, 'counter strike 2'], [/^resident evil 8$/, 'resident evil village'],
+    [/\bwiedzmin\b/g, 'witcher'], [/\bdziki gon\b/g, 'wild hunt']];
 function titleKey(name) {
-    let k = String(name || '').toLowerCase().replace(/[™®©]/g, '').replace(/&/g, ' and ')
-        .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^the /, '');
-    for (let n = 0; n < 3; n++) {
+    let k = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ł/g, 'l')
+        .replace(/[™®©]/g, '').replace(/&/g, ' and ')
+        .replace(/\((?:\d{4}|classic|original)\)/g, ' ')                  // "BioShock (2007)", "Mafia II (Classic)"
+        .replace(/\b[a-z](?:\.[a-z])+\b\.?/g, m => m.replace(/\./g, ''))   // S.T.A.L.K.E.R., F.E.A.R, L.A. Noire
+        .replace(/['’‘`]/g, '')                                             // Assassin's = Assassin’s = Assassins
+        .replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(the|a) /, '')
+        .replace(/\b(ii|iii|iv|vi|vii|viii|ix|xi|xii)\b/g, r => TITLE_ROMAN[r]);   // Darksiders III = Darksiders 3
+    for (let n = 0; n < 4; n++) {
         const before = k;
-        k = k.replace(/\s*\b(game of the year|goty|digital deluxe|deluxe|complete|definitive|ultimate|gold|standard|premium|enhanced|special|collectors?)( edition)?$/, '')
+        k = k.replace(/\s*\bedycja(?: [a-z]+)?$/, '')   // Polish "Edycja Kompletna"
+             .replace(/\s*\b(?:the )?(game of the year|goty|digital deluxe|deluxe|complete|definitive|ultimate|gold|standard|premium|enhanced|special|collectors?|royal|legendary|classic|anniversary|legacy|anthology|bundle|season pass|directors cut)( edition)?$/, '')
+             .replace(/\s*\b(?:and )?(?:all )?dlcs?$/, '')
              .replace(/\s*\bedition$/, '').trim();
+        if (!k) { k = before; break; }      // a game called just "Gold" keeps its name
         if (k === before) break;
     }
+    TITLE_ALIASES.forEach(([re, to]) => { k = k.replace(re, to); });
     return k;
+}
+// Damerau distance (a swap counts once), for typos such as "Terarria" or "Issac"; gives up above max
+function editDistance(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let p2 = null, p = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+        const c = [i];
+        let low = i;
+        for (let j = 1; j <= b.length; j++) {
+            let v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+            if (p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+            c.push(v); low = Math.min(low, v);
+        }
+        if (low > max) return max + 1;
+        p2 = p; p = c;
+    }
+    return p[b.length];
 }
 
 function libraryIssues() {
