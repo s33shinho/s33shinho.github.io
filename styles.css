@@ -2843,7 +2843,7 @@ body.lib-failed .lib-card { padding-bottom: 20px; }
 .toast { width: max-content; }
 @media (max-width: 859px) { body:not(.signed-out):not(.auth-pending) .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
 
-/* ---------- 2.0.1: computers ---------- */
+/* ---------- 2.0.0: computers ---------- */
 /* content width per screen: lists and figures may use a large monitor, text pages stay readable */
 body { --content-w: 1120px; }
 @media (min-width: 1200px) {
