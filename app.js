@@ -635,6 +635,7 @@ function newGameId() { return 'g' + Date.now().toString(36) + Math.random().toSt
 function ensureGameIds(list) {
     const seen = {};
     list.forEach(g => {
+        if (g) delete g.__flash;      // older versions saved this mark, and the game stayed highlighted for good
         if (!g || g.id) return;
         const k = titleHash([g.name, g.date, g.price, g.currency, g.source].join('|'));
         seen[k] = (seen[k] || 0) + 1;
@@ -2681,12 +2682,14 @@ function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+// newly added games are highlighted for a moment. Kept apart from the games, so the mark is never saved with them.
+const flashIds = new Set();
 let flashTimer = null;
 function flashNewGames(newGames) {
-    newGames.forEach(g => { g.__flash = true; });
+    newGames.forEach(g => flashIds.add(g.id));
     clearTimeout(flashTimer);
     flashTimer = setTimeout(() => {
-        newGames.forEach(g => { delete g.__flash; });
+        newGames.forEach(g => flashIds.delete(g.id));
         renderTable();
     }, 2200);
 }
@@ -3216,7 +3219,7 @@ function renderList() {
             const amount = hasPrice(g)
                 ? `<b>${money(gameChf(g, filterCur), filterCur)}</b>${g.currency && g.currency !== filterCur ? `<small>${paid(g)}</small>` : ''}`
                 : '<span class="cell-missing">No price</span>';
-            out.push(`<tr class="tx-row${g.__flash ? ' row-new' : ''}" data-idx="${i}"><td colspan="9"><div class="tx-in">
+            out.push(`<tr class="tx-row${flashIds.has(g.id) ? ' row-new' : ''}" data-idx="${i}"><td colspan="9"><div class="tx-in">
                 <input type="checkbox" class="row-select-cb" aria-label="Select ${escapeHtml(g.name)}" data-idx="${i}" onchange="toggleSelectGame(${i}, this.checked)" ${selectedGames.has(i) ? 'checked' : ''}>
                 <span class="tx-logo ${meta.cls}" aria-hidden="true">${escapeHtml(srcDisplay.charAt(0).toUpperCase())}</span>
                 <div class="tx-main">
@@ -3233,6 +3236,7 @@ function renderList() {
         tbody.innerHTML = out.join('');
     }
 
+    $('gameList').classList.toggle('is-expanded', listExpanded);
     updateListMoreBtn();
     updateBulkEditBar();
 }
@@ -4934,10 +4938,10 @@ function renderPurchaseHeatmap(year, yearGames) {
         }
     });
 
-    const colStep = 15; // 12px column + 3px gap (must match the CSS of .heatmap-grid)
-    const monthRow = `<div class="heatmap-months" style="width:${weeks.length * colStep}px;">` +
+    const colStep = 'calc((var(--hm, 12px) + 3px) * '; // column + gap, the same as .heatmap-grid
+    const monthRow = `<div class="heatmap-months" style="width:${colStep}${weeks.length});">` +
         monthLabels.map(({ wi, m }) =>
-            `<span style="left:${wi * colStep}px;">${escapeHtml(monthLabel(`${year}-${String(m + 1).padStart(2, '0')}`))}</span>`
+            `<span style="left:${colStep}${wi});">${escapeHtml(monthLabel(`${year}-${String(m + 1).padStart(2, '0')}`))}</span>`
         ).join('') +
         `</div>`;
 
@@ -4956,7 +4960,8 @@ function renderPurchaseHeatmap(year, yearGames) {
     el.scrollLeft = 0;
     if (String(year) === String(new Date().getFullYear()) && el.scrollWidth > el.clientWidth) {
         const todayWeek = weeks.findIndex(w => w.some(d => d.date === todayLocal()));
-        if (todayWeek > -1) el.scrollLeft = Math.max(0, (todayWeek + 3) * colStep - el.clientWidth);
+        const col = el.querySelectorAll('.heatmap-col')[todayWeek];
+        if (col) el.scrollLeft = Math.max(0, col.offsetLeft - el.offsetLeft + col.offsetWidth * 4 - el.clientWidth);
     }
     const detail = $('yrHeatmapDetail');
     if (detail) detail.innerHTML = '';
