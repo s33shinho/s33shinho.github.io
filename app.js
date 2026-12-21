@@ -1343,15 +1343,14 @@ function toggleSelectGame(i, checked) {
 }
 
 function toggleSelectAll(checked) {
-    const cbs = document.querySelectorAll('.row-select-cb');
     selectedGames.clear();
-    if (checked) cbs.forEach(cb => selectedGames.add(parseInt(cb.dataset.idx, 10)));
-    renderTable();
+    if (checked) listVisible.forEach(({ i }) => selectedGames.add(i));   // every game that matches the filters, also those not drawn yet
+    renderList();
 }
 
 function clearSelection() {
     selectedGames.clear();
-    renderTable();
+    renderList();
 }
 
 function updateBulkEditBar() {
@@ -1363,8 +1362,7 @@ function updateBulkEditBar() {
     const countEl = $('bulkSelectedCount');
     if (countEl) countEl.textContent = t('bulkBarSelected').replace('{n}', n);
     const selectAllCb = $('selectAllCb');
-    const rowCbs = document.querySelectorAll('.row-select-cb');
-    const allSelected = rowCbs.length > 0 && Array.from(rowCbs).every(cb => selectedGames.has(parseInt(cb.dataset.idx, 10)));
+    const allSelected = listVisible.length > 0 && listVisible.every(({ i }) => selectedGames.has(i));
     if (selectAllCb) selectAllCb.checked = allSelected;
     const selectAllCbTools = $('selectAllCbTools');
     if (selectAllCbTools) selectAllCbTools.checked = allSelected;
@@ -2349,6 +2347,7 @@ let listExpanded = false;
 // phones show the first rows of the list and a "Show all" button below it, instead of a box that
 // scrolls inside the page (a finger moving through the list would scroll the list, not the page)
 const LIST_ROWS = 12;
+let listVisible = [];   // games that match the search and filters, in list order; only the first LIST_ROWS are drawn until the list is expanded
 function toggleListExpand(fromMoreBtn) {
     listExpanded = !listExpanded;
     $('tableWrapper').classList.toggle('expanded', listExpanded);
@@ -2356,14 +2355,14 @@ function toggleListExpand(fromMoreBtn) {
     $('expandCollapseIcon').className = listExpanded
         ? 'fa-solid fa-down-left-and-up-right-to-center'
         : 'fa-solid fa-up-right-and-down-left-from-center';
-    updateListMoreBtn();
+    renderList();
     // collapsing from the bottom of a long list: go back to the top of it, not to the charts below
     if (fromMoreBtn && !listExpanded) $('tableWrapper').scrollIntoView({ block: 'start' });
 }
 function updateListMoreBtn() {
     const btn = $('listMoreBtn');
     if (!btn) return;
-    const rows = document.querySelectorAll('#gameList tbody tr[data-idx]').length;
+    const rows = listVisible.length;
     btn.hidden = rows <= LIST_ROWS;
     btn.textContent = listExpanded ? 'Show fewer' : `Show all ${rows} games`;
 }
@@ -2387,16 +2386,21 @@ function updateFilterCurrencyLabels(cur) {
     if (maxLbl) maxLbl.textContent = `${t('priceMax')} (${currency})`;
 }
 
+// A game that still waits to be played. "Won't play" and "Endless" are decisions, not a backlog.
+function isWaiting(g) { return !g.status || g.status === 'not_completed'; }
+
 function computeBacklogHealth() {
     if (games.length === 0) return { state: 'empty' };
     const completed = games.filter(g => g.status === 'completed').length;
     const notCompleted = games.filter(g => g.status === 'not_completed').length;
     const inProgress = games.filter(g => g.status === 'in_progress').length;
     const tracked = completed + notCompleted + inProgress;
-    if (tracked === 0) return { state: 'untracked' };
+    // only games you mean to finish count towards the score; "Won't play" and "Endless" are set aside
+    const toFinish = games.filter(g => g.status !== 'wont_play' && g.status !== 'endless').length;
+    if (tracked === 0 && toFinish > 0) return { state: 'untracked' };
     // Previously, marking 4 of 369 games as completed gave 100% (4/4) and an artificially high score,
     // even though 365 games in the library still had no status at all.
-    const completionRatio = completed / games.length;
+    const completionRatio = toFinish ? completed / toFinish : 1;
     const trackingRatio = games.filter(g => g.status).length / games.length;
     const score = Math.round((completionRatio * 0.7 + trackingRatio * 0.3) * 100);
     let grade;
@@ -2451,13 +2455,13 @@ function resetAdvancedFilters() {
     if ($('priceMaxFilter')) $('priceMaxFilter').value = '';
     if ($('dateFromFilter')) $('dateFromFilter').value = '';
     if ($('dateToFilter')) $('dateToFilter').value = '';
-    renderTable();
+    renderList();
 }
 
 function setSort(key) {
     if (sortKey === key) sortDir = -sortDir;
     else { sortKey = key; sortDir = 1; }
-    renderTable();
+    renderList();
     updateAriaSort();
 }
 
@@ -2899,10 +2903,8 @@ function dismissOnThisDay() {
     try { localStorage.setItem('onThisDayDismissed', todayLocal()); } catch (e) {}
 }
 
+// everything on the home page that depends on the games
 function renderTable() {
-    const tbody = document.querySelector('#gameList tbody');
-    tbody.innerHTML = '';
-    globalTotalChf = 0;
     document.body.classList.toggle('lib-empty', libraryReady && games.length === 0);
     // when every game was bought in the currency on screen, "Value in" would only repeat the price
     const curNow = getDisplayCurrency();
@@ -2912,6 +2914,25 @@ function renderTable() {
     renderSteamTip();
     renderFirstRunHello();
     updateMissingBar();
+    renderList();
+    updateTotalDisplay();
+    updateStats();
+    updateCharts();
+    renderShelf();
+}
+
+// typing in the search: a short list is redrawn at once, an expanded one when the typing pauses
+let listSearchTimer = null;
+function onListSearch() {
+    clearTimeout(listSearchTimer);
+    if (listExpanded) listSearchTimer = setTimeout(renderList, 140); else renderList();
+}
+
+// only the list: enough for search, filters, sorting and selection, which change nothing else on the page
+const nameOrder = new Intl.Collator();
+function renderList() {
+    clearTimeout(listSearchTimer);
+    const tbody = document.querySelector('#gameList tbody');
 
     ['name','source','ownership','date','price','priceChf'].forEach(k => {
         const el = $('si-' + k);
@@ -2929,7 +2950,6 @@ function renderTable() {
     const toChf = (v) => (filterCur === 'CHF') ? v : v * (rates[filterCur] || 1);
     updateFilterCurrencyLabels(filterCur);
     const indexed = games.map((g, i) => ({ g, i }));
-    indexed.forEach(({ g }) => globalTotalChf += gameChf(g, filterCur));
 
     let visible = indexed.filter(({ g }) => {
         const matchesSearch = g.name.toLowerCase().includes(q);
@@ -2947,9 +2967,11 @@ function renderTable() {
         if (sortKey === 'priceChf') { va = gameChf(a.g, filterCur); vb = gameChf(b.g, filterCur); }
         if (sortKey === 'source') { va = va || 'Steam'; vb = vb || 'Steam'; }
         if (sortKey === 'ownership') { va = va || 'digital'; vb = vb || 'digital'; }
-        if (typeof va === 'string') return va.localeCompare(vb) * sortDir;
+        if (typeof va === 'string') return nameOrder.compare(va, vb) * sortDir;
         return (va - vb) * sortDir;
     });
+
+    listVisible = visible;
 
     if (games.length === 0) {
         tbody.innerHTML = `<tr class="empty-row"><td colspan="9"><div class="empty-state">${t('emptyLib')}</div></td></tr>`;
@@ -2965,14 +2987,11 @@ function renderTable() {
         const monthTotals = {};
         if (byMonth) visible.forEach(({ g }) => { if (hasPrice(g)) monthTotals[monthOf(g)] = (monthTotals[monthOf(g)] || 0) + gameChf(g, filterCur); });
         let lastMonth = null;
-        visible.forEach(({ g, i }, rowNum) => {
-            const extra = rowNum >= LIST_ROWS;
+        const out = [];
+        (listExpanded ? visible : visible.slice(0, LIST_ROWS)).forEach(({ g, i }) => {
             if (byMonth && monthOf(g) !== lastMonth) {
                 lastMonth = monthOf(g);
-                const mh = document.createElement('tr');
-                mh.className = 'tx-month' + (extra ? ' is-extra' : '');
-                mh.innerHTML = `<td colspan="9"><div class="tx-month-in"><span>${escapeHtml(monthName(lastMonth))}</span><span class="tx-month-sum">${monthTotals[lastMonth] ? money(monthTotals[lastMonth], filterCur) : ''}</span></div></td>`;
-                tbody.appendChild(mh);
+                out.push(`<tr class="tx-month"><td colspan="9"><div class="tx-month-in"><span>${escapeHtml(monthName(lastMonth))}</span><span class="tx-month-sum">${monthTotals[lastMonth] ? money(monthTotals[lastMonth], filterCur) : ''}</span></div></td></tr>`);
             }
             const meta = platformMeta(g.source || 'Steam');
             const srcDisplay = meta.label();
@@ -2984,10 +3003,7 @@ function renderTable() {
             const amount = hasPrice(g)
                 ? `<b>${money(gameChf(g, filterCur), filterCur)}</b>${g.currency && g.currency !== filterCur ? `<small>${paid(g)}</small>` : ''}`
                 : '<span class="cell-missing">No price</span>';
-            const tr = document.createElement('tr');
-            tr.dataset.idx = i;
-            tr.className = 'tx-row' + (g.__flash ? ' row-new' : '') + (extra ? ' is-extra' : '');
-            tr.innerHTML = `<td colspan="9"><div class="tx-in">
+            out.push(`<tr class="tx-row${g.__flash ? ' row-new' : ''}" data-idx="${i}"><td colspan="9"><div class="tx-in">
                 <input type="checkbox" class="row-select-cb" aria-label="Select ${escapeHtml(g.name)}" data-idx="${i}" onchange="toggleSelectGame(${i}, this.checked)" ${selectedGames.has(i) ? 'checked' : ''}>
                 <span class="tx-logo ${meta.cls}" aria-hidden="true">${escapeHtml(srcDisplay.charAt(0).toUpperCase())}</span>
                 <div class="tx-main">
@@ -2999,17 +3015,13 @@ function renderTable() {
                     <button class="edit" onclick="editGame(${i})" aria-label="Edit ${escapeHtml(g.name)}"><i class="fa-solid fa-pen"></i></button>
                     <button class="del" onclick="deleteGame(${i})" aria-label="Delete ${escapeHtml(g.name)}"><i class="fa-solid fa-trash"></i></button>
                 </div>
-            </div></td>`;
-            tbody.appendChild(tr);
+            </div></td></tr>`);
         });
+        tbody.innerHTML = out.join('');
     }
 
     updateListMoreBtn();
     updateBulkEditBar();
-    updateTotalDisplay();
-    updateStats();
-    updateCharts();
-    renderShelf();
 }
 
 // the currency picked next to the library value; every money figure is shown in it
@@ -3328,7 +3340,7 @@ function renderSideCards() {
     const costEl = $('costList');
     if (costEl) {
         const completed = games.filter(g => g.status === 'completed').length;
-        const dead = games.filter(g => !g.status || g.status === 'not_completed' || g.status === 'wont_play');
+        const dead = games.filter(isWaiting);
         const deadChf = dead.reduce((s, g) => s + gameChf(g), 0);
         const nowD = new Date();
         const yNow = String(nowD.getFullYear()), yPrev = String(nowD.getFullYear() - 1);
@@ -3346,7 +3358,7 @@ function renderSideCards() {
             [completed ? `${fmt(sumChf / completed)} ${cur}` : '-', 'Spent for every game you finished',
                 completed ? `Everything you spent, divided by the ${completed} ${completed === 1 ? 'game' : 'games'} marked Completed.` : 'Mark a game as Completed to see this.'],
             [`${fmt(deadChf)} ${cur}`, 'Sitting in games you have not played through',
-                `${dead.length} of ${games.length} games (${deadPct}% of what you spent) have no status, or are marked Will play or Won't play.`],
+                `${dead.length} of ${games.length} games (${deadPct}% of what you spent) have no status or are marked Will play.`],
             [`${fmt(thisYearChf)} ${cur}`, 'Spent this year',
                 samePeriodChf > 0 ? `${change} compared with ${fmt(samePeriodChf)} ${cur} by this date last year.` : 'Nothing was bought by this date last year.']
         ];
@@ -3445,7 +3457,7 @@ function updateStats() {
     $('statYear').textContent = games.filter(g => (g.date || '').startsWith(y)).length;
 
     // games not played through: same rule as "Sitting in games you have not played through"
-    const unplayed = games.filter(g => !g.status || g.status === 'not_completed' || g.status === 'wont_play').length;
+    const unplayed = games.filter(isWaiting).length;
     $('statUnplayed').textContent = unplayed;
     const unplayedNote = $('statUnplayedNote');
     if (unplayedNote) unplayedNote.textContent = games.length ? `${Math.round(unplayed / games.length * 100)}% of the library` : '';
@@ -3905,7 +3917,7 @@ function layoutReceipt(ctx, period, draw) {
     const all = receiptGames(period);
     const shown = all.length > RECEIPT_MAX_ITEMS ? all.slice(all.length - RECEIPT_MAX_ITEMS) : all;
     const totalChf = all.reduce((t, g) => t + gameChf(g), 0);
-    const deadChf = all.filter(g => !g.status || g.status === 'not_completed' || g.status === 'wont_play').reduce((t, g) => t + gameChf(g), 0);
+    const deadChf = all.filter(isWaiting).reduce((t, g) => t + gameChf(g), 0);
     let y = 0;
 
     const font = (w, px) => { ctx.font = `${w} ${px}px ${CANVAS_MONO}`; };
@@ -4113,8 +4125,8 @@ function initCookieConsent() {
 }
 
 window.addEventListener('scroll', () => {
-    $('backToTopBtn').style.display = (window.scrollY > 400) ? 'flex' : 'none';
-});
+    $('backToTopBtn').hidden = window.scrollY <= 400;
+}, { passive: true });
 
 function cssVar(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -4480,7 +4492,7 @@ function onPriceSort(v) {
     else if (v === 'dateOldest') { sortKey = 'date'; sortDir = 1; }
     else if (v === 'nameAsc') { sortKey = 'name'; sortDir = 1; }
     else if (v === 'nameDesc') { sortKey = 'name'; sortDir = -1; }
-    renderTable();
+    renderList();
 }
 
 async function updateLeaderboardEntry() {
@@ -5254,8 +5266,8 @@ async function initPublicShareIfNeeded() {
         const rows = pubGames.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
             .map(g => {
                 const meta = platformMeta(g.source || 'Steam');
-                const sharedStatus = { completed: ['status-completed', 'fa-check'], not_completed: ['status-not-completed', 'fa-xmark'], in_progress: ['status-in-progress', 'fa-hourglass-half'] }[g.status];
-                const statusIcon = sharedStatus ? ` <span class="status-badge ${sharedStatus[0]}"><i class="fa-solid ${sharedStatus[1]}"></i></span>` : '';
+                const st = STATUS_BUTTON[g.status];
+                const statusIcon = g.status && st ? `<span class="pill pill-static pill-${escapeHtml(g.status)}">${escapeHtml(t(st.key))}</span>` : '';
                 return `<tr><td>${escapeHtml(g.name)}${statusIcon}</td><td><span class="source-txt ${meta.cls}">${meta.label()}</span></td><td>${escapeHtml(g.date || '-')}</td></tr>`;
             }).join('');
         $('publicShareBody').innerHTML = `
@@ -5723,9 +5735,9 @@ initPublicShareIfNeeded().then(isPublicShare => {
         ['Slay the Spire', 'Epic'], ['Stardew Valley', 'Nintendo'], ['Tunic', 'Epic'], ['The Witcher 3', 'Steam'], ['Zelda: Tears of the Kingdom', 'Nintendo']];
     const tiles = [['Hollow Knight', 'done'], ['Hades', 'done'], ["Baldur's Gate 3", 'not'], ['Celeste', 'done'], ['Elden Ring', 'not'], ['Stardew Valley', 'none'],
         ['Persona 5 Royal', 'prog'], ['Sekiro', 'not'], ['Outer Wilds', 'done'], ['Disco Elysium', 'none'], ['Tunic', 'not'], ['Balatro', 'done'],
-        ['Cyberpunk 2077', 'wont'], ['Pentiment', 'none'], ['Pizza Tower', 'done'], ['Animal Well', 'not'], ['Dredge', 'none'], ['Inscryption', 'not'],
+        ['Cyberpunk 2077', 'not'], ['Pentiment', 'none'], ['Pizza Tower', 'done'], ['Animal Well', 'not'], ['Dredge', 'none'], ['Inscryption', 'not'],
         ['Slay the Spire', 'done'], ['Lies of P', 'none'], ['Sea of Stars', 'not'], ['Metroid Dread', 'not'], ['Alan Wake 2', 'done'], ['Control', 'done']];
-    const ST = { done: 'Completed', not: 'Will play', none: 'No status', prog: 'In progress', wont: "Won't play" };
+    const ST = { done: 'Completed', not: 'Will play', none: 'No status', prog: 'In progress' };
     const curs = [['59.99', 'USD', 'Paid: USD'], ['55.19', 'EUR', '1 USD = 0.920 EUR'], ['47.99', 'CHF', '1 USD = 0.800 CHF'], ['46.79', 'GBP', '1 USD = 0.780 GBP'], ['238.76', 'PLN', '1 USD = 3.980 PLN']];
 
     // build the scenes
@@ -5736,7 +5748,7 @@ initPublicShareIfNeeded().then(isPublicShare => {
     const shelfTrack = $('storyShelfTrack');
     const spines = shelf.map(([n, s]) => { const b = el('div', 'story-spine', `<div class="st">${s}</div><div class="tt"></div><div class="dt"></div>`); b.style.background = STORE[s]; b.querySelector('.tt').textContent = n; shelfTrack.appendChild(b); return b; });
     const tileEls = tiles.map(([n, st]) => { const t = el('div', 'story-tile ' + st, `<span></span><small>${ST[st]}</small>`); t.querySelector('span').textContent = n; $('storyTiles').appendChild(t); return t; });
-    const deadTiles = tileEls.filter((t, i) => ['not', 'none', 'wont'].includes(tiles[i][1]));
+    const deadTiles = tileEls.filter((t, i) => ['not', 'none'].includes(tiles[i][1]));
     const doneTiles = tileEls.filter((t, i) => tiles[i][1] === 'done');
 
     // purchase calendar for the current year, filled up to this week

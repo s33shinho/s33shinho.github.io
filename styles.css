@@ -1990,7 +1990,7 @@ body { font-variant-numeric: tabular-nums; }
 .pill:hover { color: var(--text-white) !important; }
 .pill-completed { --pill-dot: var(--ok); }
 .pill-in_progress { --pill-dot: var(--warn); }
-.pill-not_completed { --pill-dot: var(--err); }
+.pill-not_completed { --pill-dot: var(--steam-blue); }
 .pill-endless { --pill-dot: var(--text-light); }
 .pill-wont_play { --pill-dot: var(--text-dim); }
 .pill-none { --pill-dot: transparent; }
@@ -2317,7 +2317,7 @@ html[data-theme="light"] .story-receipt { box-shadow: 0 0 0 1px #d9d3c6, 0 18px 
 .story-tile small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--text-dim)); flex: 0 0 auto; }
 .story-tile.done { --c: var(--ok); border-color: color-mix(in srgb, var(--ok) 55%, var(--border)); }
 .story-tile.prog { --c: var(--warn); }
-.story-tile.not { --c: var(--err); }
+.story-tile.not { --c: var(--steam-blue); }
 
 /* year */
 .story-year-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; margin-bottom: 26px; }
@@ -2577,7 +2577,6 @@ body.lib-empty .home-actions, body.lib-empty .summary { display: none !important
 .tx-acts button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: var(--text-dim); display: grid; place-items: center; cursor: pointer; }
 .tx-acts button:hover { background: var(--bg-panel); color: var(--text-white); }
 .tx-acts button.del:hover { color: var(--err); }
-.table-container:not(.expanded) #gameList tr.is-extra { display: none; }
 .list-more:not([hidden]) { display: flex !important; justify-content: center; align-items: center; width: calc(100% - 44px); height: 46px; margin: 6px 22px 22px; }
 #bulkEditBar { border-radius: 16px !important; border: 0 !important; background: var(--accent-soft) !important; }
 .empty-state { color: var(--text-dim); }
@@ -2596,7 +2595,7 @@ body.lib-empty .home-actions, body.lib-empty .summary { display: none !important
 .on-this-day-banner { border: 0 !important; border-radius: 18px !important; background: var(--bg-panel) !important; box-shadow: none !important; }
 .steam-tip { background: var(--accent-soft) !important; }
 .stat-tile { border: 0 !important; border-radius: 18px !important; background: var(--bg-raised) !important; }
-.goal-card, .yr-cmp-col, .year-wrap-card, .oldest-row, .ach-row { border-radius: 18px; }
+.goal-card, .yr-cmp-col, .year-wrap-card { border-radius: 18px; }
 .goal-card { background: var(--bg-raised) !important; border: 0 !important; }
 .goal-progress-track { height: 8px; border-radius: 999px; background: var(--bg-input); }
 .goal-progress-fill { border-radius: 999px; background: var(--steam-blue); }
@@ -2676,7 +2675,6 @@ body.lib-empty .home-actions, body.lib-empty .summary { display: none !important
     .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .tabbar svg circle { fill: currentColor; stroke: none; }
     body:not(.signed-out) main.main-wrap { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
-    body:not(.signed-out) #backToTopBtn { bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important; }
     body:not(.signed-out) .storage-note { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
     .topbar { background: color-mix(in srgb, var(--bg-app) 90%, transparent); }
     .topbar h1, .topbar h1 a { font-size: 16px; }
@@ -2819,3 +2817,18 @@ body.lib-failed .home-grid { display: block; }
 body.lib-failed .library-load-error { margin: 0 20px; }
 body.lib-failed .lib-card { padding-bottom: 20px; }
 #publicShareBody td:nth-child(3) { white-space: nowrap; }
+#publicShareBody .pill-static { cursor: default; vertical-align: baseline; }
+#publicShareBody .pill-static:hover { color: var(--text-dim) !important; }
+/* the chart keeps the same side margin as the rest of its card */
+.stats-card .chart-area { padding: 8px 22px 20px; }
+@media (max-width: 859px) { .stats-card .chart-area { padding: 6px 16px 18px; } }
+/* back to top sits in the top bar, where it covers nothing */
+.topbar #backToTopBtn { width: 40px; height: 40px; }
+.topbar #backToTopBtn[hidden] { display: none; }
+@media (max-width: 859px) {
+    #publicShareBody .table-container { margin: 0 !important; }
+    #publicShareBody table { width: 100%; margin: 0 !important; }
+    #publicShareBody th, #publicShareBody td { padding-left: 6px !important; padding-right: 6px !important; }
+    #publicShareBody .pill-static { display: flex; margin-left: 0; }
+}
+@media (max-width: 379px) { body.signed-out .topbar #backToTopBtn { display: none; } }
