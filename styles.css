@@ -1107,7 +1107,7 @@
         #rankingTable td:nth-child(1), #rankingTable td:nth-child(3),
         #adminTopGamesTable td:nth-child(2),
         #adminUsersTable td:nth-child(3), #adminUsersTable td:nth-child(4), #adminUsersTable td:nth-child(5),
-        #publicShareBody td:nth-child(3), #publicShareBody td:nth-child(4),
+        #publicShareBody td:nth-child(3),
         .goal-card-amounts, .wrapped-value.num, #ratesUpdatedTime,
         input[type="number"], input[type="date"] {
             font-family: var(--font-mono);
@@ -2818,3 +2818,4 @@ body.lib-failed #libraryListBody > :not(#libraryLoadError):not(#tableSkeleton) {
 body.lib-failed .home-grid { display: block; }
 body.lib-failed .library-load-error { margin: 0 20px; }
 body.lib-failed .lib-card { padding-bottom: 20px; }
+#publicShareBody td:nth-child(3) { white-space: nowrap; }

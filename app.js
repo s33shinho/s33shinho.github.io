@@ -52,7 +52,7 @@ heroFact4: "Steam, PlayStation, Xbox, Nintendo, GOG, Epic, key stores, physical 
         saveProfileBtn: "Save changes",
         profileSaved: "Your changes have been saved.",
         accDataHead: "Your data & privacy (GDPR)",
-regConsentPre: "I am at least 16 years old and I accept the", regConsentAnd: "and the", authErrConsent: "Please confirm that you are at least 16 and accept the Terms and the Privacy Policy.", accRankHead: "Public ranking", accRankNote: "Optional. If you join, your nickname, the total value of your library (in EUR) and the number of games are shown to everyone on the Ranking page. Leave it off and nothing about you is listed.", accRankEnable: "Show me in the ranking", rankOnMsg: "You are now listed in the ranking.", rankOffMsg: "You are no longer listed in the ranking.", clearLocalConfirm: "This removes the library, goals and settings stored in this browser, including a guest library that is not saved to an account. Data in your account is not touched. Continue?", accStoredHead: "What we store about you", accStoredNote: "That is all of it. There is no tracking and no advertising profile; visits are only counted anonymously. Your password is kept by Firebase Authentication as a hash and is not visible to us.", stEmail: "E-mail", stNick: "Nickname", stRegistered: "Registered", stGames: "Games in your library", stGoals: "Savings goals", stRanking: "Public ranking", stShare: "Public link to your library", stTerms: "Terms accepted", stOn: "On", stOff: "Off", stEarlier: "Before 12 Nov 2026", regPassHint: "Use at least 8 characters. A short phrase is easier to remember than a random word.", accShareHead: "Share your library", accShareNote: "Turn this on to get a public, read-only link. Anyone with the link sees your nickname and your game list, but not your e-mail.", accShareEnable: "Share publicly", copyLinkBtn: "Copy link", shareEnabledMsg: "Your library is now shared publicly.", shareDisabledMsg: "Sharing disabled.", linkCopiedMsg: "Link copied to clipboard.",         accDataNote: "You are in control of your data. Export a full copy at any time, or permanently delete your account and everything stored with it.",
+regConsentPre: "I am at least 16 years old and I accept the", regConsentAnd: "and the", authErrConsent: "Please confirm that you are at least 16 and accept the Terms and the Privacy Policy.", accRankHead: "Public ranking", accRankNote: "Optional. If you join, your nickname, the total value of your library (in EUR) and the number of games are shown to everyone on the Ranking page. Leave it off and nothing about you is listed.", accRankEnable: "Show me in the ranking", rankOnMsg: "You are now listed in the ranking.", rankOffMsg: "You are no longer listed in the ranking.", clearLocalConfirm: "This removes the library, goals and settings stored in this browser, including a guest library that is not saved to an account. Data in your account is not touched. Continue?", accStoredHead: "What we store about you", accStoredNote: "That is all of it. There is no tracking and no advertising profile; visits are only counted anonymously. Your password is kept by Firebase Authentication as a hash and is not visible to us.", stEmail: "E-mail", stNick: "Nickname", stRegistered: "Registered", stGames: "Games in your library", stGoals: "Savings goals", stRanking: "Public ranking", stShare: "Public link to your library", stTerms: "Terms accepted", stOn: "On", stOff: "Off", stEarlier: "Before 12 Nov 2026", regPassHint: "Use at least 8 characters. A short phrase is easier to remember than a random word.", accShareHead: "Share your library", accShareNote: "Turn this on to get a public, read-only link. Anyone with the link sees your nickname and your games with their store, purchase date and status. Prices, the value of your library and your e-mail are not shown.", accShareEnable: "Share publicly", copyLinkBtn: "Copy link", shareEnabledMsg: "Your library is now shared publicly.", shareDisabledMsg: "Sharing disabled.", linkCopiedMsg: "Link copied to clipboard.",         accDataNote: "You are in control of your data. Export a full copy at any time, or permanently delete your account and everything stored with it.",
         exportDataBtn: "Export my data (JSON)",
         deleteAccountBtn: "Delete account and all data",
         deleteAccountConfirm: "This will permanently delete your account and your entire library. This cannot be undone. Continue?",
@@ -4224,7 +4224,7 @@ async function writeProfile() {
 // default store and currency for new games (saved in the profile, so they follow the account)
 function defaultGameCurrency() {
     const c = userProfile && userProfile.defaultCurrency;
-    return (c && getFullCurrencyList().includes(c)) ? c : 'PLN';
+    return (c && getFullCurrencyList().includes(c)) ? c : 'EUR';
 }
 function defaultGameSource() {
     const src = userProfile && userProfile.defaultSource;
@@ -5183,6 +5183,7 @@ function updatePublicShareUI() {
 // A shared library lives in its own small document (nickname + game list), so the public link
 // never exposes the rest of the account.
 let lastSharedSig = '';
+// What was paid is private: prices never go into the public document.
 function sharedPayloadFrom(nickname, list) {
     return {
         nickname: String(nickname || 'Player').slice(0, 40),
@@ -5190,9 +5191,6 @@ function sharedPayloadFrom(nickname, list) {
             name: String((g && g.name) || '').slice(0, 200),
             source: (g && g.source) || 'Steam',
             date: (g && g.date) || '',
-            price: Number(g && g.price) || 0,
-            currency: (g && g.currency) || '',
-            priceChf: Number(g && g.priceChf) || 0,
             status: (g && g.status) || null
         }))
     };
@@ -5251,22 +5249,22 @@ async function initPublicShareIfNeeded() {
         const d = doc.data();
         const nick = d.nickname || 'Player';
         const pubGames = Array.isArray(d.games) ? d.games : [];
-        const totalChf = pubGames.reduce((s, g) => s + (Number(g.priceChf) || 0), 0);
+        const completed = pubGames.filter(g => g.status === 'completed').length;
         $('publicShareTitle').textContent = `Library: ${nick}`;
         const rows = pubGames.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
             .map(g => {
                 const meta = platformMeta(g.source || 'Steam');
                 const sharedStatus = { completed: ['status-completed', 'fa-check'], not_completed: ['status-not-completed', 'fa-xmark'], in_progress: ['status-in-progress', 'fa-hourglass-half'] }[g.status];
                 const statusIcon = sharedStatus ? ` <span class="status-badge ${sharedStatus[0]}"><i class="fa-solid ${sharedStatus[1]}"></i></span>` : '';
-                return `<tr><td>${escapeHtml(g.name)}${statusIcon}</td><td><span class="source-txt ${meta.cls}">${meta.label()}</span></td><td>${escapeHtml(g.date || '-')}</td><td style="text-align:right; font-weight:600;">${(Number(g.price) || 0).toFixed(2)} ${escapeHtml(g.currency || '')}</td></tr>`;
+                return `<tr><td>${escapeHtml(g.name)}${statusIcon}</td><td><span class="source-txt ${meta.cls}">${meta.label()}</span></td><td>${escapeHtml(g.date || '-')}</td></tr>`;
             }).join('');
         $('publicShareBody').innerHTML = `
             <div class="stats-row" style="margin-bottom:20px;">
                 <div class="stat-tile"><div class="stat-label"><i class="fa-solid fa-gamepad"></i> Games</div><div class="stat-value">${pubGames.length}</div></div>
-                <div class="stat-tile stat-hero"><div class="stat-label"><i class="fa-solid fa-coins"></i> Library value</div><div class="stat-value">${chfToDisplay(totalChf).toFixed(2)} <small>${displayCurrency()}</small></div></div>
+                <div class="stat-tile"><div class="stat-label"><i class="fa-solid fa-check"></i> Completed</div><div class="stat-value">${completed}</div></div>
             </div>
             <div class="table-container" style="max-height:500px; padding:0;">
-                <table><thead><tr><th>Title</th><th>Platform</th><th>Date</th><th style="text-align:right;">Price</th></tr></thead><tbody>${rows || '<tr><td colspan="4" style="text-align:center; color:var(--text-dim);">No games.</td></tr>'}</tbody></table>
+                <table><thead><tr><th>Title</th><th>Platform</th><th>Date</th></tr></thead><tbody>${rows || '<tr><td colspan="3" style="text-align:center; color:var(--text-dim);">No games.</td></tr>'}</tbody></table>
             </div>
         `;
     } catch (e) {

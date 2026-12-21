@@ -63,7 +63,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 
-    <link rel="stylesheet" href="styles.css?v=125">
+    <link rel="stylesheet" href="styles.css?v=126">
 </head>
 <body class="auth-pending">
     <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -431,8 +431,8 @@
                         <div class="input-group">
                             <label for="gameCurrency" data-i18n="currency">Currency</label>
                             <select id="gameCurrency" required>
-                                <option value="PLN">PLN</option>
                                 <option value="EUR">EUR</option>
+                                <option value="PLN">PLN</option>
                                 <option value="CHF">CHF</option>
                                 <option value="USD">USD</option>
                                 <option value="GBP">GBP</option>
@@ -860,7 +860,7 @@
 
                         <div class="acc-block">
                             <h4 class="acc-h" data-i18n="accShareHead">Share your library</h4>
-                            <p class="auth-note" data-i18n="accShareNote">Turn this on to get a public, read-only link. Anyone with the link sees your nickname and your game list, but not your e-mail.</p>
+                            <p class="auth-note" data-i18n="accShareNote">Turn this on to get a public, read-only link. Anyone with the link sees your nickname and your games with their store, purchase date and status. Prices, the value of your library and your e-mail are not shown.</p>
                             <div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
                                 <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; color:var(--text-light);">
                                     <input type="checkbox" id="publicShareToggle" aria-label="Share my library with a public link" onchange="togglePublicShare(this.checked)" style="width:auto; height:auto;">
@@ -1056,8 +1056,8 @@
                         <div class="input-group">
                             <label for="goalCurrency" data-i18n="currency">Currency</label>
                             <select id="goalCurrency" required>
-                                <option value="PLN">PLN</option>
                                 <option value="EUR">EUR</option>
+                                <option value="PLN">PLN</option>
                                 <option value="CHF">CHF</option>
                                 <option value="USD">USD</option>
                                 <option value="GBP">GBP</option>
@@ -1340,7 +1340,7 @@
     </div>
     <div class="footer-meta">
         <span class="footer-note" data-i18n="footerNote">Built by one person, updated when I get to it.</span>
-        <span class="footer-build">v1.9.9, build 2026-12-21 21:35 UTC+1</span>
+        <span class="footer-build">v1.9.9, build 2026-12-21 21:53 UTC+1</span>
     </div>
 </footer>
 
@@ -1393,7 +1393,7 @@
         <button type="button" class="btn-primary" id="cookieAcceptBtn" onclick="dismissStorageNotice()"></button>
     </div>
 
-    <script src="app.js?v=125" defer></script>
+    <script src="app.js?v=126" defer></script>
     <script>
         // PWA: register the service worker. It blocks nothing if it fails
         // (e.g. an older browser) - the app works normally, just without offline mode.
