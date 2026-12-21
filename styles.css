@@ -772,10 +772,10 @@
             margin-bottom: 4px; margin-left: 2px;
         }
         .heatmap-months span { position: absolute; top: 0; white-space: nowrap; }
-        .heatmap-grid { display: grid; grid-auto-flow: column; grid-auto-columns: 12px; gap: 3px; }
-        .heatmap-col { display: grid; grid-template-rows: repeat(7, 12px); gap: 3px; }
+        .heatmap-grid { display: grid; grid-auto-flow: column; grid-auto-columns: var(--hm, 12px); gap: 3px; }
+        .heatmap-col { display: grid; grid-template-rows: repeat(7, var(--hm, 12px)); gap: 3px; }
         .heatmap-cell {
-            display: block; width: 12px; height: 12px; border-radius: 3px;
+            display: block; width: var(--hm, 12px); height: var(--hm, 12px); border-radius: 3px;
             border: none; padding: 0; cursor: default;
         }
         .heatmap-cell-active { cursor: pointer; }
@@ -2593,7 +2593,7 @@ body.lib-empty .home-actions, body.lib-empty .summary { display: none !important
 
 /* ---------- other screens ---------- */
 .on-this-day-banner { border: 0 !important; border-radius: 18px !important; background: var(--bg-panel) !important; box-shadow: none !important; }
-.steam-tip { background: var(--accent-soft) !important; }
+.steam-tip { background: var(--accent-soft) !important; grid-template-columns: minmax(0, 1fr) auto !important; }
 .stat-tile { border: 0 !important; border-radius: 18px !important; background: var(--bg-raised) !important; }
 .goal-card, .yr-cmp-col, .year-wrap-card { border-radius: 18px; }
 .goal-card { background: var(--bg-raised) !important; border: 0 !important; }
@@ -2813,7 +2813,7 @@ input[type=date]::-webkit-calendar-picker-indicator { margin-left: auto; }
 body.lib-failed .summary, body.lib-failed .home-actions, body.lib-failed .stats-card, body.lib-failed .home-more,
 body.lib-failed .home-side, body.lib-failed #steamTip, body.lib-failed .add-card:not(.form-open), body.lib-failed .lib-card .card-head > div,
 body.lib-failed #libraryListBody > :not(#libraryLoadError):not(#tableSkeleton) { display: none !important; }
-body.lib-failed .home-grid { display: block; }
+body.lib-failed .home-grid { display: block !important; }
 body.lib-failed .library-load-error { margin: 0 20px; }
 body.lib-failed .lib-card { padding-bottom: 20px; }
 #publicShareBody td:nth-child(3) { white-space: nowrap; }
@@ -2842,3 +2842,105 @@ body.lib-failed .lib-card { padding-bottom: 20px; }
 /* messages stay clear of the tab bar on phones */
 .toast { width: max-content; }
 @media (max-width: 859px) { body:not(.signed-out):not(.auth-pending) .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
+
+/* ---------- 2.0.1: computers ---------- */
+/* content width per screen: lists and figures may use a large monitor, text pages stay readable */
+body { --content-w: 1120px; }
+@media (min-width: 1200px) {
+    body:not(.signed-out) { --wide-w: 1840px; }
+    body:not(.signed-out):has(#view-home.active), body:not(.signed-out):has(#view-shelf.active) { --content-w: 1840px; }
+    body:not(.signed-out):has(#view-roulette.active), body:not(.signed-out):has(#view-achievements.active), body:not(.signed-out):has(#view-yearreview.active) { --content-w: 1480px; }
+    body:not(.signed-out) .topbar { padding: 0 max(32px, calc((100% - var(--sidebar-w) - var(--wide-w)) / 2)) !important; }
+    body:not(.signed-out) main.main-wrap { padding: 8px max(32px, calc((100vw - var(--sidebar-w) - var(--content-w)) / 2)) 60px !important; }
+    body:not(.signed-out) .home-grid, body:not(.signed-out) .site-footer { max-width: none; }
+
+    body:not(.signed-out):has(#view-rates.active) { --content-w: 760px; }
+    #ratesTable { max-width: none; }
+
+    /* the top of the home page in one row: balance and actions on the left, the four figures on the right */
+    body:not(.signed-out):not(.lib-empty):not(.lib-failed) .home-top { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 56px; align-items: center; margin: 14px 0 26px; }
+    body:not(.signed-out):not(.lib-empty):not(.lib-failed) .home-top .summary { display: contents !important; }
+    .home-top .summary::before { display: none; }
+    .home-top .summary > div:first-child { align-items: flex-start; grid-column: 1; grid-row: 1; }
+    .home-top .summary-value { margin: 4px 0 0; text-align: left; }
+    .home-top .home-actions { grid-column: 1; grid-row: 2; justify-content: flex-start; gap: 10px; margin: 16px 0 0; }
+    .home-top .home-act { display: inline-flex; align-items: center; gap: 9px; width: auto; height: 46px !important; padding: 0 20px 0 16px; border-radius: 999px; background: var(--bg-panel); font-size: 14.5px; font-weight: 600; }
+    .home-top .home-act i, .home-top .home-act:hover i { width: auto; height: auto; background: none; transform: none; }
+    .home-top .home-act svg { width: 20px; height: 20px; }
+    .home-top .home-act:hover { background: var(--bg-input-hover); }
+    .home-top .home-act.primary, .home-top .home-act.primary:hover { background: var(--steam-blue); color: var(--btn-ink); }
+    .home-top .home-act:focus-visible { outline: 3px solid var(--steam-blue); outline-offset: 3px; }
+    .home-top .home-act:focus-visible i { outline: 0; }
+    .home-top .summary-stats { grid-column: 2; grid-row: 1 / span 2; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; margin: 0 !important; align-self: stretch; }
+    .home-top .summary-stats > div { align-items: flex-start !important; text-align: left !important; padding: 12px 20px !important; border-radius: var(--r-lg); min-width: 0; }
+    .home-top .summary-stats .summary-num b { font-size: 22px !important; }
+    .home-top .summary-stats small { font-size: 14px !important; }
+    .home-top .summary-stats .trend { font-size: 13px !important; }
+}
+@media (min-width: 860px) {
+    /* amounts line up with the month's total; the edit and delete buttons appear next to them */
+    .tx-in { grid-template-columns: 22px 42px minmax(0, 1fr) 72px auto; }
+    .tx-acts { order: 1; }
+    .tx-amt { order: 2; }
+    .lib-card .card-head .btn-chip { height: 34px !important; min-height: 34px; }
+    body:not(.signed-out) .health-card .card-body { padding: 20px 22px !important; }
+}
+/* three columns: the list, statistics, and the side cards */
+@media (min-width: 1700px) {
+    .home-top .summary-stats { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px; }
+    .home-top .summary-stats > div { padding: 20px 24px !important; }
+    .home-top .summary-stats .summary-num b { font-size: 26px !important; }
+    body:not(.signed-out):not(.lib-empty):not(.lib-failed) .home-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.85fr) !important; grid-template-rows: auto auto auto 1fr auto; gap: 0 20px !important; }
+    body:not(.signed-out):not(.lib-empty):not(.lib-failed) .home-main { display: contents; }
+    .home-main > .card, .home-more .card, .home-side .card { margin-top: 0 !important; margin-bottom: 20px !important; }
+    .home-main > .add-card { grid-column: 1 / -1; grid-row: 1; }
+    .home-main > .lib-card { grid-column: 1; grid-row: 2 / span 3; }
+    .home-main > .stats-card { grid-column: 2; grid-row: 2; }
+    .home-main > .home-more { display: contents; }
+    #habitsCard { grid-column: 2; grid-row: 3; }
+    /* the figures run along the bottom, one next to another */
+    #infoCard { grid-column: 1 / -1; grid-row: 5; }
+    #infoCard .facts-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 28px; }
+    #infoCard .facts-grid .fact { padding-top: 2px; border: 0 !important; grid-column: auto; }
+    /* the whole list scrolls inside its card, so the other columns stay next to it */
+    .table-container:has(> #gameList.is-expanded) { max-height: 1000px !important; overflow-y: auto !important; overscroll-behavior: contain; }
+    .stats-card .chart-controls { flex-wrap: nowrap; }
+    .home-side { grid-column: 3; grid-row: 2 / span 3; }
+}
+@media (min-width: 1500px) {
+    body:not(.signed-out) #view-roulette.active { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 20px; align-items: start; }
+    #view-roulette .card { margin: 0 !important; }
+}
+/* large monitors: larger text and rows */
+@media (min-width: 2200px) {
+    body:not(.signed-out) { --sidebar-w: 272px; }
+    body:not(.signed-out) .nav-item, body:not(.signed-out) .nav-group .nav-item { height: 46px; font-size: 16px; }
+    body:not(.signed-out) .nav-section-toggle { font-size: 13.5px; }
+    body:not(.signed-out) .card-head { font-size: 20px !important; }
+    body:not(.signed-out) .summary-value { font-size: 84px !important; }
+    .home-top .summary-stats .summary-num b { font-size: 30px !important; }
+    .home-top .summary-stats small { font-size: 15.5px !important; }
+    .home-top .summary-stats .trend { font-size: 14px !important; }
+    .home-top .home-act { height: 50px !important; font-size: 16px; }
+    .tx-in { grid-template-columns: 22px 46px minmax(0, 1fr) 72px auto; padding: 11px 12px; }
+    .tx-logo { width: 46px; height: 46px; font-size: 16px; }
+    .tx-title .name-text, .tx-amt b { font-size: 16.5px; }
+    .tx-title .pill { font-size: 13.5px !important; }
+    .tx-sub, .tx-amt small, .tx-month-in { font-size: 14.5px; }
+    body:not(.signed-out) .fact dt, body:not(.signed-out) .bar-row, body:not(.signed-out) .health-msg, body:not(.signed-out) .check-card, body:not(.signed-out) .ach-desc, body:not(.signed-out) .oldest-row { font-size: 15.5px; }
+    body:not(.signed-out) .fact small, body:not(.signed-out) .auth-note { font-size: 14.5px; }
+    body:not(.signed-out) .btn-chip { font-size: 14.5px; }
+}
+@media (min-width: 1700px) and (max-width: 2199px) { .stats-card .chart-controls .btn-chip span { display: none; } }
+/* Year in Review: the activity map fills the space next to the summary */
+@media (min-width: 1800px) {
+    .purchase-heatmap { --hm: 15px; }
+    .yr-top #yrHeatmapWrap .heatmap-months { height: 18px; font-size: 13px; }
+    .purchase-heatmap-legend, .heatmap-day-detail { font-size: 14px; }
+}
+@media (min-width: 860px) and (max-width: 1199px) {
+    .home-top .summary-stats { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    .home-top .summary-stats > div { min-width: 0; padding: 12px 8px !important; }
+}
+/* narrow library card: a filter moves to the next line before its text is cut off */
+@media (min-width: 1100px) and (max-width: 1365px) { #sourceFilter, #ownershipFilter, #priceSort { flex: 1 1 128px; min-width: 128px !important; } }
