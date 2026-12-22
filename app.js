@@ -393,12 +393,17 @@ document.addEventListener('visibilitychange', () => {
 });
 
 let toastTimer = null;
-function showToast(key) {
+function showToast(key) { showToastText(t(key)); }
+function showToastText(msg) {
     const el = $('toast');
-    el.textContent = t(key);
+    el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    toastTimer = setTimeout(() => el.classList.remove('show'), Math.min(7000, Math.max(2500, String(msg).length * 70)));   // time to read it
+}
+// "Saved" comes right after the message about what was done, so it must not cover it
+function showSavedToast() {
+    if (!$('toast').classList.contains('show')) showToast('savedCloud');
 }
 
 function setBadge(state, textKey) {
@@ -792,9 +797,7 @@ async function saveToCloudOnce() {
             renderTable();
         }
         if (result.merged || result.goalsMerged) showToastText(t('syncMerged'));
-        else {
-            showToast('savedCloud');
-        }
+        else showSavedToast();
         syncBase = takeSnapshot(games, wishGoals, userProfile);
         pendingSave = false; saveRetries = 0; clearTimeout(saveRetryTimer);
         clearPendingBackup();
@@ -858,7 +861,11 @@ async function refreshFromCloud() {
 }
 document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
-    if (currentUser && !syncBase) retryLoadCloudData(); else refreshFromCloud();
+    if (currentUser && !syncBase) retryLoadCloudData();
+    else if (pendingSave && !saving && currentUser && db) { saveRetries = 0; persistData(); }   // the automatic retries may have run out
+    else refreshFromCloud();
+    // an installed app can stay open overnight: "this month", "on this day" and the like start again
+    if (shownDay && shownDay !== todayLocal()) renderTable();
 });
 window.addEventListener('online', () => { if (currentUser && !syncBase) retryLoadCloudData(); });
 window.addEventListener('online', () => { if (pendingSave && !saving && currentUser && db) { saveRetries = 0; persistData(); } });
@@ -1571,14 +1578,6 @@ function setAddMode(mode) {
         b.classList.toggle('on', on);
         b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-}
-
-function showToastText(msg) {
-    const el = $('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
 }
 
 // Smart import: paste raw text (a purchase history, an order e-mail, anything) and try to detect
@@ -2689,7 +2688,7 @@ function flashNewGames(newGames) {
     newGames.forEach(g => flashIds.add(g.id));
     clearTimeout(flashTimer);
     flashTimer = setTimeout(() => {
-        newGames.forEach(g => flashIds.delete(g.id));
+        flashIds.clear();      // all of them: a game added a moment earlier lost its own timer above
         renderTable();
     }, 2200);
 }
@@ -3115,7 +3114,9 @@ function dismissOnThisDay() {
 }
 
 // everything on the home page that depends on the games
+let shownDay = '';      // the day the page was last drawn on
 function renderTable() {
+    shownDay = todayLocal();
     document.body.classList.toggle('lib-empty', libraryReady && games.length === 0);
     // when every game was bought in the currency on screen, "Value in" would only repeat the price
     const curNow = getDisplayCurrency();
@@ -4660,7 +4661,7 @@ async function handleImportFile(event) {
     data.games.forEach(g => {
         try {
             if (!g || typeof g.name !== 'string' || !g.name.trim()) { skipped++; return; }
-            const name = g.name.trim().slice(0, 100);
+            const name = g.name.trim().slice(0, 150);
             const noPrice = g.price === null || g.price === undefined || g.price === '';
             const price = noPrice ? null : parseFloat(g.price);
             if (!noPrice && (isNaN(price) || price < 0 || isPriceTooHigh(price, (g.currency || 'EUR').toString().toUpperCase()))) { skipped++; return; }
@@ -4695,7 +4696,7 @@ async function handleImportFile(event) {
     let goalsAdded = 0;
     (Array.isArray(data.wishGoals) ? data.wishGoals : []).slice(0, 200).forEach(g => {
         if (!g || typeof g.name !== 'string') return;
-        const goal = { name: g.name.trim().slice(0, 100), targetAmount: Number(g.targetAmount), currency: String(g.currency || '').toUpperCase(), savedAmount: Math.max(0, Number(g.savedAmount) || 0) };
+        const goal = { name: g.name.trim().slice(0, 150), targetAmount: Number(g.targetAmount), currency: String(g.currency || '').toUpperCase(), savedAmount: Math.max(0, Number(g.savedAmount) || 0) };
         if (!goal.name || !isFinite(goal.targetAmount) || goal.targetAmount <= 0 || !isFinite(goal.savedAmount) || isSuspiciousGameName(goal.name)) return;
         if (!getFullCurrencyList().includes(goal.currency)) goal.currency = 'EUR';
         if (haveGoals.has(goalKey(goal))) return;
@@ -4795,7 +4796,7 @@ function initYearReview() {
         cmp.innerHTML = `<option value="">${t('yrCompareNone')}</option>` +
             years.map(y => `<option value="${y}">${y}</option>`).join('');
         if (years.includes(prevCmp)) cmp.value = prevCmp;
-        else if (!prevCmp && years.length > 1) {
+        else if (!prevCmp && !cmp.dataset.picked && years.length > 1) {
             // default to the year right before the selected one, when it exists
             const idx = years.indexOf(sel.value);
             if (idx > -1 && years[idx + 1]) cmp.value = years[idx + 1];
@@ -5882,6 +5883,8 @@ async function forceSyncLeaderboard() {
     }
 }
 
+// a link to a shared library opened while the app is already open changes only the part after #, which loads nothing by itself
+window.addEventListener('hashchange', (e) => { if (/#share=/.test(e.newURL + ' ' + e.oldURL)) location.reload(); });
 initPublicShareIfNeeded().then(isPublicShare => {
     if (isPublicShare) return;
     initTheme();

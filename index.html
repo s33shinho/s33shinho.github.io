@@ -63,7 +63,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 
-    <link rel="stylesheet" href="styles.css?v=130">
+    <link rel="stylesheet" href="styles.css?v=131">
 </head>
 <body class="auth-pending">
     <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -991,7 +991,7 @@
                         </div>
                         <div class="input-group">
                             <label for="yearCompareSelect" data-i18n="yrCompareLabel">Compare with</label>
-                            <select id="yearCompareSelect" onchange="renderYearReview()" style="width:auto; min-width:130px;"></select>
+                            <select id="yearCompareSelect" onchange="this.dataset.picked = 1; renderYearReview()" style="width:auto; min-width:130px;"></select>
                         </div>
                         <button type="button" class="btn-tool" style="width:auto;" onclick="showAllYearsChart()"><span data-i18n="yrAllYearsBtn">All years</span></button>
                         <button type="button" class="btn-tool" style="width:auto;" onclick="openWrapped()"><span data-i18n="yrWrappedBtn">View as Wrapped</span></button>
@@ -1346,7 +1346,7 @@
     </div>
     <div class="footer-meta">
         <span class="footer-note" data-i18n="footerNote">Built by one person, updated when I get to it.</span>
-        <span class="footer-build">v2.0.0, build 2026-12-21 22:51 UTC+1</span>
+        <span class="footer-build">v2.0.0, build 2026-12-22 16:30 UTC+1</span>
     </div>
 </footer>
 
@@ -1395,7 +1395,7 @@
         <button type="button" class="btn-primary" id="cookieAcceptBtn" onclick="dismissStorageNotice()"></button>
     </div>
 
-    <script src="app.js?v=130" defer></script>
+    <script src="app.js?v=131" defer></script>
     <script>
         // PWA: register the service worker. It blocks nothing if it fails
         // (e.g. an older browser) - the app works normally, just without offline mode.
