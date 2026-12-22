@@ -151,6 +151,37 @@ function isBadNickname(nick) {
     return /[\/\\]/.test(nick) || /^\.{1,2}$/.test(nick) || /^__.*__$/.test(nick) || !/[\p{L}\p{N}]/u.test(nick) || containsBannedTerm(nick);
 }
 
+// The database keeps one record per nickname, under its lower-case form. The database rules can only
+// lower-case A-Z, so "Łukasz" needs a second record under the form they look for.
+function nicknameKeys(nick) {
+    const n = String(nick || '').trim();
+    return n ? [...new Set([n.toLowerCase(), n.replace(/[A-Z]/g, c => c.toLowerCase())])] : [];
+}
+async function nicknameTaken(nick) {
+    for (const k of nicknameKeys(nick)) {
+        const d = await db.collection('nicknames').doc(k).get();
+        if (d.exists && !(currentUser && d.data().uid === currentUser.uid)) return true;
+    }
+    return false;
+}
+async function claimNickname(nick, uid) {
+    for (const k of nicknameKeys(nick)) {
+        const ref = db.collection('nicknames').doc(k), d = await ref.get();
+        // an e-mail address stored in the record by an older version is removed
+        if (!d.exists || (d.data().uid === uid && Object.keys(d.data()).some(x => x !== 'uid'))) await ref.set({ uid });
+    }
+}
+async function releaseNickname(nick, uid, keep) {
+    const kept = nicknameKeys(keep);
+    for (const k of nicknameKeys(nick)) {
+        if (kept.includes(k)) continue;
+        try {
+            const ref = db.collection('nicknames').doc(k), d = await ref.get();
+            if (d.exists && d.data().uid === uid) await ref.delete();
+        } catch (e) {}
+    }
+}
+
 const MAX_PRICE_CHF = 2000;
 const MAX_GAMES = 3000;               // one library has to fit into a single database document
 let onlyMissing = false;              // library list shows only games without a date or price
@@ -566,16 +597,7 @@ async function loadCloudData() {
         }
         // the nickname record keeps only the account id; an e-mail address stored there by an
         // older version is removed (or the record is created if it is missing)
-        if (userProfile.nickname && db) {
-            const nickKey = userProfile.nickname.trim().toLowerCase();
-            if (nickKey) {
-                db.collection('nicknames').doc(nickKey).get().then(nDoc => {
-                    if (!nDoc.exists || (nDoc.data().uid === currentUser.uid && Object.keys(nDoc.data()).some(k => k !== 'uid'))) {
-                        db.collection('nicknames').doc(nickKey).set({ uid: currentUser.uid }).catch(() => {});
-                    }
-                }).catch(() => {});
-            }
-        }
+        if (userProfile.nickname) claimNickname(userProfile.nickname, uid).catch(() => {});
 
         // the registration country is no longer collected (v1.8.11); drop any value stored earlier
         if (doc.exists && doc.data().regCountry) {
@@ -980,10 +1002,8 @@ $('authForm').addEventListener('submit', async function (e) {
             const nick = $('authNickname') ? $('authNickname').value.trim().slice(0, 32) : '';
             if (!nick) { showAuthMsg('authErrNicknameRequired', 'error'); return; }
             if (isBadNickname(nick)) { showAuthMsg('authErrNickname', 'error'); return; }
-            const nickKey = nick.toLowerCase();
             if (db) {
-                const existing = await db.collection('nicknames').doc(nickKey).get();
-                if (existing.exists) { showAuthMsg('authErrNicknameTaken', 'error'); return; }
+                if (await nicknameTaken(nick)) { showAuthMsg('authErrNicknameTaken', 'error'); return; }
             }
             registerAttemptAt = Date.now();
             localStorage.setItem('lastRegisterAttempt', String(Date.now()));
@@ -996,7 +1016,7 @@ $('authForm').addEventListener('submit', async function (e) {
                 if (db) {
                     const userDoc = { profile: newProfile, registeredAt: new Date().toISOString(), termsAcceptedAt: new Date().toISOString(), termsVersion: '2026-11-16' };
                     await db.collection('users').doc(credU.user.uid).set(userDoc, { merge: true });
-                    await db.collection('nicknames').doc(nickKey).set({ uid: credU.user.uid });
+                    await claimNickname(nick, credU.user.uid);
                     userMeta = { registeredAt: userDoc.registeredAt, termsAcceptedAt: userDoc.termsAcceptedAt, termsVersion: userDoc.termsVersion };
                 }
             } catch (e) {
@@ -4553,17 +4573,15 @@ function updateAccountMetaUI() {
         if (libraryBlocked()) return;
         const newNick = $('profNickname').value.trim().slice(0, 32);
         if (newNick && isBadNickname(newNick)) { msg.textContent = t('authErrNickname'); msg.className = 'auth-msg show error'; return; }
-        const oldKey = ((userProfile && userProfile.nickname) || '').trim().toLowerCase();
-        const newKey = newNick.toLowerCase();
+        const oldNick = (userProfile && userProfile.nickname) || '';
         // a changed nickname must be free; its record is claimed before the profile is saved
-        if (db && currentUser && newKey && newKey !== oldKey) {
+        if (db && currentUser && newNick && newNick !== oldNick) {
             try {
-                const nd = await db.collection('nicknames').doc(newKey).get();
-                if (nd.exists && nd.data().uid !== currentUser.uid) {
+                if (await nicknameTaken(newNick)) {
                     msg.textContent = t('authErrNicknameTaken'); msg.className = 'auth-msg show error';
                     return;
                 }
-                if (!nd.exists) await db.collection('nicknames').doc(newKey).set({ uid: currentUser.uid });
+                await claimNickname(newNick, currentUser.uid);
             } catch (err) {
                 console.warn(err);
                 msg.textContent = t('authErrGeneric'); msg.className = 'auth-msg show error';
@@ -4585,12 +4603,7 @@ function updateAccountMetaUI() {
             if (currentUser && currentUser.updateProfile) await currentUser.updateProfile({ displayName: userProfile.nickname });
             if (!await writeProfile()) throw new Error('profile');
             // release the previous nickname record so the name can be used again
-            if (db && currentUser && oldKey && newKey !== oldKey) {
-                try {
-                    const od = await db.collection('nicknames').doc(oldKey).get();
-                    if (od.exists && od.data().uid === currentUser.uid) await db.collection('nicknames').doc(oldKey).delete();
-                } catch (e) {}
-            }
+            if (db && currentUser) await releaseNickname(oldNick, currentUser.uid, newNick);
             if ($('loggedEmail')) $('loggedEmail').textContent = userProfile.nickname || (currentUser ? currentUser.email : '');
             updateUserChip();
             msg.textContent = t('profileSaved'); msg.className = 'auth-msg show ok';
@@ -4723,15 +4736,9 @@ async function deleteMyAccount() {
     try {
         if (db) {
             const uid = currentUser.uid;
-            const nickKey = ((userProfile && userProfile.nickname) || currentUser.displayName || '').trim().toLowerCase();
             try { await db.collection('leaderboard').doc(uid).delete(); } catch (e) {}
             try { await db.collection('shared').doc(uid).delete(); } catch (e) {}
-            if (nickKey) {
-                try {
-                    const nd = await db.collection('nicknames').doc(nickKey).get();
-                    if (nd.exists && nd.data().uid === uid) await db.collection('nicknames').doc(nickKey).delete();
-                } catch (e) {}
-            }
+            await releaseNickname((userProfile && userProfile.nickname) || currentUser.displayName, uid);
             await db.collection('users').doc(uid).delete();
         }
         const goneUid = currentUser.uid;
@@ -4769,15 +4776,15 @@ async function updateLeaderboardEntry() {
         }
         return;
     }
+    const uid = currentUser.uid, nickname = String((userProfile && userProfile.nickname) || '').trim().slice(0, 40);
+    const totalEur = rates.EUR ? (games.reduce((t, g) => t + gameChf(g, 'EUR'), 0) / rates.EUR) : 0;
+    const entry = { nickname, totalEur: Math.round(totalEur * 100) / 100, gamesCount: games.length };
+    const send = () => db.collection('leaderboard').doc(uid).set(Object.assign({ updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, entry));
     try {
-        const totalEur = rates.EUR ? (games.reduce((t, g) => t + gameChf(g, 'EUR'), 0) / rates.EUR) : 0;
-        await db.collection('leaderboard').doc(currentUser.uid).set({
-            nickname: (userProfile && userProfile.nickname) ? userProfile.nickname.slice(0, 40) : '',
-            totalEur: Math.round(totalEur * 100) / 100,
-            gamesCount: games.length,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-    } catch (e) { }
+        // refused when the nickname has no record yet: make sure it has one and try once more
+        try { await send(); } catch (e) { await claimNickname(nickname, uid); await send(); }
+        return true;
+    } catch (e) { console.warn('ranking entry', e && e.code); return false; }
 }
 
 function initYearReview() {
@@ -5428,12 +5435,17 @@ async function toggleRanking(enabled) {
         rankingCleaned = !enabled;
         switchRev++;
         // leaving: if the entry cannot be removed, say so instead of "no longer listed"
-        if (enabled) await updateLeaderboardEntry(); else await db.collection('leaderboard').doc(currentUser.uid).delete();
+        if (enabled) { if (await updateLeaderboardEntry() === false) throw { code: 'ranking-entry' }; }
+        else await db.collection('leaderboard').doc(currentUser.uid).delete();
         updateRankingUI();
         showToastText(enabled ? t('rankOnMsg') : t('rankOffMsg'));
     } catch (e) {
         showToastText(enabled ? 'Could not join the ranking. Try again.' : 'You may still be listed. Check your connection and turn it off again.');
         if (!enabled) rankingOptIn = true;
+        else if (rankingOptIn) {       // the choice was saved, but there is no entry: take the choice back too
+            rankingOptIn = false;
+            db.collection('users').doc(currentUser.uid).set({ rankingOptIn: false }, { merge: true }).catch(() => {});
+        }
         updateRankingUI();
     }
 }
@@ -5711,11 +5723,10 @@ async function deleteUserRecords(uid) {
     const nick = (d.profile && d.profile.nickname) || uid;
     if (!confirm(`Really delete ALL data of the account "${nick}"?\n\nThis removes the game library, profile, leaderboard entry and nickname record from the database. The sign-in account (e-mail/password) stays active in Firebase Authentication - it has to be deleted separately from the Firebase console.\n\nThis cannot be undone.`)) return;
     try {
-        const nickKey = (d.profile && d.profile.nickname) ? d.profile.nickname.toLowerCase() : null;
         await db.collection('users').doc(uid).delete();
         try { await db.collection('leaderboard').doc(uid).delete(); } catch (e) {}
         try { await db.collection('shared').doc(uid).delete(); } catch (e) {}
-        if (nickKey) { try { await db.collection('nicknames').doc(nickKey).delete(); } catch (e) {} }
+        await releaseNickname(d.profile && d.profile.nickname, uid);
         closeAdminUserModal();
         showToastText('Account data has been deleted.');
         loadAdminPanel();
