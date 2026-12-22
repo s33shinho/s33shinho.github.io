@@ -485,7 +485,7 @@ function libraryBlocked() {
 let libraryReady = false;   // true once the library came back from the account, so an empty one really is empty
 function clearSessionData() {
     libraryReady = false;
-    syncBase = null; pendingSave = false; clearTimeout(saveRetryTimer);
+    syncBase = null; lastSent = null; pendingSave = false; clearTimeout(saveRetryTimer);
     showLibraryError(false);
     showOfflineBar(null);
     document.body.classList.remove('lib-failed');
@@ -604,15 +604,11 @@ async function loadCloudData() {
             db.collection('users').doc(currentUser.uid).update({ regCountry: firebase.firestore.FieldValue.delete() }).catch(() => {});
         }
 
-        // a library kept in this browser by an older version is merged into the account once
-        const guest = JSON.parse(localStorage.getItem('guestGames') || '[]');
-        localStorage.removeItem('guestWishGoals');
-        if (guest.length > 0) {
-            const seen = new Set(cloudGames.map(g => g.name + '|' + g.date + '|' + g.price));
-            guest.forEach(g => { if (!seen.has(g.name + '|' + g.date + '|' + g.price)) cloudGames.push(g); });
-            localStorage.removeItem('guestGames');
-            await db.collection('users').doc(currentUser.uid).set({ games: cloudGames, profile: userProfile }, { merge: true });
-        }
+        // a library kept in this browser by an older version is added to the account once (below, like any other change)
+        let guest = [];
+        try { guest = JSON.parse(localStorage.getItem('guestGames') || '[]'); } catch (e) {}
+        const seen = new Set(cloudGames.map(g => g.name + '|' + g.date + '|' + g.price));
+        guest = (Array.isArray(guest) ? guest : []).filter(g => g && g.name && !seen.has(g.name + '|' + g.date + '|' + g.price));
 
         ensureGameIds(cloudGames);
         ensureGoalIds(wishGoals);
@@ -622,6 +618,8 @@ async function loadCloudData() {
         if (themeSwitched) userProfile.theme = currentTheme();
         games = cloudGames;
         restorePendingBackup();
+        if (guest.length) { games.push(...guest); persistData(); }      // kept in the backup of unsaved changes until it is in the account
+        try { localStorage.removeItem('guestGames'); localStorage.removeItem('guestWishGoals'); } catch (e) {}
         showOfflineBar(null);
         setBadge('success', 'syncCloud');
         document.body.classList.remove('lib-failed');
@@ -655,8 +653,12 @@ async function loadCloudData() {
 let syncBase = null;          // snapshot of what the cloud held at the last successful sync
 let pendingSave = false;      // local changes that are not in the cloud yet
 let saving = false, saveQueued = false, localRev = 0, saveRetryTimer = null, saveRetries = 0, lastCloudCheck = 0;
+// The save under way: the list as it was here (sent) and as it was written to the cloud (written; the two differ when
+// changes from another device were merged in). The cloud may hold it already, even if no answer came back.
+let lastSent = null;
 
-function newGameId() { return 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function newId(kind) { return kind + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function newGameId() { return newId('g'); }
 
 // ids for libraries saved before ids existed: derived from the game itself, so two devices agree
 function ensureGameIds(list) {
@@ -689,6 +691,11 @@ function titleHash(s) {
 function gameSig(g) { return JSON.stringify(Object.keys(g).sort().map(k => [k, g[k]])); }
 function gamesSig(list) { return JSON.stringify(list.map(gameSig)); }
 function takeSnapshot(g, w, p) { return JSON.parse(JSON.stringify({ games: g, wishGoals: w, profile: p })); }
+// did this earlier save reach the cloud?
+function hasArrived(save, remoteGames, remoteGoals) {
+    const w = save && (save.written || save.sent);
+    return !!w && Array.isArray(w.games) && Array.isArray(w.wishGoals) && gamesSig(w.games) === gamesSig(remoteGames) && gamesSig(w.wishGoals) === gamesSig(remoteGoals);
+}
 
 // base = state at last sync, local = what this device has now, remote = what the cloud has now
 function mergeGames(base, local, remote) {
@@ -717,7 +724,10 @@ function pendingKey() { return currentUser ? 'bwPending:' + currentUser.uid : nu
 function writePendingBackup() {
     const k = pendingKey();
     if (!k || !syncBase) return;
-    try { localStorage.setItem(k, JSON.stringify({ ts: Date.now(), base: syncBase, games, wishGoals, profile: userProfile })); } catch (e) {}
+    const data = { ts: Date.now(), base: syncBase, games, wishGoals, profile: userProfile };
+    const same = lastSent && gamesSig(lastSent.sent.games) === gamesSig(lastSent.written.games) && gamesSig(lastSent.sent.wishGoals) === gamesSig(lastSent.written.wishGoals);
+    try { localStorage.setItem(k, JSON.stringify(lastSent ? Object.assign({ save: same ? { sent: lastSent.sent } : lastSent }, data) : data)); }
+    catch (e) { try { localStorage.setItem(k, JSON.stringify(data)); } catch (e2) {} }      // no room: the changes themselves matter most
 }
 function clearPendingBackup() { const k = pendingKey(); if (k) { try { localStorage.removeItem(k); } catch (e) {} } }
 
@@ -729,13 +739,16 @@ function restorePendingBackup() {
     try { b = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {}
     if (!b || !b.base || !Array.isArray(b.games)) { clearPendingBackup(); return; }
     ensureGameIds(b.games);
-    const goals = Array.isArray(b.wishGoals) ? b.wishGoals : [], baseGoals = Array.isArray(b.base.wishGoals) ? b.base.wishGoals : [];
-    ensureGoalIds(goals); ensureGoalIds(baseGoals);
+    const goals = Array.isArray(b.wishGoals) ? b.wishGoals : [];
+    ensureGoalIds(goals); if (Array.isArray(b.base.wishGoals)) ensureGoalIds(b.base.wishGoals);
+    // the page may have been closed while a save was under way that did reach the account
+    const base = hasArrived(b.save, games, wishGoals) ? b.save.sent : b.base;
+    const baseGames = base.games || [], baseGoals = Array.isArray(base.wishGoals) ? base.wishGoals : [];
     const goalsChanged = gamesSig(goals) !== gamesSig(baseGoals);
-    const changed = gamesSig(b.games) !== gamesSig(b.base.games || []) || goalsChanged ||
+    const changed = gamesSig(b.games) !== gamesSig(baseGames) || goalsChanged ||
         gameSig(b.profile || {}) !== gameSig(b.base.profile || {});
     if (!changed) { clearPendingBackup(); return; }
-    const merged = gamesSig(games) === gamesSig(b.base.games || []) ? b.games : mergeGames(b.base.games || [], b.games, games);
+    const merged = gamesSig(games) === gamesSig(baseGames) ? b.games : mergeGames(baseGames, b.games, games);
     games.splice(0, games.length, ...merged);
     if (goalsChanged) wishGoals = mergeGames(baseGoals, goals, wishGoals);
     if (b.profile && gameSig(b.profile) !== gameSig(b.base.profile || {})) userProfile = b.profile;
@@ -752,7 +765,7 @@ function scheduleSaveRetry() {
 }
 
 async function persistData() {
-    if (!(currentUser && db)) {
+    if (!(currentUser && db) || closingAccount) {
         return;
     }
     if (libraryBlocked()) return;
@@ -773,12 +786,31 @@ async function persistData() {
     }
 }
 
+// The cloud holds what a save wrote. Changes from the other device come into the list here, and what was
+// edited on this device since the list was sent stays on top of them. Returns true when something came in.
+function settleSave({ sent, written }) {
+    const goalsMerged = gamesSig(written.wishGoals) !== gamesSig(sent.wishGoals), merged = gamesSig(written.games) !== gamesSig(sent.games);
+    if (goalsMerged) { wishGoals = takeSnapshot(mergeGames(sent.wishGoals, wishGoals, written.wishGoals)).games; renderGoals(); }
+    if (merged) {
+        const editId = editingIndex > -1 && games[editingIndex] ? games[editingIndex].id : null;
+        games.splice(0, games.length, ...takeSnapshot(mergeGames(sent.games, games, written.games)).games);
+        selectedGames.clear();
+        // the game open in the form keeps what was typed, unless it is gone from the list
+        if (editingIndex > -1) { editingIndex = games.findIndex(g => g.id === editId); if (editingIndex < 0) cancelEdit(); }
+        renderTable();
+    }
+    syncBase = written;
+    lastSent = null;
+    return merged || goalsMerged;
+}
+
 async function saveToCloudOnce() {
     // Logging out empties the list on this device. A save still under way must not send that empty list:
     // it stops, and the changes kept in this browser are merged in at the next login.
     if (!currentUser || !syncBase) return;
-    const startRev = localRev, startSwitches = switchRev, uid = currentUser.uid;
-    const sameSession = () => !!(currentUser && currentUser.uid === uid && syncBase);
+    const startSwitches = switchRev, uid = currentUser.uid;
+    const sameSession = () => !!(currentUser && currentUser.uid === uid && syncBase && !closingAccount);
+    let merged = false;
     setBadge('loading', 'syncSyncing');
     try {
         const ref = db.collection('users').doc(uid);
@@ -787,41 +819,37 @@ async function saveToCloudOnce() {
             if (!sameSession()) throw { code: 'session-ended' };
             const remote = snap.exists ? snap.data() : {};
             const remoteGames = Array.isArray(remote.games) ? remote.games : [];
-            ensureGameIds(remoteGames);
-            let out = games;
-            let merged = false;
-            if (gamesSig(remoteGames) !== gamesSig(syncBase.games)) {
-                out = mergeGames(syncBase.games, games, remoteGames);
-                merged = gamesSig(out) !== gamesSig(games);
-            }
-            const payload = { games: out };
             const remoteGoals = Array.isArray(remote.wishGoals) ? remote.wishGoals : [];
+            ensureGameIds(remoteGames);
             ensureGoalIds(remoteGoals);
-            const goals = gamesSig(remoteGoals) === gamesSig(syncBase.wishGoals) ? wishGoals : mergeGames(syncBase.wishGoals, wishGoals, remoteGoals);
-            const goalsMerged = gamesSig(goals) !== gamesSig(wishGoals);
-            if (gamesSig(goals) !== gamesSig(remoteGoals)) payload.wishGoals = goals;
-            if (gameSig(userProfile) !== gameSig(syncBase.profile)) payload.profile = userProfile;
+            // an earlier try did reach the cloud, only its answer was lost: go on from there
+            if (hasArrived(lastSent, remoteGames, remoteGoals)) merged = settleSave(lastSent) || merged;
+            const withRemote = (base, local, remoteList) => gamesSig(remoteList) === gamesSig(base) ? local : mergeGames(base, local, remoteList);
+            const sent = takeSnapshot(games, wishGoals, userProfile), rev = localRev;
+            const written = takeSnapshot(withRemote(syncBase.games, sent.games, remoteGames), withRemote(syncBase.wishGoals, sent.wishGoals, remoteGoals), sent.profile);
+            const payload = { games: written.games };
+            if (gamesSig(written.wishGoals) !== gamesSig(remoteGoals)) payload.wishGoals = written.wishGoals;
+            if (gameSig(sent.profile) !== gameSig(syncBase.profile)) payload.profile = sent.profile;
+            lastSent = { sent, written };
+            writePendingBackup();
             tx.set(ref, payload, { merge: true });
-            return { out, merged, goals, goalsMerged, remote };
+            return { save: lastSent, rev, remote };
         });
         if (!sameSession()) return;
-        if (localRev !== startRev) {
-            // edited again while saving: leave the baseline alone and save once more, which merges again
+        const newer = localRev !== result.rev;
+        if (startSwitches === switchRev) applyRemoteSwitches(result.remote);
+        merged = settleSave(result.save) || merged;
+        saveRetries = 0; clearTimeout(saveRetryTimer);
+        if (newer) {
+            // edited again while saving: save once more, from the state the cloud holds now
+            if (merged) showToastText(t('syncMerged'));
+            writePendingBackup();
             saveQueued = true;
             return;
         }
-        if (startSwitches === switchRev) applyRemoteSwitches(result.remote);
-        if (result.goalsMerged) { wishGoals = result.goals; renderGoals(); }
-        if (result.merged) {
-            games.splice(0, games.length, ...result.out);
-            selectedGames.clear();
-            if (editingIndex > -1) cancelEdit();
-            renderTable();
-        }
-        if (result.merged || result.goalsMerged) showToastText(t('syncMerged'));
+        if (merged) showToastText(t('syncMerged'));
         else showSavedToast();
-        syncBase = takeSnapshot(games, wishGoals, userProfile);
-        pendingSave = false; saveRetries = 0; clearTimeout(saveRetryTimer);
+        pendingSave = false;
         clearPendingBackup();
         writeOfflineCopy();
         setBadge('success', 'syncCloud');
@@ -839,6 +867,7 @@ async function saveToCloudOnce() {
 // The public link and the ranking can be switched off on another device. This one must notice,
 // or its next save would publish the library again.
 let switchRev = 0;      // goes up when a switch is flipped here
+let closingAccount = false;      // the account is being deleted: nothing may write its records again
 function applyRemoteSwitches(data) {
     const share = data.publicShare === true, rank = data.rankingOptIn === true;
     if (share !== publicShareEnabled) { publicShareEnabled = share; lastSharedSig = ''; updatePublicShareUI(); }
@@ -851,10 +880,11 @@ async function refreshFromCloud() {
     if (Date.now() - lastCloudCheck < 30000) return;
     lastCloudCheck = Date.now();
     try {
-        const uid = currentUser.uid, startSwitches = switchRev;
+        const uid = currentUser.uid, startSwitches = switchRev, startRev = localRev;
         const doc = await db.collection('users').doc(uid).get({ source: 'server' });
         if (!currentUser || currentUser.uid !== uid || !syncBase) return;
-        if (!doc.exists || saving || pendingSave || editingIndex > -1) return;
+        // a save made while this answer was on its way is newer than the answer
+        if (!doc.exists || localRev !== startRev || saving || pendingSave || editingIndex > -1) return;
         if (startSwitches === switchRev) applyRemoteSwitches(doc.data());
         const remoteGames = Array.isArray(doc.data().games) ? doc.data().games : [];
         ensureGameIds(remoteGames);
@@ -1291,7 +1321,9 @@ form.addEventListener('submit', function (e) {
     const currency = $('gameCurrency').value;
     const nameVal = $('gameName').value.trim();
     if (isSuspiciousGameName(nameVal)) { showToast('suspiciousName'); return; }
-    if (isPriceTooHigh(price, currency)) { showToast('priceTooHigh'); return; }
+    const before = editingIndex > -1 ? games[editingIndex] : null;
+    const samePrice = !!before && hasPrice(before) && Number(before.price) === price && before.currency === currency;
+    if (!samePrice && isPriceTooHigh(price, currency)) { showToast('priceTooHigh'); return; }
     if (editingIndex === -1 && findDuplicateIndex(nameVal, -1) > -1) {
         if (!confirm(t('confirmDuplicate'))) return;
     }
@@ -1312,7 +1344,7 @@ form.addEventListener('submit', function (e) {
         const prev = games[editingIndex];
         gameData.id = prev.id || gameData.id;
         // same price and currency: keep the value from the day it was bought instead of re-pricing it at today's rate
-        if (hasPrice(prev) && Number(prev.price) === price && prev.currency === currency && Number(prev.priceChf) > 0) gameData.priceChf = Number(prev.priceChf);
+        if (samePrice && Number(prev.priceChf) > 0) gameData.priceChf = Number(prev.priceChf);
         games[editingIndex] = Object.assign({}, prev, gameData);
         renderTable();
         finishEdit();
@@ -2485,6 +2517,7 @@ function commitSteamImport() {
         try { localStorage.setItem(steamImportKey(), JSON.stringify({ at: Date.now(), ids: newlyAdded.map(g => g.id) })); } catch (e) {}
         toggleAddForm(false);
         setOnlyMissing(true);
+        dropPendingUndo();      // this Undo takes the place of an earlier one
         showUndoToast(`${added} ${added === 1 ? 'game' : 'games'} added from Steam. Add a purchase date and price to each one.${skipped ? ` ${skipped} skipped.` : ''}`, () => setTimeout(() => undoSteamImport(true), 0));
     } else {
         showToastText(ticked.size ? `Nothing was added (${skipped} skipped).` : 'No games were added.');
@@ -2737,7 +2770,7 @@ function renderGoals() {
                     ${reached ? `<i class="fa-solid fa-check"></i> ${t('goalReached')}` : `${t('goalRemaining')}: ${amt(remaining.toFixed(2))} ${escapeHtml(goal.currency)} (${pct}%)`}
                 </span>
                 <div class="goal-card-actions">
-                    <input type="number" step="0.01" min="0" value="${saved}" id="goalSavedInput-${idx}" aria-label="${t('goalSavedAmount')}">
+                    <input type="number" step="0.01" min="0" inputmode="decimal" ${amountsHidden ? `placeholder="${AMOUNT_MASK}"` : `value="${saved}"`} id="goalSavedInput-${idx}" aria-label="${t('goalSavedAmount')}">
                     <button type="button" class="btn-tool" style="width:auto; padding:0 10px;" onclick="updateGoalSaved(${idx})"><span>${t('goalUpdateSaved')}</span></button>
                     <button type="button" class="del" onclick="deleteGoal(${idx})" aria-label="Delete"><i class="fa-solid fa-trash"></i></button>
                 </div>
@@ -2776,7 +2809,7 @@ if (goalForm) {
         const savedAmount = parseFloat($('goalSavedAmount').value) || 0;
         if (!name || isNaN(targetAmount) || targetAmount <= 0) return;
         if (isSuspiciousGameName(name)) { showToast('suspiciousName'); return; }
-        wishGoals.push({ name, targetAmount, currency, savedAmount });
+        wishGoals.push({ id: newId('w'), name, targetAmount, currency, savedAmount });
         renderGoals();
         persistData();
         goalForm.reset();
@@ -3416,6 +3449,11 @@ function setOldestStatus(index, status) {
 // "Show games without a date or price": narrows the library list until you switch it off
 function setOnlyMissing(on) {
     onlyMissing = !!on;
+    // a search or a filter left on would hide some of these games
+    if (on) {
+        ['searchInput', 'priceMinFilter', 'priceMaxFilter', 'dateFromFilter', 'dateToFilter'].forEach(id => { if ($(id)) $(id).value = ''; });
+        ['sourceFilter', 'ownershipFilter'].forEach(id => { if ($(id)) $(id).value = 'all'; });
+    }
     renderTable();
     if (on) {
         const card = $('tableWrapper') && $('tableWrapper').closest('.card');
@@ -4573,7 +4611,7 @@ function updateAccountMetaUI() {
         if (libraryBlocked()) return;
         const newNick = $('profNickname').value.trim().slice(0, 32);
         if (newNick && isBadNickname(newNick)) { msg.textContent = t('authErrNickname'); msg.className = 'auth-msg show error'; return; }
-        const oldNick = (userProfile && userProfile.nickname) || '';
+        const oldNick = (syncBase && syncBase.profile && syncBase.profile.nickname) || '';      // the one the account holds
         // a changed nickname must be free; its record is claimed before the profile is saved
         if (db && currentUser && newNick && newNick !== oldNick) {
             try {
@@ -4675,15 +4713,17 @@ async function handleImportFile(event) {
         try {
             if (!g || typeof g.name !== 'string' || !g.name.trim()) { skipped++; return; }
             const name = g.name.trim().slice(0, 150);
-            const noPrice = g.price === null || g.price === undefined || g.price === '';
+            // a currency the app does not know: the game comes in without a price rather than with a wrong one
+            let currency = String(g.currency || 'EUR').toUpperCase();
+            const unknownCurrency = !getFullCurrencyList().includes(currency);
+            if (unknownCurrency) currency = 'EUR';
+            const noPrice = unknownCurrency || g.price === null || g.price === undefined || g.price === '';
             const price = noPrice ? null : parseFloat(g.price);
-            if (!noPrice && (isNaN(price) || price < 0 || isPriceTooHigh(price, (g.currency || 'EUR').toString().toUpperCase()))) { skipped++; return; }
+            if (!noPrice && (isNaN(price) || price < 0 || isPriceTooHigh(price, currency))) { skipped++; return; }
             if (isSuspiciousGameName(name)) { skipped++; return; }
             const id = cleanId(g);
             if ((id && usedIds.has(id)) || existing.has(titleStore(g)) || (!id && seenNoId.has(wholeGame(g)))) { duplicates++; return; }
 
-            let currency = (g.currency || 'EUR').toString().toUpperCase();
-            if (!TOP_CURRENCIES.includes(currency)) currency = 'EUR';
             const source = PLATFORM_META[g.source] ? g.source : 'Steam';
             const ownership = g.ownership === 'physical' ? 'physical' : 'digital';
             const validStatuses = ['completed', 'not_completed', 'in_progress', 'endless', 'wont_play'];
@@ -4709,7 +4749,7 @@ async function handleImportFile(event) {
     let goalsAdded = 0;
     (Array.isArray(data.wishGoals) ? data.wishGoals : []).slice(0, 200).forEach(g => {
         if (!g || typeof g.name !== 'string') return;
-        const goal = { name: g.name.trim().slice(0, 150), targetAmount: Number(g.targetAmount), currency: String(g.currency || '').toUpperCase(), savedAmount: Math.max(0, Number(g.savedAmount) || 0) };
+        const goal = { id: newId('w'), name: g.name.trim().slice(0, 150), targetAmount: Number(g.targetAmount), currency: String(g.currency || '').toUpperCase(), savedAmount: Math.max(0, Number(g.savedAmount) || 0) };
         if (!goal.name || !isFinite(goal.targetAmount) || goal.targetAmount <= 0 || !isFinite(goal.savedAmount) || isSuspiciousGameName(goal.name)) return;
         if (!getFullCurrencyList().includes(goal.currency)) goal.currency = 'EUR';
         if (haveGoals.has(goalKey(goal))) return;
@@ -4733,6 +4773,7 @@ async function deleteMyAccount() {
     const lastSignIn = currentUser.metadata && currentUser.metadata.lastSignInTime ? Date.parse(currentUser.metadata.lastSignInTime) : 0;
     if (lastSignIn && (Date.now() - lastSignIn) > 4 * 60 * 1000) { alert(t('deleteNeedsRecentLogin')); return; }
     try { exportMyData(); } catch (e) {}
+    closingAccount = true;
     try {
         if (db) {
             const uid = currentUser.uid;
@@ -4753,6 +4794,8 @@ async function deleteMyAccount() {
         console.warn(err.code);
         if (err.code === 'auth/requires-recent-login') alert(t('deleteNeedsRecentLogin'));
         else alert(t('authErrGeneric'));
+    } finally {
+        closingAccount = false;
     }
 }
 
@@ -5206,16 +5249,16 @@ async function downloadWrappedSlide() {
         ctx.fillStyle = '#7084ff';
         const valueFace = s.numeric ? CANVAS_NUM : CANVAS_SANS;
         ctx.font = s.value.length > 16 ? `600 40px ${valueFace}` : `700 64px ${valueFace}`;
-        wrapCanvasText(ctx, s.value, w / 2, h / 2, w - 140, 56);
+        const below = (wrapCanvasText(ctx, s.value, w / 2, h / 2, w - 140, 56) - 1) * 56;      // a long title takes more lines
         if (s.unit) {
             ctx.fillStyle = '#a8b2c4';
             ctx.font = `400 22px ${CANVAS_SANS}`;
-            ctx.fillText(s.unit, w / 2, h / 2 + 70);
+            ctx.fillText(s.unit, w / 2, h / 2 + 70 + below);
         }
         if (s.sub) {
             ctx.fillStyle = '#a8a296';
             ctx.font = `400 15px ${CANVAS_SANS}`;
-            ctx.fillText(s.sub, w / 2, h / 2 + (s.unit ? 110 : 80));
+            ctx.fillText(s.sub, w / 2, h / 2 + (s.unit ? 110 : 80) + below);
         }
     }
 
@@ -5338,6 +5381,7 @@ function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
     });
     if (line) lines.push(line);
     lines.forEach((l, i) => ctx.fillText(l.trim(), x, y + i * lineHeight));
+    return lines.length;
 }
 
 // what sits under (or instead of) the ranking table: an empty ranking, an error, or an invitation to join
@@ -5487,7 +5531,7 @@ async function syncSharedLibrary(force) {
         await ref.set(payload);
         lastSharedSig = sig;
         if (!publicShareEnabled) { lastSharedSig = ''; await ref.delete(); }      // switched off while this was being sent
-    } catch (e) { console.warn('shared sync', e && e.code); }
+    } catch (e) { console.warn('shared sync', e && e.code); return false; }
 }
 
 async function togglePublicShare(enabled) {
@@ -5498,7 +5542,7 @@ async function togglePublicShare(enabled) {
         await db.collection('users').doc(currentUser.uid).set({ publicShare: enabled }, { merge: true });
         publicShareEnabled = enabled;
         switchRev++;
-        if (enabled) await syncSharedLibrary(true);
+        if (enabled) { if (await syncSharedLibrary(true) === false) throw { code: 'shared-copy' }; }
         // if the public copy cannot be removed, say so instead of "sharing disabled"
         else { lastSharedSig = ''; await db.collection('shared').doc(currentUser.uid).delete(); }
         updatePublicShareUI();
@@ -5506,6 +5550,10 @@ async function togglePublicShare(enabled) {
     } catch (e) {
         showToastText(enabled ? 'Could not turn on the public link. Try again.' : 'The public link may still work. Check your connection and turn it off again.');
         if (!enabled) publicShareEnabled = true;      // still on until the public copy is really gone
+        else if (publicShareEnabled) {                 // the choice was saved, but there is nothing to show: take the choice back too
+            publicShareEnabled = false;
+            db.collection('users').doc(currentUser.uid).set({ publicShare: false }, { merge: true }).catch(() => {});
+        }
         updatePublicShareUI();
     }
 }
@@ -5566,7 +5614,7 @@ async function loadAdminPanel() {
     if (!db || !isAdmin()) return;
     try {
         const usersSnap = await db.collection('users').get();
-        let totalGames = 0, steamCount = 0, keyCount = 0, priceSumEur = 0, priceCount = 0;
+        let totalGames = 0, steamCount = 0, priceSumEur = 0, priceCount = 0;
         const gameCounts = {};
         const usersTbody = $('adminUsersTbody');
         usersTbody.innerHTML = '';
@@ -5580,9 +5628,8 @@ async function loadAdminPanel() {
             totalGames += uGames.length;
             let userChf = 0;
             uGames.forEach(g => {
-                if ((g.source || 'Steam') === 'Steam') steamCount++; else keyCount++;
-                const eur = g.currency === 'EUR' ? Number(g.price) : (Number(g.priceChf) && rates.EUR ? Number(g.priceChf) / rates.EUR : null);
-                if (eur !== null && !isNaN(eur)) { priceSumEur += eur; priceCount++; }
+                if ((g.source || 'Steam') === 'Steam') steamCount++;
+                if (hasPrice(g) && rates.EUR) { priceSumEur += gameChf(g, 'EUR') / rates.EUR; priceCount++; }      // a game without a price is not a free game
                 const key = String((g && g.name) || '').trim().toLowerCase();
                 if (key) gameCounts[key] = (gameCounts[key] || 0) + 1;
                 userChf += Number(g.priceChf) || 0;
@@ -5613,10 +5660,8 @@ async function loadAdminPanel() {
         $('adminStatTotalGames').textContent = totalGames;
         $('adminStatUsers').textContent = usersSnap.size;
         $('adminStatAvgPrice').textContent = priceCount ? (priceSumEur / priceCount).toFixed(2) : '-';
-        const totalSourced = steamCount + keyCount;
-        $('adminStatSourceSplit').textContent = totalSourced
-            ? `Steam ${Math.round(steamCount / totalSourced * 100)}% / Key store ${Math.round(keyCount / totalSourced * 100)}%`
-            : '-';
+        const steamPct = totalGames ? Math.round(steamCount / totalGames * 100) : 0;
+        $('adminStatSourceSplit').textContent = totalGames ? `Steam ${steamPct}% / other ${100 - steamPct}%` : '-';
 
         const topGamesTbody = $('adminTopGamesTbody');
         topGamesTbody.innerHTML = '';
@@ -5681,7 +5726,7 @@ function showAdminUserDetail(uid) {
     }
 
     let rows = uGames.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
-        .map(g => `<tr><td>${escapeHtml(g.name)}</td><td>${escapeHtml(g.source || 'Steam')}</td><td>${escapeHtml(g.date || '-')}</td><td>${(Number(g.price) || 0).toFixed(2)} ${escapeHtml(g.currency || '')}</td></tr>`)
+        .map(g => `<tr><td>${escapeHtml(g.name)}</td><td>${escapeHtml(g.source || 'Steam')}</td><td>${escapeHtml(g.date || '-')}</td><td>${hasPrice(g) ? `${Number(g.price).toFixed(2)} ${escapeHtml(g.currency || '')}` : 'No price'}</td></tr>`)
         .join('');
     if (!rows) rows = `<tr><td colspan="4" style="text-align:center; color:var(--text-dim);">No games on this account.</td></tr>`;
 
@@ -5861,7 +5906,7 @@ async function backupAllData() {
     link.href = URL.createObjectURL(blob);
     link.download = 'backlog-wallet-full-backup-' + new Date().toISOString().slice(0, 10) + '.json';
     link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);      // Safari can drop the download if this happens too soon
     showToastText(`Backup saved: ${total} documents${failed.length ? ', not readable: ' + failed.join(', ') : ''}.`);
 }
 
