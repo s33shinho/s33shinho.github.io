@@ -63,7 +63,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 
-    <link rel="stylesheet" href="styles.css?v=136">
+    <link rel="stylesheet" href="styles.css?v=137">
 </head>
 <body class="auth-pending">
     <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -1318,7 +1318,7 @@
     </div>
     <div class="footer-meta">
         <span class="footer-note" data-i18n="footerNote">Built by one person, updated when I get to it.</span>
-        <span class="footer-build">v2.0.0, build 2026-12-23 01:34 UTC+1</span>
+        <span class="footer-build">v2.0.0, build 2026-12-23 01:56 UTC+1</span>
     </div>
 </footer>
 
@@ -1330,14 +1330,18 @@
         <button type="button" onclick="runPendingUndo()" data-i18n="undoBtn">Undo</button>
     </div>
 
-    <div id="wrappedOverlay" class="wrapped-overlay" style="display:none;">
-        <div class="wrapped-modal" role="dialog" aria-modal="true" aria-label="Year in Review">
-            <button type="button" class="wrapped-close" onclick="closeWrapped()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-            <div class="wrapped-dots" id="wrappedDots"></div>
-            <div id="wrappedSlideContent" class="wrapped-slide"></div>
+    <div id="wrappedOverlay" class="wrapped-overlay wrapped-show" style="display:none;">
+        <div class="wrapped-modal" role="dialog" aria-modal="true" aria-label="Your year in games">
+            <canvas id="wrappedCanvas" aria-hidden="true"></canvas>
+            <p id="wrappedSay" class="sr-only" aria-live="polite"></p>
+            <div class="wrapped-top">
+                <div class="wrapped-dots" id="wrappedDots" aria-hidden="true"></div>
+                <button type="button" class="wrapped-btn" id="wrappedPause" onclick="toggleWrappedPause()" aria-label="Pause"><i></i></button>
+                <button type="button" class="wrapped-btn" onclick="closeWrapped()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
             <button type="button" class="wrapped-nav-btn wrapped-nav-prev" onclick="wrappedPrev()" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
             <button type="button" class="wrapped-nav-btn wrapped-nav-next" onclick="wrappedNext()" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
-            <button type="button" class="btn-primary wrapped-download-btn" onclick="downloadWrappedSlide()"><span data-i18n="yrDownloadBtn">Download as image</span></button>
+            <button type="button" class="wrapped-save" id="wrappedSave" onclick="downloadWrappedSlide()">Save picture</button>
         </div>
     </div>
 
@@ -1367,7 +1371,7 @@
         <button type="button" class="btn-primary" id="cookieAcceptBtn" onclick="dismissStorageNotice()"></button>
     </div>
 
-    <script src="app.js?v=136" defer></script>
+    <script src="app.js?v=137" defer></script>
     <script>
         // PWA: register the service worker. It blocks nothing if it fails
         // (e.g. an older browser) - the app works normally, just without offline mode.

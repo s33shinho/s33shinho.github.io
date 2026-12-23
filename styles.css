@@ -801,75 +801,53 @@
             display: flex; align-items: center; justify-content: center;
             padding: 20px;
         }
+        .wrapped-show {
+            background: var(--wrap-bg); background: color-mix(in srgb, var(--wrap-bg) 26%, #07080a);
+            transition: background-color .6s; touch-action: none; overscroll-behavior: contain;
+            -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+        }
         .wrapped-modal {
-            position: relative;
-            width: min(420px, 100%);
-            height: min(720px, 90vh);
-            background: #0e141f;
-            border: 1px solid var(--border-light);
-            border-radius: var(--r-lg);
-            box-shadow: var(--shadow-lg);
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            overflow: hidden;
+            position: relative; height: min(1080px, calc(100dvh - 40px), calc((100vw - 40px) * 16 / 9)); aspect-ratio: 9 / 16;
+            color: var(--wrap-ink); background: var(--wrap-bg); border-radius: 34px; outline: none;
         }
-        .wrapped-close {
-            position: absolute; top: 14px; right: 14px; z-index: 2;
-            background: rgba(255,255,255,0.08); border: none; color: var(--text-light);
-            width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 14px;
+        #wrappedCanvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; font-variant-numeric: normal; font-feature-settings: normal; letter-spacing: 0; }
+        .wrapped-top { position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; align-items: center; gap: 2px; padding: 12px 10px 0 20px; pointer-events: none; }
+        .wrapped-top > button { pointer-events: auto; }
+        .wrapped-dots { flex: 1; display: flex; gap: 4px; margin-right: 8px; }
+        .wrapped-dots i { flex: 1; height: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--wrap-ink) 28%, transparent); }
+        .wrapped-dots b { display: block; height: 100%; border-radius: 2px; background: var(--wrap-ink); transform: scaleX(0); transform-origin: left; }
+        .wrapped-btn { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 18px; cursor: pointer; }
+        .wrapped-btn:hover { background: color-mix(in srgb, var(--wrap-ink) 14%, transparent); }
+        #wrappedPause i { display: block; width: 14px; height: 16px; margin: auto; border: solid currentColor; border-width: 0 5px; box-sizing: border-box; }
+        #wrappedPause.is-paused i { border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+        .wrapped-save {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 3;
+            width: auto; height: 46px; padding: 0 24px; border: 0; border-radius: 23px; white-space: nowrap; cursor: pointer;
+            font: 700 15px var(--font-body); color: var(--wrap-bg); background: var(--wrap-ink);
         }
-        .wrapped-close:hover { background: rgba(255,255,255,0.16); }
-        .wrapped-dots {
-            position: absolute; top: 16px; left: 16px; right: 60px; z-index: 2;
-            display: flex; gap: 5px;
+        /* the two sides of the slide are the buttons; the arrows are drawn next to it when there is room */
+        .wrapped-nav-btn { position: absolute; top: 0; height: 100%; padding: 0; z-index: 2; border: 0; border-radius: 34px; background: none; color: #fff; cursor: pointer; }
+        .wrapped-nav-prev { left: 0; width: 32%; }
+        .wrapped-nav-next { right: 0; width: 68%; }
+        .wrapped-nav-btn:disabled { visibility: hidden; }
+        .wrapped-nav-btn i { position: absolute; top: calc(50% - 26px); width: 52px; height: 52px; line-height: 52px; border-radius: 50%; font-size: 18px; background: rgba(255,255,255,.14); }
+        .wrapped-nav-btn:hover i { background: rgba(255,255,255,.24); }
+        .wrapped-nav-prev i { left: -76px; }
+        .wrapped-nav-next i { right: -76px; }
+        .wrapped-show button:focus-visible { outline: 3px solid var(--wrap-ink); outline-offset: -3px; }
+        .wrapped-show .wrapped-btn:focus-visible { border-radius: 50%; }
+        .wrapped-show .wrapped-save:focus-visible { border-radius: 23px; outline-offset: 3px; }
+        @media (min-width: 701px) { .wrapped-modal { height: min(1080px, calc(100dvh - 40px), calc((100vw - 190px) * 16 / 9)); } }
+        @media (max-width: 700px) { .wrapped-nav-btn i { display: none; } }
+        @media (max-width: 600px) and (max-aspect-ratio: 13/20) {
+            .wrapped-show { padding: 0; }
+            .wrapped-modal { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+            .wrapped-top { padding-top: calc(env(safe-area-inset-top) + 6px); }
+            .wrapped-save { bottom: calc(env(safe-area-inset-bottom) + 18px); }
         }
-        .wrapped-dots i {
-            flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.18);
-        }
-        .wrapped-dots i.active { background: var(--steam-blue); }
-        .wrapped-slide {
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            text-align: center; padding: 60px 32px; width: 100%; height: 100%;
-        }
-
-        .wrapped-year {
-            font-family: var(--font-mono); font-weight: 700; font-size: 68px;
-            color: var(--text-white); letter-spacing: -0.03em; line-height: 1;
-        }
-        .wrapped-intro-sub, .wrapped-outro-text {
-            color: var(--text-main); font-size: 16px; margin-top: 18px; line-height: 1.5; max-width: 280px;
-        }
-        .wrapped-outro-url {
-            font-family: var(--font-mono); color: var(--text-dim); font-size: 13px; margin-top: 24px;
-        }
-        .wrapped-icon { font-size: 30px; color: var(--steam-blue); margin-bottom: 20px; }
-        .wrapped-label {
-            font-family: var(--font-body); font-size: 12px; letter-spacing: var(--ls-label);
-            text-transform: none; color: var(--text-dim); margin-bottom: 12px;
-        }
-        .wrapped-value {
-            font-family: var(--font-display); font-weight: 700; font-size: 44px;
-            color: var(--coin); line-height: 1.15; max-width: 320px; word-break: break-word;
-        }
-        .wrapped-value small { font-size: 20px; color: var(--text-main); font-weight: 500; }
-        .wrapped-sub { color: var(--text-dim); font-size: 14px; margin-top: 12px; }
-        .wrapped-nav-btn {
-            position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
-            background: rgba(255,255,255,0.06); border: none; color: var(--text-light);
-            width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 15px;
-        }
-        .wrapped-nav-btn:hover { background: rgba(255,255,255,0.14); }
-        .wrapped-nav-prev { left: 10px; }
-        .wrapped-nav-next { right: 10px; }
-        .wrapped-download-btn {
-            position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
-            width: auto !important; padding: 0 20px; z-index: 2;
-        }
-        html[dir="rtl"] .wrapped-nav-prev { left: auto; right: 10px; }
-        html[dir="rtl"] .wrapped-nav-next { right: auto; left: 10px; }
-        @media (max-width: 480px) {
-            .wrapped-modal { height: min(640px, 88vh); }
-            .wrapped-year { font-size: 52px; }
-            .wrapped-value { font-size: 34px; }
+        @media (max-height: 480px) {
+            .wrapped-show { padding: 0; }
+            .wrapped-modal { height: 100dvh; border-radius: 0; }
         }
 
         @media (max-width: 760px) {
@@ -1108,7 +1086,7 @@
         #adminTopGamesTable td:nth-child(2),
         #adminUsersTable td:nth-child(3), #adminUsersTable td:nth-child(4), #adminUsersTable td:nth-child(5),
         #publicShareBody td:nth-child(3),
-        .goal-card-amounts, .wrapped-value.num, #ratesUpdatedTime,
+        .goal-card-amounts, #ratesUpdatedTime,
         input[type="number"], input[type="date"] {
             font-family: var(--font-mono);
             font-variant-numeric: tabular-nums;
@@ -1695,7 +1673,7 @@ html[data-theme="light"] .btn-primary, html[data-theme="light"] .btn-primary:hov
 .card-body { padding: 0 0 4px; }
 .section-heading { font-size: 19px; font-weight: 800; text-transform: none; letter-spacing: -0.02em; color: var(--text-white); border-bottom: 1px solid var(--border); }
 .input-group label, .acc-h, thead th, .health-label, .nav-section-toggle, .stat-tile .stat-label,
-.year-wrap-total-label, .year-wrap-stats small, .wrapped-label, .smart-import-table th {
+.year-wrap-total-label, .year-wrap-stats small, .smart-import-table th {
     font-family: var(--font-body); font-size: 13px !important; font-weight: 600; text-transform: none; letter-spacing: 0;
 }
 .acc-h { font-size: 19px !important; font-weight: 800; letter-spacing: -0.02em; color: var(--text-white); }
@@ -2006,7 +1984,6 @@ body { font-variant-numeric: tabular-nums; }
 #ratesTable .rate-val { text-align: right; }
 #ratesTable th:nth-child(2) { text-align: right; }
 #ratesTable { max-width: 560px; }
-.wrapped-modal { background: var(--bg-panel); }
 .add-card #addFormToggleBtn.is-open::before { content: "\00d7"; }
 .skip-link { color: #fff; background: var(--text-white); color: var(--bg-app); }
 .search-shortcut-hint { color: var(--text-main); }
@@ -2023,7 +2000,6 @@ body { font-variant-numeric: tabular-nums; }
 .roulette-spinning { color: var(--text-dim); }
 .roulette-meta { margin: 8px 0 16px; font-size: 15px; color: var(--text-main); }
 .roulette-pick .btn-tool { width: auto; padding: 0 16px; }
-.wrapped-brand { font-size: 14px; font-weight: 600; color: var(--text-dim); margin-bottom: 28px; }
 #donateContent p { max-width: 60ch; }
 #donateContent .donate-link { font-weight: 600; }
 @media (min-width: 560px) { #addGoalForm.form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

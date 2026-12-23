@@ -76,7 +76,7 @@ fldStatus: "Completion status (optional)", statusNone: "- not set -", statusComp
         authErrInvalid: "Wrong e-mail or password.", authErrInUse: "This e-mail is already registered.", authErrWeak: "Password must be at least 8 characters.", authErrNoUser: "No account found with this e-mail.", authErrGeneric: "Something went wrong, try again.", authErrTooMany: "Too many attempts. Wait a few minutes and try again.", authErrNetwork: "Could not connect. Check your internet connection and try again.", authErrCurrentPass: "The current password is wrong.", authErrNickname: "That nickname can't be used. Try another one, without a slash.", authErrEmailBad: "That doesn't look like an e-mail address.", authErrEmailOnly: "Log in with the e-mail address you registered with.", accRegisteredSince: "Registered", importDataBtn: "Import data (JSON)", importDataNote: "Import a JSON file saved with \"Export my data\", for example a backup or a copy from another account. Its games and savings goals are added to your current library. A game you already have from the same store is skipped.", importInvalidFile: "That file can't be read. Choose a JSON file saved with \"Export my data\".", importResult: "Games imported: {added} (invalid lines skipped: {skipped}, duplicates: {dup}).", importTooBig: "That file is too large to import (limit 2 MB).", libraryFull: "Library limit reached (3000 games).", banGateTitle: "This account has been suspended", banGateReasonLabel: "Reason", banGateNoReason: "The administrator did not provide a reason.", banGatePermanent: "This is a permanent suspension.", banGateUntilPrefix: "Suspended until", banGateContact: "If you believe this is a mistake, please get in touch through Feedback & contact (linked in the footer).", banGateBackBtn: "Back to home page", authErrTooFast: "That was filled in too quickly. Try again in a moment.", authErrTooSoon: "Too many sign-ups in a short time. Try again in a minute.", healthLabel: "Backlog health", healthGradeExemplary: "Exemplary backlog", healthGradeGood: "In good shape", healthGradeAverage: "Average", healthGradeGrowing: "Growing debt", healthGradeOverwhelmed: "Backlog took over", healthGradeUnknown: "Unknown", healthMsgExemplary: "You're keeping up with your games. Nicely done.", healthMsgGood: "Your backlog is under control, keep it up.", healthMsgAverage: "A few games have piled up, but that's normal.", healthMsgGrowing: "Your backlog is growing faster than you're clearing it.", healthMsgOverwhelmed: "Maybe it's time to buy less and play more?", healthNoStatusMsg: "Set a status (Completed/Will play) on your games to see your score.", healthEmptyMsg: "Add your first game to see your score.", sideStoreTitle: "Where you spent", sideCostTitle: "What it cost you", sideHabitsTitle: "Your buying habits", chartOptYoy: "Spending, year over year", chartYoyTitle: "Spent so far in each year ({cur})", chartDownloadPng: "Download PNG", yrAllTime: "All time", yrTotalSpentAll: "Spent in total", yrWrappedIntroAll: "Your whole library", yrWrappedOutroAll: "That was your whole library so far. Keep going.", sideInfoTitle: "Your library in numbers", sideEmpty: "Nothing to show yet.", 
         firebaseNotConfigured: "Firebase is not configured. Paste your config in the file (FIREBASE CONFIG section).",
         syncCloud: "Cloud", syncSyncing: "Syncing...", syncErr: "Sync error", retryBtn: "Retry", libraryLoadError: "Couldn't load your library. Your games are safe in your account. Check your connection and try again.",
-        savedCloud: "Saved", itemDeleted: "Item deleted", itemsDeleted: "{n} games deleted", bulkDeleteBtn: "Delete selected", savePending: "Not saved yet. Will retry automatically.", syncMerged: "Merged changes from your other device", syncRefreshed: "Updated from your other device", syncRestored: "Restored unsaved changes from this device", navFeedback: "Feedback & contact", feedbackDesc: "Got an idea for improving Backlog Wallet? Send it here.", feedbackSubject: "Subject", feedbackMessage: "Message", feedbackSend: "Send", feedbackSending: "Sending...", feedbackOk: "Thanks! Your message was sent.", feedbackFail: "Could not send the message. Please try again later.", feedbackWait: "Please wait a moment before sending another message.", feedbackNote: "Messages are delivered by email through Web3Forms. Please don't include sensitive personal data.", undoBtn: "Undo", smartImportHint: "Photograph a receipt, pick a screenshot (your Steam purchase history, for example) or paste the text. You check every row before anything is added. Pictures are read on your device and never uploaded.", smartImportParseBtn: "Find purchases", smartImportPreviewNote: "Check each row and untick anything that isn't a game. Wallet top-ups and refunds are already unticked. Every field can be edited.", smartImportCommitBtn: "Add checked games", smartImportFlag: "Probably not a game (a top-up, total or bag)", onThisDayLabel: "On this day", onThisDayText: "{years} today, you bought {name}", onThisDayExtra: " (and {n} more)", yrHeatmapHeading: "Purchase activity", yrHeatmapLess: "Less", yrHeatmapMore: "More", yrWrappedBtn: "View as Wrapped", yrWrappedIntro: "Your year in games", yrWrappedOutro: "That was {year}. See you next year.", yrFirstGame: "First game bought", yrHeatmapDayCount: "{date}: {count} bought", yrHeatmapDayNone: "{date}: nothing bought",
+        savedCloud: "Saved", itemDeleted: "Item deleted", itemsDeleted: "{n} games deleted", bulkDeleteBtn: "Delete selected", savePending: "Not saved yet. Will retry automatically.", syncMerged: "Merged changes from your other device", syncRefreshed: "Updated from your other device", syncRestored: "Restored unsaved changes from this device", navFeedback: "Feedback & contact", feedbackDesc: "Got an idea for improving Backlog Wallet? Send it here.", feedbackSubject: "Subject", feedbackMessage: "Message", feedbackSend: "Send", feedbackSending: "Sending...", feedbackOk: "Thanks! Your message was sent.", feedbackFail: "Could not send the message. Please try again later.", feedbackWait: "Please wait a moment before sending another message.", feedbackNote: "Messages are delivered by email through Web3Forms. Please don't include sensitive personal data.", undoBtn: "Undo", smartImportHint: "Photograph a receipt, pick a screenshot (your Steam purchase history, for example) or paste the text. You check every row before anything is added. Pictures are read on your device and never uploaded.", smartImportParseBtn: "Find purchases", smartImportPreviewNote: "Check each row and untick anything that isn't a game. Wallet top-ups and refunds are already unticked. Every field can be edited.", smartImportCommitBtn: "Add checked games", smartImportFlag: "Probably not a game (a top-up, total or bag)", onThisDayLabel: "On this day", onThisDayText: "{years} today, you bought {name}", onThisDayExtra: " (and {n} more)", yrHeatmapHeading: "Purchase activity", yrHeatmapLess: "Less", yrHeatmapMore: "More", yrWrappedBtn: "View as Wrapped", yrWrappedIntro: "Your year in games", yrWrappedOutro: "That was {year}. See you next year.", yrHeatmapDayCount: "{date}: {count} bought", yrHeatmapDayNone: "{date}: nothing bought",
         emptyLib: "No games yet. Add the first one with the form above.", bulkAddHint: "One game per line: Title;Price;Currency;Source;Date (YYYY-MM-DD). Only the title and price are required: without the rest, your default currency and store are used and the date stays empty.", bulkAddSubmit: "Add all", bulkAddResult: "Games added: {added} (skipped invalid lines: {skipped})", bulkAddNone: "No valid entries found to add.", hideList: "Hide list", showList: "Show list", expandList: "Expand list", collapseList: "Collapse list", filterAllSources: "All sources", navRates: "Exchange rates", ratesColCurrency: "Currency", ratesColRate: "Rate per 1 EUR", ratesBaseNote: "All rates are shown relative to 1 EUR (base currency).", ratesUpdated: "Updated", changePasswordBtn: "Change password", currentPassword: "Current password", newPassword: "New password", newPasswordConfirm: "Confirm new password", changePasswordSubmit: "Change password", passwordMismatch: "The passwords do not match.", passwordChanged: "Password updated.",
         confirmDuplicate: "A game with this name is already in your library. Add it again anyway?", advFiltersToggle: "Filters", priceMin: "Price from", priceMax: "Price to", dateFrom: "Date from", dateTo: "Date to", resetFilters: "Clear filters", bulkAddResultDup: "Games added: {added} (invalid lines: {skipped}, duplicates: {dup})", bulkAddAllDup: "All pasted games ({dup}) are already in your library, so nothing was added.", navAchievements: "Achievements", achievementsDesc: "Unlock badges as you grow your game library.", achFirstGameT: "First Step", achFirstGameD: "Add your first game to the library.", achCollectorT: "Collector", achCollectorD: "Own {target} games in your library.", achDiversityT: "Multi-Platform", achDiversityD: "Own games from {target} different platforms.", achFinisherT: "Finisher", achFinisherD: "Complete {target} games from your library.", achPhysicalT: "Box Collector", achPhysicalD: "Own {target} physical games.", achInvestorT: "Big Investor", achInvestorD: "Reach a library value of {target}.", achDreamT: "Dream Fulfilled", achDreamD: "Reach at least one savings goal.", achCurrenciesT: "Multi-Currency", achCurrenciesD: "Buy games in {target} different currencies.", achVeteranT: "Collection Veteran", achVeteranD: "Keep your library going for {target}.", achBalancedT: "Balanced Collection", achBalancedD: "Own both digital and physical games in your library.", navRoulette: "What to play?", rouletteDesc: "Can't decide what to play tonight? Roll the dice on your backlog.", rouletteBtn: "Pick a game", rouletteRerollBtn: "Pick another", rouletteEmptyLib: "No games to pick from yet. Add a few first.", rouletteAllDone: "No games are marked Will play. Give some games that status and there will be something to pick from.", roulettePlatformAll: "All sources", navSectionLibrary: "Your library", navSectionTools: "More",
         navTerms: "Terms & Conditions", navPrivacy: "Privacy Policy", rememberMe: "Remember me", cookieConsentText: "No tracking or ad cookies. Your login and settings are kept in this browser.", cookieAcceptBtn: "OK",
@@ -5163,184 +5163,551 @@ function showAllYearsChart() {
     });
 }
 
-// "Wrapped" - podsumowanie roku jako seria pelnoekranowych slajdow,
-// zbudowanych na tych samych danych co karta Year in Review (yearStats()).
+// ---------------------------------------------------------------------------
+// "Wrapped": the year as full-screen coloured slides that play by themselves.
+// Every slide is drawn on one canvas that is 1080 units wide, from t = seconds since the slide opened.
+// The saved picture is the same drawing in its end state, so it always matches the screen.
+// ---------------------------------------------------------------------------
+const WRAP_W = 1080, WRAP_X = 72, WRAP_IN = WRAP_W - WRAP_X * 2;
+const WRAP_SECONDS = 5.5;     // how long a slide stays
+const WRAP_END = 30;          // a moment when every entrance is over
 let wrappedSlides = [];
 let wrappedIndex = 0;
+let wrapRun = null;           // the show in progress
+const wrapFits = new Map();   // text sizes and line breaks already worked out
+
+const wrapEase = (p) => 1 - Math.pow(1 - p, 4);
+const wrapBack = (p) => 1 + 2.4 * Math.pow(p - 1, 3) + 1.4 * Math.pow(p - 1, 2);
+const wrapBounce = (p) => p < .36 ? 7.6 * p * p : p < .73 ? 7.6 * (p - .545) * (p - .545) + .74 : p < .91 ? 7.6 * (p - .82) * (p - .82) + .94 : 7.6 * (p - .955) * (p - .955) + .985;
+const wrapAt = (t, start, length, ease = wrapEase) => ease(Math.min(1, Math.max(0, (t - start) / length)));
+const wrapRnd = (i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+
+function wrapBox(c, x, y, w, h, r, fill) {
+    if (w <= 0 || h <= 0) return;
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+    c.fillStyle = fill; c.fill();
+}
+
+// the largest size (up to `size`) at which the text fits the width in so many lines
+function wrapFit(c, text, weight, size, max, lines) {
+    const key = [text, weight, size, max, lines].join('|');
+    if (wrapFits.has(key)) return wrapFits.get(key);
+    const words = String(text).split(/\s+/), min = Math.min(size, 44);
+    let s = size, rows, fits;
+    for (;;) {
+        c.font = `${weight} ${s}px ${CANVAS_SANS}`;
+        rows = []; let row = '';
+        words.forEach(w => {
+            const next = row ? row + ' ' + w : w;
+            if (row && c.measureText(next).width > max) { rows.push(row); row = w; } else row = next;
+        });
+        rows.push(row);
+        fits = rows.length <= lines && rows.every(r => c.measureText(r).width <= max);
+        if (fits || s <= min) break;
+        s = Math.max(min, s * .94);
+    }
+    if (!fits) {
+        const more = rows.length > lines;
+        rows = rows.slice(0, lines).map((r, i, all) => {
+            const cut = more && i === all.length - 1;
+            if (!cut && c.measureText(r).width <= max) return r;
+            let chars = Array.from(r);
+            while (chars.length > 1 && c.measureText(chars.join('').trimEnd() + '…').width > max) chars.pop();
+            return chars.join('').trimEnd() + '…';
+        });
+    }
+    c.font = `${weight} ${s}px ${CANVAS_SANS}`;
+    const f = { s, rows, lead: rows.map(r => c.measureText(r).actualBoundingBoxLeft || 0), w: Math.max(...rows.map(r => c.measureText(r).width)) };     // lead: big letters start exactly at the margin
+    wrapFits.set(key, f);
+    return f;
+}
+
+// a title takes fewer lines when that costs little size, so no single word is left on the last one
+function wrapTitle(c, text, weight, size, max, lines) {
+    const f = wrapFit(c, text, weight, size, max, lines);
+    if (f.rows.length < 2) return f;
+    const less = wrapFit(c, text, weight, size, max, f.rows.length - 1);
+    return less.s > f.s * .72 && !less.rows.some(r => r.endsWith('…')) ? less : f;
+}
+
+// text that rises into place line by line; returns the y below it
+function wrapType(c, text, x, y, o) {
+    const { size, weight = 700, color, max = WRAP_IN, lines = 1, t = WRAP_END, at = 0, align = 'left', gap = 1.04 } = o;
+    const f = wrapTitle(c, o.fit || text, weight, size, max, lines);
+    const rows = o.fit ? [text] : f.rows, lh = f.s * gap;
+    c.font = `${weight} ${f.s}px ${CANVAS_SANS}`;
+    c.textAlign = align;
+    c.fillStyle = color;
+    rows.forEach((r, i) => {
+        const p = wrapAt(t, at + i * .09, .7);
+        if (p <= 0) return;
+        const top = y + i * lh, left = align === 'left' ? x + f.lead[i] : x;
+        if (p >= 1) { c.fillText(r, left, top + f.s * .84); return; }
+        c.save();
+        c.beginPath(); c.rect(0, top - f.s * .06, WRAP_W, f.s * 1.18); c.clip();
+        c.fillText(r, left, top + f.s * .84 + (1 - p) * f.s * 1.2);
+        c.restore();
+    });
+    c.textAlign = 'left';
+    return y + (o.fit ? 1 : rows.length) * lh;
+}
+
+function wrapConfetti(c, t, H, colors) {
+    const span = H * 1.4;
+    for (let i = 0; i < 64; i++) {
+        let y = (t - .5) * (300 + wrapRnd(i) * 300) - wrapRnd(i + 90) * span * .8;
+        if (y < -40) continue;
+        y = y % span - 40;
+        c.save();
+        c.translate(wrapRnd(i + 40) * WRAP_W + Math.sin(t * 1.6 + i) * 34, y);
+        c.rotate(t * (wrapRnd(i + 7) * 4 - 2) + i);
+        c.scale(1, Math.cos(t * 4 + i * 2));
+        c.fillStyle = colors[i % colors.length];
+        c.fillRect(-13, -20, 26, 40);
+        c.restore();
+    }
+}
+
+// v: t = seconds, H = height, top and bottom = the space free of buttons, s = the slide
+const WRAP_DRAW = {
+    intro(c, { t, H, bottom, s }) {
+        const rowH = 330;
+        c.font = `900 350px ${CANVAS_SANS}`;
+        c.textAlign = 'left';
+        if (!s.rowW) s.rowW = c.measureText(s.year).width + 80;
+        c.fillStyle = '#4a65ff';
+        for (let i = 0; i * rowH < H + rowH; i++) {
+            const dir = i % 2 ? 1 : -1;
+            const off = ((t * 60 * dir + i * 190) % s.rowW + s.rowW) % s.rowW - s.rowW;
+            const enter = (1 - wrapAt(t, i * .06, 1.1)) * WRAP_W * 1.3 * -dir;
+            for (let x = off; x < WRAP_W; x += s.rowW) c.fillText(s.year, x + enter, i * rowH + 250);
+        }
+        const f = wrapFit(c, s.year, 900, 420, WRAP_IN, 1), base = H * .53;
+        c.font = `900 ${f.s}px ${CANVAS_SANS}`;
+        c.fillStyle = '#d9ff43';
+        Array.from(s.year).forEach((ch, i) => {
+            const p = wrapAt(t, .45 + i * .11, .75, wrapBack);
+            if (p > 0) c.fillText(ch, WRAP_X + f.lead[0] + c.measureText(s.year.slice(0, i)).width, base - (1 - p) * H * .7);
+        });
+        wrapType(c, s.sub, WRAP_X, base + 50, { size: 84, weight: 800, color: '#fff', t, at: 1.1 });
+        if (!s.saved) wrapType(c, 'Backlog Wallet', WRAP_X, bottom - 60, { size: 44, color: '#fff', t, at: 1.3 });
+    },
+
+    spent(c, { t, top, bottom, s }) {
+        const p = wrapAt(t, .2, 1.7);
+        let y = wrapType(c, 'You spent', WRAP_X, top, { size: 76, color: s.ink, t });
+        y = wrapType(c, p < 1 && !s.hidden ? s.fmt(s.n * p) : s.value, WRAP_X, y + 6, { size: 250, weight: 900, color: s.ink, t, at: .1, fit: s.value });
+        y = wrapType(c, s.unit, WRAP_X, y, { size: 110, weight: 900, color: '#3350ff', t, at: .25 });
+        if (s.sub) y = wrapType(c, s.sub, WRAP_X, y + 18, { size: 48, weight: 600, color: s.ink, t, at: .5 });
+        const n = s.bars.length, gap = n > 6 ? 16 : 28, base = bottom - 62, room = Math.min(base - y - 80, 1050);
+        const bw = Math.min(260, (WRAP_IN - gap * (n - 1)) / n), max = Math.max(...s.bars.map(b => b[1])) || 1;
+        s.bars.forEach(([label, sum], i) => {
+            const h = Math.max(10, sum / max * room) * wrapAt(t, .5 + i * .06, .8, wrapBack), x = WRAP_X + i * (bw + gap);
+            wrapBox(c, x, base - h, bw, h, 14, sum === max ? '#3350ff' : s.ink);
+            wrapType(c, label, x + bw / 2, base + 12, { size: 38, color: s.ink, align: 'center', max: bw + gap, t, at: .5 + i * .06 });
+        });
+    },
+
+    games(c, { t, top, bottom, s }) {
+        const p = wrapAt(t, .1, 1.5);
+        let y = wrapType(c, 'You bought', WRAP_X, top, { size: 76, color: s.ink, t });
+        y = wrapType(c, String(Math.round(s.n * p)), WRAP_X, y - 20, { size: 470, weight: 900, color: s.ink, t, fit: s.value, gap: .94 });
+        y = wrapType(c, s.unit, WRAP_X, y + 10, { size: 110, weight: 900, color: '#fff', t, at: .2 });
+        const rowH = 98, n = Math.min(s.names.length, Math.floor((bottom - y - 40) / rowH));
+        const paint = [['#fff4e6', s.ink], ['#3350ff', '#fff'], ['#ffd02e', s.ink], [s.ink, '#fff'], ['#d9ff43', s.ink], ['#ff9ad5', s.ink]];
+        for (let i = 0; i < n; i++) {
+            const q = wrapAt(t, .5 + i * .14, .8, wrapBounce);
+            if (t < .5 + i * .14) continue;
+            const w = Math.min(WRAP_IN, Math.max(690 + wrapRnd(i + 3) * 246, wrapFit(c, s.names[i], 800, 46, 1e4, 1).w + 110)), x = WRAP_X + wrapRnd(i + 21) * (WRAP_IN - w), [fill, ink] = paint[i % paint.length];
+            c.save();
+            c.translate(x + w / 2, bottom - rowH * (i + .5) - (1 - q) * (bottom + 200));
+            c.rotate((1 - q) * (i % 2 ? .3 : -.3));
+            wrapBox(c, -w / 2, -45, w, 90, 12, fill);
+            c.fillStyle = ink;
+            c.fillRect(-w / 2 + 26, -45, 6, 90);
+            wrapType(c, s.names[i], -w / 2 + 62, -28, { size: 46, weight: 800, color: ink, max: w - 100 });
+            c.restore();
+        }
+    },
+
+    source(c, { t, top, bottom, s }) {
+        let y = wrapType(c, 'Most games came from', WRAP_X, top, { size: 76, color: '#fff', t });
+        y = wrapType(c, s.value, WRAP_X, y + 6, { size: 270, weight: 900, color: '#ff9ad5', t, at: .1 });
+        y = wrapType(c, s.sub, WRAP_X, y + 14, { size: 56, color: '#fff', t, at: .3 });
+        const paint = ['#ff9ad5', '#d9ff43', '#ff6a3d', '#7fe0ff', '#ffd02e', '#1fc985', '#fff'];
+        const n = s.list.length, gap = 24, room = bottom - y - 70, h = Math.min(250, (room - gap * (n - 1)) / n);
+        const size = Math.min(72, h * .46);
+        s.list.forEach(([name, count], i) => {
+            const w = (WRAP_X + WRAP_IN * count / s.list[0][1]) * wrapAt(t, .5 + i * .12, 1), yy = bottom - n * (h + gap) + gap + i * (h + gap);
+            wrapBox(c, -60, yy, w + 60, h, 28, paint[i % paint.length]);
+            // the label goes on the bar, or next to it when the bar is too short
+            const full = `${name}  ${count}`, end = WRAP_X + WRAP_IN * count / s.list[0][1];
+            const inside = end - WRAP_X - 40 > WRAP_W - 40 - end || wrapFit(c, full, 800, size, 1e4, 1).w < end - WRAP_X - 40;
+            const f = wrapFit(c, full, 800, size, 1e4, 1), fs = f.s * Math.min(1, (inside ? end - WRAP_X - 40 : WRAP_W - 68 - end) / f.w);
+            c.font = `800 ${fs}px ${CANVAS_SANS}`;
+            c.globalAlpha = wrapAt(t, .7 + i * .12, .4);
+            c.fillStyle = inside ? s.bg : '#fff';
+            c.fillText(`${name}  ${Math.round(count * wrapAt(t, .5 + i * .12, 1))}`, inside ? WRAP_X : w + 28, yy + h / 2 + fs * .35);
+            c.globalAlpha = 1;
+        });
+    },
+
+    priciest(c, { t, bottom, s }) {
+        const f = wrapTitle(c, s.value, 900, 170, WRAP_IN, 3);
+        const y0 = bottom - (76 * 1.04 + 10 + f.rows.length * f.s * 1.04 + (s.sub ? 18 + 52 * 1.04 : 0));
+        // a price tag swinging on a string
+        const h = Math.min(760, y0 * .6), w = h * .8, len = Math.max(150, y0 - h - 110);
+        c.save();
+        c.translate(WRAP_W * .54, (1 - wrapAt(t, 0, .7, wrapBack)) * -y0);
+        c.rotate(.5 * Math.exp(-t * .9) * Math.cos(t * 3.4) + .05 * Math.sin(t * 1.5));
+        c.strokeStyle = s.ink; c.lineWidth = 9;
+        c.beginPath(); c.moveTo(0, -200); c.lineTo(0, len + 74); c.stroke();
+        c.translate(0, len);
+        c.fillStyle = '#ff3d24'; c.strokeStyle = '#ff3d24'; c.lineWidth = 36; c.lineJoin = 'round';
+        c.beginPath(); c.moveTo(-w * .2, 18); c.lineTo(w * .2, 18); c.lineTo(w / 2 - 18, h * .26); c.lineTo(w / 2 - 18, h - 18); c.lineTo(18 - w / 2, h - 18); c.lineTo(18 - w / 2, h * .26);
+        c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = s.bg; c.beginPath(); c.arc(0, 74, 28, 0, 7); c.fill();
+        c.strokeStyle = s.ink; c.lineWidth = 9; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 74); c.stroke();
+        const under = wrapType(c, s.price, 0, h * .4, { size: 190, weight: 900, color: '#fff', align: 'center', max: w - 70 });
+        wrapType(c, s.unit, 0, Math.max(under, h * .62), { size: 80, weight: 800, color: '#fff', align: 'center', max: w - 70 });
+        c.restore();
+        let y = wrapType(c, 'Priciest purchase', WRAP_X, y0, { size: 76, color: s.ink, t, at: .4 });
+        y = wrapType(c, s.value, WRAP_X, y + 10, { size: 170, weight: 900, color: s.ink, lines: 3, t, at: .5 });
+        if (s.sub) wrapType(c, s.sub, WRAP_X, y + 18, { size: 52, color: s.ink, t, at: .8 });
+    },
+
+    first(c, { t, top, bottom, s }) {
+        let y = wrapType(c, 'It all started with', WRAP_X, top, { size: 76, color: s.ink, t });
+        y = wrapType(c, s.value, WRAP_X, y + 10, { size: 180, weight: 900, color: '#fff', lines: 3, t, at: .1 });
+        // a tear-off calendar; the days before fly away
+        const h = Math.min(780, bottom - y - 90), w = Math.min(WRAP_IN * .86, h * .94), cy = y + 60 + (bottom - y - 60) / 2;
+        const leaf = (day, dx, dy, turn) => {
+            c.save();
+            c.translate(WRAP_W / 2 + dx, cy + dy); c.rotate(turn);
+            wrapBox(c, -w / 2, -h / 2, w, h, 44, '#fff');
+            wrapBox(c, -w / 2, -h / 2, w, h * .25, 44, '#ff3d24');
+            c.fillStyle = '#ff3d24'; c.fillRect(-w / 2, -h / 2 + h * .15, w, h * .1);
+            wrapType(c, s.month, 0, -h / 2 + h * .125 - 44, { size: 80, weight: 800, color: '#fff', align: 'center', max: w - 80 });
+            wrapType(c, String(day), 0, -h / 2 + h * .29, { size: h * .62, weight: 900, color: s.ink, align: 'center', max: w - 60 });
+            c.restore();
+        };
+        const rise = (1 - wrapAt(t, .2, .8, wrapBack)) * (bottom - y + 300);
+        leaf(s.day, 0, rise, .035 * Math.sin(t * 1.4) - .04);
+        for (let k = 2; k >= 0; k--) {
+            const p = wrapAt(t, .95 + k * .3, .75, (q) => q * q);
+            if (p < 1) leaf(s.day - 3 + k > 0 ? s.day - 3 + k : s.day + 28 + k, p * 1300 * (k % 2 ? -1 : 1), rise - p * 700, p * 1.5 * (k % 2 ? -1 : 1) - .04);
+        }
+    },
+
+    month(c, { t, top, bottom, s }) {
+        let y = wrapType(c, 'Your busiest month', WRAP_X, top, { size: 76, color: s.ink, t });
+        y = wrapType(c, s.value, WRAP_X, y + 6, { size: 270, weight: 900, color: '#c9005f', t, at: .1 });
+        y = wrapType(c, s.sub, WRAP_X, y + 14, { size: 60, weight: 800, color: s.ink, t, at: .3 });
+        // one dot for every game
+        const room = bottom - y - 60, n = Math.min(s.n, 400);
+        let cols = 1;
+        while (Math.ceil(n / cols) * Math.min(300, WRAP_IN / cols) > room) cols++;
+        const cell = Math.min(300, WRAP_IN / cols), y1 = bottom - Math.ceil(n / cols) * cell, paint = ['#c9005f', s.ink, '#fff', '#ff4d2e', '#c9005f'];
+        for (let i = 0; i < n; i++) {
+            const col = i % cols, row = Math.floor(i / cols);
+            const p = wrapAt(t, .5 + i / n * 1.3, .55, wrapBack);
+            if (p <= 0) continue;
+            c.fillStyle = paint[Math.floor(wrapRnd(i + 5) * paint.length)];
+            c.beginPath();
+            c.arc(WRAP_X + (col + .5) * cell, y1 + (row + .5) * cell, Math.max(0, cell * .41 * p * (1 + .09 * Math.sin(t * 2.6 - (col + row) * .6))), 0, 7);
+            c.fill();
+        }
+    },
+
+    done(c, { t, H, top, bottom, s }) {
+        if (s.n) wrapConfetti(c, t, H, ['#ff5a1f', '#3350ff', '#fff', '#ffd02e', '#ff9ad5']);
+        const y = wrapType(c, 'You finished', WRAP_X, top, { size: 76, color: s.ink, t });
+        const y1 = bottom - 80 * 1.04 * 2, r = Math.min(WRAP_IN / 2, (y1 - y - 90) / 2) - 60, cx = WRAP_W / 2, cy = (y + y1) / 2;
+        c.lineWidth = 116; c.lineCap = 'round';
+        c.strokeStyle = '#fff'; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.stroke();
+        const p = wrapAt(t, .3, 1.8);
+        if (s.n) { c.strokeStyle = '#ff5a1f'; c.beginPath(); c.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * s.n / s.of * p); c.stroke(); }
+        const f = wrapFit(c, s.value, 900, 400, r * 1.5, 1);
+        wrapType(c, String(Math.round(s.n * p)), cx, cy - f.s * .5, { size: 400, weight: 900, color: s.ink, align: 'center', max: r * 1.5, fit: s.value, t, at: .1 });
+        wrapType(c, s.sub, WRAP_X, y1, { size: 80, weight: 800, color: s.ink, lines: 2, t, at: .6 });
+    },
+
+    outro(c, { t, top, bottom, s }) {
+        if (!s.rows.length) { wrapType(c, s.sub, WRAP_X, top + 200, { size: 130, weight: 900, color: '#d9ff43', lines: 5, t }); return; }
+        let y = wrapType(c, s.year, WRAP_X, top - 20, { size: 250, weight: 900, color: '#fff', t, gap: .98 });
+        const gap = 22, h = Math.min(350, (bottom - y - 30 - gap * (s.rows.length - 1)) / s.rows.length);
+        y += 30;
+        let i = 0;
+        s.rows.forEach((row, k) => row.forEach((tile, j) => {
+            const w = (WRAP_IN - gap * (row.length - 1)) / row.length, p = wrapAt(t, .25 + i++ * .13, .7, wrapBack);
+            if (p <= 0) return;
+            c.save();
+            c.translate(WRAP_X + j * (w + gap) + w / 2, y + k * (h + gap) + h / 2);
+            c.scale(p, p);
+            wrapBox(c, -w / 2, -h / 2, w, h, 40, tile.bg);
+            wrapType(c, tile.label, 36 - w / 2, 28 - h / 2, { size: 42, color: tile.ink, max: w - 72 });
+            let size = Math.min(150, h * .5), lines = 1;
+            if (h > 250 && wrapFit(c, tile.value, 900, size, w - 72, 1).s < 92) { size = Math.min(100, (h - 112) / 2.1); lines = 2; }
+            const f = wrapTitle(c, tile.value, 900, size, w - 72, lines);
+            wrapType(c, tile.value, 36 - w / 2, h / 2 - 20 - f.rows.length * f.s * 1.04, { size, weight: 900, color: tile.ink, max: w - 72, lines });
+            c.restore();
+        }));
+    }
+};
+
+const WRAP_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 function buildWrappedSlides(year) {
     const A = yearStats(year);
-    const isAll = year === 'all';
-    const yl = isAll ? t('yrAllTime') : year;
-    const firstGame = A.games.filter(hasDate).sort((a, b) => a.date.localeCompare(b.date))[0] || null;
-
+    const all = year === 'all', yl = all ? t('yrAllTime') : year, cur = displayCurrency();
     const slides = [];
-    slides.push({ kind: 'intro', year: yl, all: isAll });
+    // say: the same slide in words, for screen readers
+    const add = (kind, bg, ink, say, data) => slides.push(Object.assign({ kind, bg, ink, say }, data));
+    const when = (iso) => WRAP_MONTHS[+iso.slice(5, 7) - 1] + (all ? ' ' + iso.slice(0, 4) : '');
+
+    const hello = t(all ? 'yrWrappedIntroAll' : 'yrWrappedIntro');
+    add('intro', '#3350ff', '#ffffff', `${yl}. ${hello}`, { year: yl, sub: hello });
     if (A.count > 0) {
-        slides.push({ kind: 'stat', icon: 'fa-coins', label: t(isAll ? 'yrTotalSpentAll' : 'yrTotalSpent'), value: moneyStr(A.totalChf), unit: displayCurrency(), numeric: !amountsHidden });
-        slides.push({ kind: 'stat', icon: 'fa-layer-group', label: t('yrGamesLabel'), value: String(A.count), unit: '', numeric: true });
-        if (A.topPlatform) slides.push({ kind: 'stat', icon: 'fa-gamepad', label: t('yrPlatformLabel'), value: platformMeta(A.topPlatform[0]).label(), unit: '', sub: gamesBought(A.topPlatform[1]) });
-        if (A.priciest) slides.push({ kind: 'stat', icon: 'fa-crown', label: t('yrMostExpensive'), value: A.priciest.name, unit: '', sub: `${moneyStr(gameChf(A.priciest))} ${displayCurrency()}` });
-        if (firstGame) slides.push({ kind: 'stat', icon: 'fa-flag-checkered', label: t('yrFirstGame'), value: firstGame.name, unit: '', sub: humanDate(firstGame.date) });
-        if (A.topMonth) slides.push({ kind: 'stat', icon: 'fa-calendar-days', label: t('yrMonthLabel'), value: topMonthText(A), unit: '', sub: gamesBought(A.topMonth[1]) });
-        slides.push({ kind: 'stat', icon: 'fa-check-double', label: t('yrCompletedLabel'), value: String(A.completed), unit: `/ ${A.count}`, numeric: true });
+        const money = moneyStr(A.totalChf);
+        let bars;
+        if (all) {
+            const years = Array.from(new Set(A.games.filter(hasDate).map(g => g.date.slice(0, 4)))).sort().slice(-10);
+            bars = years.map(y => [years.length > 6 ? '’' + y.slice(2) : y, yearStats(y).totalChf]);
+        } else {
+            bars = WRAP_MONTHS.map((m, i) => [m[0], A.games.reduce((s, g) => s + (+(g.date || '').slice(5, 7) === i + 1 ? gameChf(g) : 0), 0)]);
+        }
+        const perGame = !amountsHidden && A.avgChf > 0 ? `${moneyStr(A.avgChf)} ${cur} a game on average` : '';
+        add('spent', '#d9ff43', '#12140a', `You spent ${money} ${cur}. ${perGame}`, {
+            value: money, unit: cur, n: A.totalChf, hidden: amountsHidden, fmt: moneyStr, sub: perGame, bars,
+            tile: { label: 'Spent', value: `${money} ${cur}`, wide: true }
+        });
+        add('games', '#ff5a26', '#210b02', `You ${gamesBought(A.count).replace(/^(.*) bought$/, 'bought $1')}`, {
+            value: String(A.count), n: A.count, unit: A.count === 1 ? 'game' : 'games',
+            names: A.games.slice().sort((a, b) => gameChf(b) - gameChf(a)).slice(0, 12).map(g => g.name || ''),
+            tile: { label: 'Games bought', value: String(A.count) }
+        });
+        // with a single game there is no favourite store, first game or busiest month to speak of
+        const several = A.count > 1;
+        const counts = {};
+        A.games.forEach(g => { const name = platformMeta(g.source || 'Steam').label(); counts[name] = (counts[name] || 0) + 1; });
+        const list = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+        const share = `${list[0][1]} of ${A.count} games`;
+        if (several) add('source', '#17123d', '#ffffff', `Most games came from ${list[0][0]}, ${share}`, {
+            value: list[0][0], sub: share, list, tile: { label: 'Most games from', value: list[0][0], bg: '#ff9ad5', ink: '#2b0920' }
+        });
+        if (A.priciest && gameChf(A.priciest) > 0) {
+            const price = moneyStr(gameChf(A.priciest));
+            const note = [platformMeta(A.priciest.source || 'Steam').label(), humanDate(A.priciest.date)].filter(Boolean).join(' · ');
+            add('priciest', '#ffd02e', '#1f1600', `Priciest purchase: ${A.priciest.name}, ${price} ${cur}`, {
+                value: A.priciest.name || '', price, unit: cur, sub: note, tile: { label: 'Priciest purchase', value: A.priciest.name || '', wide: true }
+            });
+        }
+        const first = A.games.filter(hasDate).sort((a, b) => a.date.localeCompare(b.date))[0];
+        if (several && first) add('first', '#0a9d61', '#03150d', `It all started with ${first.name}, ${humanDate(first.date)}`, {
+            value: first.name || '', day: +first.date.slice(8, 10), month: when(first.date)
+        });
+        if (A.topMonth && A.topMonth[1] > 1) add('month', '#ff9ad5', '#2b0920', `Your busiest month: ${when(A.topMonth[0])}, ${gamesBought(A.topMonth[1])}`, {
+            value: when(A.topMonth[0]), sub: gamesBought(A.topMonth[1]), n: A.topMonth[1],
+            tile: { label: 'Busiest month', value: when(A.topMonth[0]), bg: '#3350ff', ink: '#ffffff' }
+        });
+        const pct = Math.round(A.completed / A.count * 100);
+        const part = !A.completed ? 'Nothing marked as completed yet.'
+            : `${pct < 1 ? 'Under 1' : pct}% of the games you bought${all ? '' : ' in ' + year}`;
+        add('done', '#7fe0ff', '#03202b', `You finished ${A.completed} of ${A.count}. ${part}`, {
+            value: String(A.completed), n: A.completed, of: A.count, sub: part, tile: { label: 'Finished', value: String(A.completed) }
+        });
     }
-    slides.push({ kind: 'outro', year: yl, all: isAll });
+    // the last slide puts everything on one picture
+    const rows = [], tile = (kind) => { const s = slides.find(x => x.kind === kind); return s && Object.assign({ bg: s.bg, ink: s.ink }, s.tile); };
+    [['spent'], ['games', 'done'], ['priciest'], ['source', 'month']].forEach(r => { const have = r.map(tile).filter(Boolean); if (have.length) rows.push(have); });
+    const bye = t(all ? 'yrWrappedOutroAll' : 'yrWrappedOutro').replace('{year}', yl);
+    add('outro', '#0b0c10', '#ffffff', bye, { year: yl, sub: bye, rows });
     return slides;
 }
 
+function wrapPaint(c, slide, seconds, H, top, bottom) {
+    c.fillStyle = slide.bg;
+    c.fillRect(0, 0, WRAP_W, H);
+    c.lineCap = 'butt';
+    WRAP_DRAW[slide.kind](c, { t: seconds, H, top, bottom, s: slide });
+}
+
+// one slide as a picture for stories: 1080 x 1920
+async function wrapPicture(slide) {
+    if (!canvasFontsReady) await ensureCanvasFonts();
+    const canvas = document.createElement('canvas');
+    canvas.width = WRAP_W; canvas.height = 1920;
+    const c = canvas.getContext('2d');
+    wrapFits.clear();      // sizes measured on the screen canvas can differ
+    wrapPaint(c, Object.assign({}, slide, { saved: true }), WRAP_END, 1920, 130, 1750);
+    wrapType(c, 'backlogwallet.com', WRAP_X, 1816, { size: 44, color: slide.ink });
+    wrapFits.clear();
+    return canvas;
+}
+
 function openWrapped() {
-    const year = $('yearReviewSelect').value || String(new Date().getFullYear());
-    wrappedSlides = buildWrappedSlides(year);
+    closeWrapped();
+    wrappedSlides = buildWrappedSlides($('yearReviewSelect').value || String(new Date().getFullYear()));
     wrappedIndex = 0;
+    const still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const run = wrapRun = {
+        t: 0, still, paused: still, held: false, last: 0, raf: 0, from: null, x: WRAP_W / 2, y: 2000, size: '',
+        themes: Array.from(document.querySelectorAll('meta[name="theme-color"]')).map(m => [m, m.content])
+    };
+    $('wrappedDots').innerHTML = wrappedSlides.map(() => '<i><b></b></i>').join('');
     $('wrappedOverlay').style.display = 'flex';
-    renderWrappedSlide();
+    showWrappedSlide();
+    const start = () => { if (wrapRun !== run) return; wrapFits.clear(); run.t = 0; run.raf = requestAnimationFrame(wrapFrame); };
+    if (canvasFontsReady) start(); else ensureCanvasFonts().then(start);
 }
 
 function closeWrapped() {
     $('wrappedOverlay').style.display = 'none';
+    if (!wrapRun) return;
+    cancelAnimationFrame(wrapRun.raf);
+    wrapRun.themes.forEach(([m, was]) => { m.content = was; });
+    wrapRun = null;
 }
 
-function wrappedNext() {
-    if (wrappedIndex < wrappedSlides.length - 1) { wrappedIndex++; renderWrappedSlide(); }
-}
-function wrappedPrev() {
-    if (wrappedIndex > 0) { wrappedIndex--; renderWrappedSlide(); }
-}
-
-function renderWrappedSlide() {
-    const s = wrappedSlides[wrappedIndex];
-    const el = $('wrappedSlideContent');
-
-    if (s.kind === 'intro') {
-        el.innerHTML = `
-            <div class="wrapped-brand">Backlog Wallet</div>
-            <div class="wrapped-year">${escapeHtml(s.year)}</div>
-            <div class="wrapped-intro-sub">${escapeHtml(t(s.all ? 'yrWrappedIntroAll' : 'yrWrappedIntro'))}</div>`;
-    } else if (s.kind === 'outro') {
-        el.innerHTML = `
-            <div class="wrapped-brand">Backlog Wallet</div>
-            <div class="wrapped-outro-text">${escapeHtml(t(s.all ? 'yrWrappedOutroAll' : 'yrWrappedOutro').replace('{year}', s.year))}</div>
-            <div class="wrapped-outro-url">backlogwallet.com</div>`;
-    } else {
-        el.innerHTML = `
-            <i class="fa-solid ${s.icon} wrapped-icon"></i>
-            <div class="wrapped-label">${escapeHtml(s.label)}</div>
-            <div class="wrapped-value${s.numeric ? ' num' : ''}">${escapeHtml(s.value)}${s.unit ? ` <small>${escapeHtml(s.unit)}</small>` : ''}</div>
-            ${s.sub ? `<div class="wrapped-sub">${escapeHtml(s.sub)}</div>` : ''}`;
+function wrappedNext() { goWrapped(1); }
+function wrappedPrev() { goWrapped(-1); }
+function goWrapped(step) {
+    const i = wrappedIndex + step;
+    if (!wrapRun || i < 0 || i >= wrappedSlides.length) return;
+    const canvas = $('wrappedCanvas');
+    if (!wrapRun.still && canvas.width) {      // the old slide stays underneath while the new one opens over it
+        const from = wrapRun.from || (wrapRun.from = document.createElement('canvas'));
+        from.width = canvas.width; from.height = canvas.height;
+        from.getContext('2d').drawImage(canvas, 0, 0);
     }
-
-    $('wrappedDots').innerHTML = wrappedSlides.map((_, i) =>
-        `<i class="${i === wrappedIndex ? 'active' : ''}"></i>`).join('');
-
-    const overlay = $('wrappedOverlay');
-    overlay.querySelector('.wrapped-nav-prev').style.visibility = wrappedIndex === 0 ? 'hidden' : 'visible';
-    overlay.querySelector('.wrapped-nav-next').style.visibility = wrappedIndex === wrappedSlides.length - 1 ? 'hidden' : 'visible';
+    wrappedIndex = i;
+    wrapRun.t = 0;
+    showWrappedSlide();
 }
+
+function toggleWrappedPause() {
+    if (!wrapRun || wrapRun.still) return;
+    wrapRun.paused = !wrapRun.paused;
+    showWrappedSlide();
+}
+
+function showWrappedSlide() {
+    const s = wrappedSlides[wrappedIndex], overlay = $('wrappedOverlay');
+    overlay.style.setProperty('--wrap-bg', s.bg);
+    overlay.style.setProperty('--wrap-ink', s.ink);
+    wrapRun.themes.forEach(([m]) => { m.content = s.bg; });
+    $('wrappedSay').textContent = s.say;
+    overlay.querySelector('.wrapped-nav-prev').disabled = wrappedIndex === 0;
+    overlay.querySelector('.wrapped-nav-next').disabled = wrappedIndex === wrappedSlides.length - 1;
+    const pause = $('wrappedPause');
+    pause.hidden = wrapRun.still;
+    pause.setAttribute('aria-label', wrapRun.paused ? 'Play' : 'Pause');
+    pause.classList.toggle('is-paused', wrapRun.paused);
+}
+
+function wrapFrame(now) {
+    const run = wrapRun;
+    if (!run) return;
+    const dt = run.last ? Math.min(.05, (now - run.last) / 1000) : 0;
+    run.last = now;
+    // paused: the slide still finishes coming in, it just does not move on
+    if (run.still) run.t = WRAP_END;
+    else if (!run.held && (!run.paused || run.t < 3)) run.t += dt;
+
+    const canvas = $('wrappedCanvas'), cw = canvas.clientWidth, ch = canvas.clientHeight;
+    const size = `${cw}x${ch}`;
+    if (size !== run.size && cw) {
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+        run.size = size;
+        run.unit = WRAP_W / cw;
+        run.top = document.querySelector('.wrapped-top').offsetHeight * run.unit + 40;
+        run.foot = (ch - $('wrappedSave').offsetTop) * run.unit + 44;
+        run.from = null;
+        run.drawn = '';
+    }
+    const at = wrappedIndex + ':' + run.t;
+    if (cw && run.drawn !== at) {
+        run.drawn = at;
+        const c = canvas.getContext('2d'), k = canvas.width / WRAP_W, H = canvas.height / k;
+        const open = run.from ? wrapAt(run.t, 0, .6, (p) => p * p * (3 - 2 * p)) : 1;
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.save();
+        if (open < 1) c.drawImage(run.from, 0, 0);
+        c.setTransform(k, 0, 0, k, 0, 0);
+        if (open < 1) { c.beginPath(); c.arc(run.x, Math.min(run.y, H), open * Math.hypot(WRAP_W, H), 0, 7); c.clip(); }
+        wrapPaint(c, wrappedSlides[wrappedIndex], run.t, H, run.top, H - run.foot);
+        c.restore();
+        document.querySelectorAll('#wrappedDots b').forEach((b, i) => {
+            b.style.transform = `scaleX(${i < wrappedIndex ? 1 : i > wrappedIndex ? 0 : Math.min(1, run.t / WRAP_SECONDS)})`;
+        });
+    }
+    if (!run.paused && !run.held && run.t >= WRAP_SECONDS && wrappedIndex < wrappedSlides.length - 1) {
+        run.x = WRAP_W / 2; run.y = 1e5;
+        wrappedNext();
+    }
+    run.raf = requestAnimationFrame(wrapFrame);
+}
+
+// tap the right or left side, hold to stop, swipe sideways to move, swipe down to close
+(function () {
+    const modal = document.querySelector('.wrapped-modal');
+    let from = null, eatClickUntil = 0;
+    modal.addEventListener('pointerdown', (e) => {
+        if (!wrapRun || !e.isPrimary || !e.target.closest('.wrapped-nav-btn, canvas')) return;
+        const box = $('wrappedCanvas').getBoundingClientRect();
+        wrapRun.x = (e.clientX - box.left) * WRAP_W / box.width;
+        wrapRun.y = (e.clientY - box.top) * WRAP_W / box.width;
+        from = { x: e.clientX, y: e.clientY, at: performance.now() };
+        wrapRun.held = true;
+    });
+    const release = (e) => {
+        if (!from) return;
+        const dx = e.clientX - from.x, dy = e.clientY - from.y, long = performance.now() - from.at > 350;
+        from = null;
+        if (!wrapRun) return;
+        wrapRun.held = false;
+        if (e.type === 'pointercancel') return;
+        const swipe = Math.max(Math.abs(dx), Math.abs(dy)) > 50;
+        if (long || swipe) eatClickUntil = performance.now() + 300;
+        if (!swipe) return;
+        if (dy > 90 && dy > Math.abs(dx)) closeWrapped();
+        else if (Math.abs(dx) > Math.abs(dy)) goWrapped(dx < 0 ? 1 : -1);
+    };
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    modal.addEventListener('click', (e) => {
+        if (performance.now() < eatClickUntil) { e.stopPropagation(); e.preventDefault(); eatClickUntil = 0; }
+    }, true);
+    modal.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener('keydown', (e) => {
+        if (!wrapRun || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            wrapRun.x = e.key === 'ArrowRight' ? WRAP_W : 0; wrapRun.y = 960;
+            goWrapped(e.key === 'ArrowRight' ? 1 : -1);
+        } else if (e.key === ' ' && !(document.activeElement && document.activeElement.closest('.wrapped-modal button'))) {
+            e.preventDefault();
+            toggleWrappedPause();
+        }
+    });
+})();
 
 async function downloadWrappedSlide() {
-    if (!canvasFontsReady) await ensureCanvasFonts();
-    const s = wrappedSlides[wrappedIndex];
-    const w = 800, h = 1000;
-    const canvas = document.createElement('canvas');
-    canvas.width = w; canvas.height = h;
-    const ctx = canvas.getContext('2d');
-
-    const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, '#16171d');
-    grad.addColorStop(1, '#0b0c10');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#a8a296';
-    ctx.font = `600 18px ${CANVAS_SANS}`;
-    ctx.fillText('Backlog Wallet', w / 2, 84);
-
-    if (s.kind === 'intro') {
-        ctx.fillStyle = '#f4f1ea';
-        ctx.font = `700 80px ${CANVAS_NUM}`;
-        ctx.fillText(s.year, w / 2, h / 2);
-        ctx.fillStyle = '#a8b2c4';
-        ctx.font = `400 20px ${CANVAS_SANS}`;
-        ctx.fillText(t(s.all ? 'yrWrappedIntroAll' : 'yrWrappedIntro'), w / 2, h / 2 + 60);
-    } else if (s.kind === 'outro') {
-        ctx.fillStyle = '#f4f1ea';
-        ctx.font = `600 34px ${CANVAS_SANS}`;
-        wrapCanvasText(ctx, t(s.all ? 'yrWrappedOutroAll' : 'yrWrappedOutro').replace('{year}', s.year), w / 2, h / 2, w - 160, 44);
-        ctx.fillStyle = '#a8a296';
-        ctx.font = `400 14px ${CANVAS_NUM}`;
-        ctx.fillText('backlogwallet.com', w / 2, h - 60);
-    } else {
-        ctx.fillStyle = '#a8a296';
-        ctx.font = `600 13px ${CANVAS_SANS}`;
-        ctx.fillText(s.label, w / 2, h / 2 - 60);
-        ctx.fillStyle = '#7084ff';
-        const valueFace = s.numeric ? CANVAS_NUM : CANVAS_SANS;
-        ctx.font = s.value.length > 16 ? `600 40px ${valueFace}` : `700 64px ${valueFace}`;
-        const below = (wrapCanvasText(ctx, s.value, w / 2, h / 2, w - 140, 56) - 1) * 56;      // a long title takes more lines
-        if (s.unit) {
-            ctx.fillStyle = '#a8b2c4';
-            ctx.font = `400 22px ${CANVAS_SANS}`;
-            ctx.fillText(s.unit, w / 2, h / 2 + 70 + below);
-        }
-        if (s.sub) {
-            ctx.fillStyle = '#a8a296';
-            ctx.font = `400 15px ${CANVAS_SANS}`;
-            ctx.fillText(s.sub, w / 2, h / 2 + (s.unit ? 110 : 80) + below);
-        }
-    }
-
-    savePng(canvas, `backlog-wallet-wrapped-${String(wrappedSlides[0].year).toLowerCase().replace(/\s+/g, '-')}-${wrappedIndex + 1}.png`);
+    const name = String(wrappedSlides[0].year).toLowerCase().replace(/\s+/g, '-'), i = wrappedIndex;
+    if (wrapRun && !wrapRun.still && !wrapRun.paused) toggleWrappedPause();
+    savePng(await wrapPicture(wrappedSlides[i]), `backlog-wallet-wrapped-${name}-${i + 1}.png`);
 }
 
+// the whole year on one picture: the last slide of Wrapped
 async function downloadYearReviewImage() {
-    if (!canvasFontsReady) await ensureCanvasFonts();
-    const year = $('yrYear').textContent;
-    const isAll = $('yearReviewSelect').value === 'all';
-    const w = 1080, h = 1080;
-    const canvas = document.createElement('canvas');
-    canvas.width = w; canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#0b0c10';
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.textAlign = 'center';
-    // text that is too wide for its place is set smaller instead of running into its neighbour
-    const line = (text, x, y, weight, size, color, maxW) => {
-        ctx.fillStyle = color;
-        do { ctx.font = `${weight} ${size}px ${CANVAS_SANS}`; size -= 2; } while (size > 14 && ctx.measureText(text).width > maxW);
-        ctx.fillText(text, x, y);
-    };
-    const dim = '#9ba0ad', white = '#f4f5f8', blue = '#7084ff';
-    line('Backlog Wallet', w / 2, 130, 700, 34, white, 900);
-    line(year, w / 2, 262, 500, 54, dim, 900);
-    line(t(isAll ? 'yrTotalSpentAll' : 'yrTotalSpent'), w / 2, 352, 500, 28, dim, 900);
-    line(moneyStr(yearStats($('yearReviewSelect').value).totalChf), w / 2, 484, 700, 128, white, 920);
-    line(displayCurrency(), w / 2, 544, 500, 34, dim, 900);
-
-    const stats = [
-        [$('yrGames').textContent, t('yrGamesLabel')],
-        [$('yrTopPlatform').textContent, t('yrPlatformLabel')],
-        [$('yrTopMonth').textContent, t('yrMonthLabel')]
-    ];
-    const colW = (w - 120) / 3;
-    stats.forEach((st, i) => {
-        const cx = 60 + colW * i + colW / 2;
-        line(st[0], cx, 690, 600, 42, blue, colW - 30);
-        line(String(st[1]), cx, 734, 500, 24, dim, colW - 30);
-    });
-
-    ctx.fillStyle = '#262832';
-    ctx.fillRect(100, 800, w - 200, 2);
-
-    ctx.fillStyle = white;
-    ctx.font = `400 28px ${CANVAS_SANS}`;
-    wrapCanvasText(ctx, $('yrExpensive').textContent || '', w / 2, 866, w - 220, 38);
-
-    line('backlogwallet.com', w / 2, h - 60, 400, 24, dim, 900);
-
-    savePng(canvas, `backlog-wallet-${isAll ? 'all-time' : year}.png`);
+    const year = $('yearReviewSelect').value;
+    savePng(await wrapPicture(buildWrappedSlides(year).pop()), `backlog-wallet-${year === 'all' ? 'all-time' : year}.png`);
 }
 
 
@@ -5395,23 +5762,6 @@ $('feedbackForm').addEventListener('submit', async function (e) {
         btn.disabled = false;
     }
 });
-
-function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    const words = text.split(' ');
-    let line = '', lines = [];
-    words.forEach(word => {
-        const test = line + word + ' ';
-        if (ctx.measureText(test).width > maxWidth && line) {
-            lines.push(line);
-            line = word + ' ';
-        } else {
-            line = test;
-        }
-    });
-    if (line) lines.push(line);
-    lines.forEach((l, i) => ctx.fillText(l.trim(), x, y + i * lineHeight));
-    return lines.length;
-}
 
 // what sits under (or instead of) the ranking table: an empty ranking, an error, or an invitation to join
 function setRankingCta(kind) {
