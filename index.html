@@ -63,7 +63,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 
-    <link rel="stylesheet" href="styles.css?v=134">
+    <link rel="stylesheet" href="styles.css?v=135">
 </head>
 <body class="auth-pending">
     <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -337,14 +337,6 @@
                 </div>
                 <button type="button" class="otd-close" onclick="dismissOnThisDay()" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div id="steamTip" class="on-this-day-banner steam-tip" hidden>
-                <div class="otd-body">
-                    <span class="otd-label">New</span>
-                    <span class="otd-text"><strong>Import from Steam.</strong> Compare your library with your Steam account: see the games you have not added yet and catch duplicates.</span>
-                    <span class="steam-tip-actions"><button type="button" class="btn-chip" onclick="openSteamImport()">Import from Steam</button></span>
-                </div>
-                <button type="button" class="otd-close" onclick="dismissSteamTip()" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button>
-            </div>
             <div class="home-top">
             <div class="summary">
                 <div>
@@ -376,7 +368,7 @@
                 <div class="summary-stats">
                     <div><span class="summary-num"><b id="statTotal">0</b></span><small data-i18n="statTotalGames">Games total</small></div>
                     <div><span class="summary-num"><b id="statUnplayed">0</b> <span class="trend" id="statUnplayedNote"></span></span><small data-i18n="statUnplayed">Not played through</small></div>
-                    <div><span class="summary-num"><b id="statYear">0</b></span><small data-i18n="statThisYear">This year</small></div>
+                    <div><span class="summary-num"><b id="statYear">0</b></span><small data-i18n="statThisYear">Bought this year</small></div>
                     <div><span class="summary-num"><b id="statSpentMonth">0</b> <span class="trend" id="statSpentMonthTrend"></span></span><small data-i18n="statSpentThisMonth">Spent this month</small></div>
                 </div>
             </div>
@@ -558,25 +550,17 @@
             <div class="card lib-card">
                 <div class="card-head">
                     <span><span data-i18n="myLibrary">Your library</span></span>
-                    <div style="display:flex; gap:14px; align-items:center;">
-                        <button class="btn-chip" id="hideListBtn" onclick="toggleListHidden()"><i class="fa-solid fa-eye-slash" id="hideListIcon"></i> <span id="hideListText" data-i18n="hideList">Hide list</span></button>
-                        <button class="btn-chip" id="expandCollapseBtn" onclick="toggleListExpand()"><i class="fa-solid fa-up-right-and-down-left-from-center" id="expandCollapseIcon"></i> <span id="expandCollapseText" data-i18n="expandList">Expand list</span></button>
-                        <button class="btn-chip" onclick="openReceipt('all')">Receipt</button>
-                        <button class="btn-chip" onclick="exportCSV()"><span data-i18n="exportCsv">Export CSV</span></button>
-                    </div>
+                    <button type="button" class="btn-chip" id="showListBtn" onclick="toggleListHidden()" hidden><span data-i18n="showList">Show list</span></button>
                 </div>
                 <div id="libraryListBody">
                 <div class="table-tools">
-                    <label class="select-all-tools" style="display:flex; align-items:center; gap:8px; width:auto; cursor:pointer; padding:0 4px; white-space:nowrap;">
-                        <input type="checkbox" id="selectAllCbTools" aria-label="Select all games" onchange="toggleSelectAll(this.checked)">
-                        <span data-i18n="bulkSelectAllBtn" style="font-size:13px; color:var(--text-main);">Select all</span>
-                    </label>
                     <div class="search-box">
                         <i class="fa-solid fa-magnifying-glass"></i>
                         <input type="search" id="searchInput" aria-label="Search games" oninput="onListSearch()" data-i18n-ph="searchPh" placeholder="Search games...">
                         <span class="search-shortcut-hint">/</span>
                     </div>
-                    <select id="sourceFilter" aria-label="Filter by platform" onchange="renderList()" style="width:auto; min-width:140px;">
+                    <button type="button" class="filters-btn" id="advFiltersToggleBtn" aria-expanded="false" aria-controls="advFiltersPanel" onclick="toggleAdvFilters()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span data-i18n="advFiltersToggle">Filters</span><b id="filterCount" hidden></b></button>
+                    <select id="sourceFilter" aria-label="Filter by platform" onchange="renderList()">
                         <option value="all" data-i18n-opt="filterAllSources">All sources</option>
                         <option value="Steam" data-i18n-opt="steam">Steam</option>
                         <option value="PlayStation">PlayStation</option>
@@ -586,12 +570,12 @@
                         <option value="Epic Games">Epic Games</option>
                         <option value="Kluczykarnia" data-i18n-opt="keyStore">Key store</option>
                     </select>
-                    <select id="ownershipFilter" aria-label="Filter by format" onchange="renderList()" style="width:auto; min-width:140px;">
+                    <select id="ownershipFilter" aria-label="Filter by format" onchange="renderList()">
                         <option value="all" data-i18n-opt="filterAllOwnership">All formats</option>
                         <option value="digital" data-i18n-opt="ownDigital">Digital</option>
                         <option value="physical" data-i18n-opt="ownPhysical">Physical</option>
                     </select>
-                    <select id="priceSort" aria-label="Sort games" onchange="onPriceSort(this.value)" style="width:auto; min-width:150px;">
+                    <select id="priceSort" aria-label="Sort games" onchange="onPriceSort(this.value)">
                         <option value="none" data-i18n-opt="priceSortNone">Sort…</option>
                         <option value="desc" data-i18n-opt="priceSortDesc">Most expensive first</option>
                         <option value="asc" data-i18n-opt="priceSortAsc">Cheapest first</option>
@@ -601,28 +585,32 @@
                         <option value="nameDesc" data-i18n-opt="sortNameDesc">Z-A</option>
                     </select>
                 </div>
-                <div style="margin-bottom:16px; padding:0 24px;">
-                    <button type="button" class="btn-chip" id="advFiltersToggleBtn" onclick="toggleAdvFilters()">
-                        <i class="fa-solid fa-sliders" id="advFiltersIcon"></i> <span data-i18n="advFiltersToggle">Advanced filters</span>
-                    </button>
-                    <div id="advFiltersPanel" style="display:none; margin-top:10px; flex-wrap:wrap; gap:10px; align-items:flex-end;">
-                        <div class="input-group" style="width:auto; min-width:110px;">
+                <div class="filters-panel" id="advFiltersPanel" hidden>
+                    <div class="filters-fields">
+                        <div class="input-group">
                             <label for="priceMinFilter" id="priceMinFilterLbl" data-i18n="priceMin">Price from</label>
-                            <input type="number" id="priceMinFilter" step="0.01" min="0" oninput="onListSearch()" style="width:110px;">
+                            <input type="number" id="priceMinFilter" step="0.01" min="0" oninput="onListSearch()">
                         </div>
-                        <div class="input-group" style="width:auto; min-width:110px;">
+                        <div class="input-group">
                             <label for="priceMaxFilter" id="priceMaxFilterLbl" data-i18n="priceMax">Price to</label>
-                            <input type="number" id="priceMaxFilter" step="0.01" min="0" oninput="onListSearch()" style="width:110px;">
+                            <input type="number" id="priceMaxFilter" step="0.01" min="0" oninput="onListSearch()">
                         </div>
-                        <div class="input-group" style="width:auto; min-width:150px;">
+                        <div class="input-group">
                             <label for="dateFromFilter" data-i18n="dateFrom">Date from</label>
                             <input type="date" id="dateFromFilter" onchange="renderList()">
                         </div>
-                        <div class="input-group" style="width:auto; min-width:150px;">
+                        <div class="input-group">
                             <label for="dateToFilter" data-i18n="dateTo">Date to</label>
                             <input type="date" id="dateToFilter" onchange="renderList()">
                         </div>
-                        <button type="button" class="btn-tool" style="width:auto;" onclick="resetAdvancedFilters()"><span data-i18n="resetFilters">Clear filters</span></button>
+                        <button type="button" class="btn-tool" onclick="resetAdvancedFilters()"><span data-i18n="resetFilters">Clear filters</span></button>
+                    </div>
+                    <div class="list-tools">
+                        <label class="btn-chip select-all-tools"><input type="checkbox" id="selectAllCbTools" onchange="toggleSelectAll(this.checked)"> <span data-i18n="bulkSelectAllBtn">Select all</span></label>
+                        <button type="button" class="btn-chip" onclick="toggleListExpand()"><span id="expandCollapseText" data-i18n="expandList">Expand list</span></button>
+                        <button type="button" class="btn-chip" onclick="toggleListHidden()"><span data-i18n="hideList">Hide list</span></button>
+                        <button type="button" class="btn-chip" onclick="openReceipt('all')">Receipt</button>
+                        <button type="button" class="btn-chip" onclick="exportCSV()"><span data-i18n="exportCsv">Export CSV</span></button>
                     </div>
                 </div>
                 <div id="bulkEditBar" style="display:none; align-items:center; flex-wrap:wrap; gap:10px; padding:10px 12px; margin-bottom:10px; background:var(--bg-input, rgba(255,255,255,0.04)); border:1px solid var(--border); border-radius:8px;">
@@ -699,8 +687,8 @@
                     <div class="chart-controls">
                         <button type="button" class="btn-chip" onclick="exportMainChart()" title="Download PNG"><i class="fa-solid fa-download"></i> <span data-i18n="chartDownloadPng">Download PNG</span></button>
                         <select id="chartType" aria-label="Chart type" onchange="updateCharts()">
-                            <option value="purchases" data-i18n-opt="chartOptPurchases">Purchases over time</option>
                             <option value="spend" data-i18n-opt="chartOptSpend">Spending over time</option>
+                            <option value="purchases" data-i18n-opt="chartOptPurchases">Purchases over time</option>
                             <option value="cumulative" data-i18n-opt="chartOptCumulative">Total games over time</option>
                             <option value="cumspend" data-i18n-opt="chartOptCumSpend">Total spent over time</option>
                             <option value="sources" data-i18n-opt="chartOptSources">Sources</option>
@@ -741,7 +729,7 @@
                 </div>
             </div>
             <div class="card side-card check-card" id="checkCard" style="display:none;">
-                <div class="card-head"><span>Library check</span><button type="button" class="btn-chip" onclick="dismissLibraryCheck()" title="Hide until something new comes up">Hide</button></div>
+                <div class="card-head"><span>Library check <b class="check-total" id="checkTotal"></b></span><button type="button" class="btn-chip check-open" aria-expanded="false" aria-controls="checkList" onclick="openLibraryCheck()">Review</button><button type="button" class="btn-chip check-hide" onclick="dismissLibraryCheck()" title="Hide until something new comes up">Hide</button></div>
                 <div class="card-body" id="checkList"></div>
             </div>
             <div class="card side-card" id="storeCard">
@@ -1346,7 +1334,7 @@
     </div>
     <div class="footer-meta">
         <span class="footer-note" data-i18n="footerNote">Built by one person, updated when I get to it.</span>
-        <span class="footer-build">v2.0.0, build 2026-12-23 00:33 UTC+1</span>
+        <span class="footer-build">v2.0.0, build 2026-12-23 01:11 UTC+1</span>
     </div>
 </footer>
 
@@ -1395,7 +1383,7 @@
         <button type="button" class="btn-primary" id="cookieAcceptBtn" onclick="dismissStorageNotice()"></button>
     </div>
 
-    <script src="app.js?v=134" defer></script>
+    <script src="app.js?v=135" defer></script>
     <script>
         // PWA: register the service worker. It blocks nothing if it fails
         // (e.g. an older browser) - the app works normally, just without offline mode.

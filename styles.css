@@ -1337,7 +1337,7 @@
 /* "what we store about you" */
 .stored-table { width: 100%; border-collapse: collapse; margin: 8px 0 6px; font-size: 14px; }
 .stored-table th, .stored-table td { text-align: left; padding: 7px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
-.stored-table th { width: 46%; font-weight: 400; color: var(--text-dim); padding-right: 12px; }
+.stored-table th { width: 46%; background: none; font-weight: 400; color: var(--text-dim); padding-right: 12px; }
 .stored-table td { color: var(--text-light); word-break: break-word; }
 
 /* =====================================================================
@@ -1777,16 +1777,10 @@ html[data-theme="light"] .add-card #addFormToggleBtn { color: #fff; }
 
 /* ---------- library ---------- */
 .lib-card .card-head { flex-wrap: wrap; gap: 8px 18px; align-items: baseline; }
-.lib-card .card-head .btn-chip { border: 0; padding: 0; height: auto; background: none; color: var(--text-light); font-size: 13.5px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--text-dim); text-underline-offset: 4px; }
-.lib-card .card-head .btn-chip:hover { color: var(--text-white); background: none; text-decoration-color: currentColor; }
-.lib-card .card-head .btn-chip i { display: none; }
 .table-tools { padding: 0 0 12px; border: 0; gap: 10px; align-items: center; }
 .table-tools .search-box { order: -1; flex: 1 1 100%; }
 .table-tools .search-box input, .table-tools input[type="search"] { height: 46px; font-size: 16px; border-radius: var(--r-md); background: var(--bg-input); border: 1px solid var(--border-light); }
 #sourceFilter, #ownershipFilter, #priceSort { height: 36px; background-color: transparent; border: 1px solid var(--border-light); border-radius: var(--r-md); font-size: 14px; flex: 1 1 0; min-width: 0 !important; }
-#libraryListBody > div[style*="padding:0 24px"] { padding: 0 !important; margin-bottom: 14px !important; }
-#advFiltersToggleBtn { border: 0; padding: 0; background: none; color: var(--text-dim); font-weight: 500; text-decoration: underline; text-decoration-color: var(--border-light); text-underline-offset: 4px; }
-#advFiltersToggleBtn:hover { color: var(--text-white); background: none; }
 #bulkEditBar { margin: 0 0 12px !important; border-radius: var(--r-md) !important; }
 .table-container { border-top: 1px solid var(--border-light); }
 thead th, th { background: var(--bg-app); border-bottom: 1px solid var(--border-light); color: var(--text-dim); padding: 10px 10px; }
@@ -1802,7 +1796,6 @@ tr:hover td { background: var(--row-stripe); }
 
 @media (max-width: 760px) {
     .main-wrap { padding: 16px 16px 40px; }
-    .table-tools > label { order: 3; flex: 1 1 100%; padding: 2px 0 !important; }
     /* a game is two lines: title and price, then store, format, date and the converted price */
 
     .table-container { max-height: 520px; }
@@ -2003,7 +1996,6 @@ body { font-variant-numeric: tabular-nums; }
 /* achievements as a list */
 .ach-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); column-gap: 32px; }
 .ach-row { padding: 18px 0 20px; border-top: 1px solid var(--border); display: flex; flex-direction: column; }
-.ach-row.is-done { border-top-color: var(--text-light); }
 .ach-summary { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-size: 14px; color: var(--text-dim); }
 .ach-summary b { font-size: 20px; color: var(--text-white); font-weight: 600; }
 .ach-sum-bar { flex: 0 1 220px; height: 3px; background: var(--border); }
@@ -2103,7 +2095,7 @@ html { scroll-padding-top: calc(var(--topbar-h) + 12px); }
 }
 /* bigger touch targets for the small text buttons on phones and tablets */
 @media (pointer: coarse) {
-    .lib-card .card-head .btn-chip, #advFiltersToggleBtn, .auth-link, .auth-cardhead .auth-switch {
+    .lib-card .card-head .btn-chip, .auth-link, .auth-cardhead .auth-switch {
         min-height: 36px; display: inline-flex; align-items: center;
     }
     body.signed-out .auth-peek { padding: 10px 8px; }
@@ -2155,8 +2147,6 @@ body:not(.signed-out) #navAuthBtn { display: none; }
             repeating-linear-gradient(180deg, transparent 0 168px, rgba(0,0,0,0.35) 168px 178px, transparent 178px 182px);
     }
 }
-/* the table header already has a select-all box on wider screens */
-@media (min-width: 761px) { .select-all-tools { display: none !important; } }
 
 /* 1.5.8 */
 .health-card.is-empty .health-result { display: none; }
@@ -2427,9 +2417,6 @@ body.lib-empty .first-run { max-width: 680px; }
 .add-head-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .add-card #steamHeadBtn { height: 48px; padding: 0 22px; font-size: 15px; font-weight: 600; }
 @media (max-width: 760px) { .add-card #steamHeadBtn { width: 100%; height: 48px; justify-content: center; } }
-.steam-tip .steam-tip-actions { margin-top: 8px; }
-.steam-tip[hidden] { display: none !important; }
-body.lib-empty #steamTip { display: none !important; }
 @media (max-width: 640px) {
     .first-run-steps li { font-size: 14.5px; }
     .first-run-actions .btn-primary { flex: 1 1 100%; }
@@ -2544,11 +2531,8 @@ body.lib-empty .home-actions, body.lib-empty .summary { display: none !important
 
 /* ---------- home: the library as a statement ---------- */
 .lib-card .card-head { flex-wrap: wrap; gap: 10px; }
-.lib-card .card-head > div { gap: 6px !important; flex-wrap: wrap; }
 .table-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 22px 6px !important; border: 0 !important; background: none !important; }
 .table-tools select { height: 44px; width: auto !important; min-width: 150px !important; flex: 0 1 auto; border-radius: var(--r-pill) !important; padding: 0 34px 0 16px !important; }
-.select-all-tools { display: flex !important; order: 9; }
-#libraryListBody > div[style*="padding:0 24px"] { padding: 4px 22px 0 !important; }
 .table-container { max-height: none !important; overflow: visible !important; padding: 0 12px 4px !important; }
 #gameList { display: block; width: 100%; border: 0; border-collapse: collapse; }
 #gameList thead { display: none; }
@@ -2593,7 +2577,6 @@ body.lib-empty .home-actions, body.lib-empty .summary { display: none !important
 
 /* ---------- other screens ---------- */
 .on-this-day-banner { border: 0 !important; border-radius: 18px !important; background: var(--bg-panel) !important; box-shadow: none !important; }
-.steam-tip { background: var(--accent-soft) !important; grid-template-columns: minmax(0, 1fr) auto !important; }
 .stat-tile { border: 0 !important; border-radius: 18px !important; background: var(--bg-raised) !important; }
 .goal-card, .yr-cmp-col, .year-wrap-card { border-radius: 18px; }
 .goal-card { background: var(--bg-raised) !important; border: 0 !important; }
@@ -2811,7 +2794,7 @@ input[type=date]::-webkit-calendar-picker-indicator { margin-left: auto; }
 
 /* 1.9.9: the library could not be loaded. Zeros and "add your first game" would be wrong, so only the message shows */
 body.lib-failed .summary, body.lib-failed .home-actions, body.lib-failed .stats-card, body.lib-failed .home-more,
-body.lib-failed .home-side, body.lib-failed #steamTip, body.lib-failed .add-card:not(.form-open), body.lib-failed .lib-card .card-head > div,
+body.lib-failed .home-side, body.lib-failed .add-card:not(.form-open), body.lib-failed .lib-card .card-head .btn-chip,
 body.lib-failed #libraryListBody > :not(#libraryLoadError):not(#tableSkeleton) { display: none !important; }
 body.lib-failed .home-grid { display: block !important; }
 body.lib-failed .library-load-error { margin: 0 20px; }
@@ -2882,7 +2865,6 @@ body { --content-w: 1120px; }
     .tx-in { grid-template-columns: 22px 42px minmax(0, 1fr) 72px auto; }
     .tx-acts { order: 1; }
     .tx-amt { order: 2; }
-    .lib-card .card-head .btn-chip { height: 34px !important; min-height: 34px; }
     body:not(.signed-out) .health-card .card-body { padding: 20px 22px !important; }
 }
 /* three columns: the list, statistics, and the side cards */
@@ -2944,3 +2926,71 @@ body { --content-w: 1120px; }
 }
 /* narrow library card: a filter moves to the next line before its text is cut off */
 @media (min-width: 1100px) and (max-width: 1365px) { #sourceFilter, #ownershipFilter, #priceSort { flex: 1 1 128px; min-width: 128px !important; } }
+
+/* ---------- home and Spending ---------- */
+/* one search box and one button above the list; the panel holds the filters and what can be done with the list */
+.filters-btn { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; order: -1; width: auto; height: 46px; padding: 0 18px; border: 0; border-radius: var(--r-pill); background: var(--bg-input); color: var(--text-white); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+.filters-btn:hover, .filters-open .filters-btn { background: var(--bg-input-hover); }
+.filters-btn:focus-visible { outline: 2px solid var(--steam-blue); outline-offset: 2px; }
+.filters-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.filters-btn b { min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--steam-blue); color: var(--btn-ink); font-size: 12.5px; line-height: 20px; text-align: center; }
+.filters-btn b[hidden], .filters-panel[hidden] { display: none; }
+.table-tools .search-box { flex: 1 1 0 !important; min-width: 0; }
+.table-tools::before { content: ""; flex: 0 0 100%; order: -1; height: 0; margin-top: -8px; }
+.table-tools .search-box, .table-tools .filters-btn { order: -2; }
+.filters-panel { padding: 8px 22px 12px; }
+.filters-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; align-items: end; }
+.filters-fields .btn-tool { width: 100%; height: 44px; }
+.filters-fields input { width: 100%; height: 44px; }
+.list-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.list-tools .btn-chip { height: 36px; }
+.lib-card .card-head .btn-chip { height: 34px; }
+.btn-chip[hidden] { display: none !important; }
+#libraryListBody .table-tools { padding-bottom: 12px !important; }
+.list-tools .select-all-tools { cursor: pointer; }
+.list-tools .select-all-tools input { width: 16px; height: 16px; margin: 0; }
+.empty-state .btn-chip { margin-left: 8px; }
+
+.check-total { color: var(--steam-blue); margin-left: 4px; }
+.check-open { display: none; }
+.ach-summary { white-space: nowrap; }
+
+/* one column (phones, tablets): the same gap between all cards, and what needs a decision comes before the list */
+@media (max-width: 1099px) {
+    body:not(.lib-empty):not(.lib-failed) .home-main, body:not(.lib-empty):not(.lib-failed) .home-side { display: contents; }
+    .home-grid .card { margin: 0 !important; }
+    .home-more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin: 0; }
+    .add-card { order: 0; }
+    .health-card { order: 1; }
+    .check-card { order: 2; }
+    .lib-card { order: 3; }
+    .stats-card { order: 4; }
+    #costCard { order: 5; }
+    #storeCard { order: 6; }
+    .home-more { order: 7; }
+    .home-side .card-head { font-size: 18px !important; }
+}
+/* computers: the same gap in both columns */
+@media (min-width: 1100px) and (max-width: 1699px) {
+    /* the list next to the side cards, then the chart and the figures across the whole width */
+    body:not(.lib-empty):not(.lib-failed) .home-main { display: contents; }
+    .home-grid { gap: 0 18px !important; }
+    .home-grid .card { margin: 0 0 18px !important; }
+    .home-side { grid-column: 2; grid-row: 2; }
+    .lib-card { grid-column: 1; grid-row: 2; }
+    .add-card { grid-column: 1 / -1; grid-row: 1; }
+    .stats-card { grid-column: 1 / -1; grid-row: 3; }
+    .home-more { grid-column: 1 / -1; grid-row: 4; margin: 0; gap: 0 18px; }
+}
+/* phones: Home is the balance and the list, Spending is the statistics */
+@media (max-width: 859px) {
+    body:not(.on-spending) #view-home .stats-card, body:not(.on-spending) .home-more, body:not(.on-spending) #costCard, body:not(.on-spending) #storeCard { display: none !important; }
+    body.on-spending:not(.lib-empty):not(.lib-failed) :is(#onThisDayBanner, .home-top, .add-card, .health-card, .check-card, .lib-card) { display: none !important; }
+    #libraryListBody:not(.filters-open) .table-tools select { display: none; }
+    .filters-panel { padding: 8px 16px 12px; }
+    .filters-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .filters-fields .btn-tool { grid-column: 1 / -1; }
+    .check-card:not(.is-open) .card-head { align-items: center; padding: 14px 16px !important; }
+    .check-card:not(.is-open) .card-body, .check-card:not(.is-open) .check-hide { display: none; }
+    .check-card:not(.is-open) .check-open { display: inline-flex; }
+}

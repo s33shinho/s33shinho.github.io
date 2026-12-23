@@ -70,7 +70,7 @@ regConsentPre: "I am at least 16 years old and I accept the", regConsentAnd: "an
         gameTitle: "Game title", price: "Price", currency: "Currency", source: "Source", purchaseDate: "Purchase date", addBtn: "Add", saveBtn: "Save", cancelBtn: "Cancel", addGame: "Add game",
 fldStatus: "Completion status (optional)", statusNone: "- not set -", statusCompleted: "Completed", statusNotCompleted: "Will play", statusInProgress: "In progress", statusToggleHint: "click to change", statusEndless: "Endless game", statusWontPlay: "Won't play",         addFormShow: "Add a game", addFormHide: "Close the form",
         myLibrary: "Your library", colPlatform: "Platform", colOrigPrice: "Original price", colChfPrice: "CHF value", totalValue: "Library value",
-        statTotalGames: "Games total", statUnplayed: "Not played through", statSpentThisMonth: "Spent this month", statThisYear: "This year",
+        statTotalGames: "Games total", statUnplayed: "Not played through", statSpentThisMonth: "Spent this month", statThisYear: "Bought this year",
         chartsTitle: "Statistics", chartOptPurchases: "Purchases over time", chartOptSpend: "Spending over time", chartSpendTitle: "Spent per {gran} ({cur})", chartOptCumulative: "Total games over time", chartOptCumSpend: "Total spent over time", chartCumSpendTitle: "Total spent over time ({cur})", chartOptSources: "Sources",
         granMonth: "Month", granQuarter: "Quarter", granYear: "Year",
         chartCumulative: "Total games owned", chartSources: "Where you bought your games",
@@ -90,7 +90,7 @@ fldStatus: "Completion status (optional)", statusNone: "- not set -", statusComp
         syncCloud: "Cloud", syncSyncing: "Syncing...", syncErr: "Sync error", retryBtn: "Retry", libraryLoadError: "Couldn't load your library. Your games are safe in your account. Check your connection and try again.",
         savedCloud: "Saved", itemDeleted: "Item deleted", itemsDeleted: "{n} games deleted", bulkDeleteBtn: "Delete selected", savePending: "Not saved yet. Will retry automatically.", syncMerged: "Merged changes from your other device", syncRefreshed: "Updated from your other device", syncRestored: "Restored unsaved changes from this device", navFeedback: "Feedback & contact", feedbackDesc: "Got an idea for improving Backlog Wallet? Send it here.", feedbackSubject: "Subject", feedbackMessage: "Message", feedbackSend: "Send", feedbackSending: "Sending...", feedbackOk: "Thanks! Your message was sent.", feedbackFail: "Could not send the message. Please try again later.", feedbackWait: "Please wait a moment before sending another message.", feedbackNote: "Messages are delivered by email through Web3Forms. Please don't include sensitive personal data.", undoBtn: "Undo", smartImportHint: "Photograph a receipt, pick a screenshot (your Steam purchase history, for example) or paste the text. You check every row before anything is added. Pictures are read on your device and never uploaded.", smartImportParseBtn: "Find purchases", smartImportPreviewNote: "Check each row and untick anything that isn't a game. Wallet top-ups and refunds are already unticked. Every field can be edited.", smartImportCommitBtn: "Add checked games", smartImportFlag: "Probably not a game (a top-up, total or bag)", onThisDayLabel: "On this day", onThisDayText: "{years} today, you bought {name}", onThisDayExtra: " (and {n} more)", yrHeatmapHeading: "Purchase activity", yrHeatmapLess: "Less", yrHeatmapMore: "More", yrWrappedBtn: "View as Wrapped", yrWrappedIntro: "Your year in games", yrWrappedOutro: "That was {year}. See you next year.", yrFirstGame: "First game bought", yrHeatmapDayCount: "{date}: {count} bought", yrHeatmapDayNone: "{date}: nothing bought",
         emptyLib: "No games yet. Add the first one with the form above.", bulkAddHint: "One game per line: Title;Price;Currency;Source;Date (YYYY-MM-DD). Only the title and price are required: without the rest, your default currency and store are used and the date stays empty.", bulkAddSubmit: "Add all", bulkAddResult: "Games added: {added} (skipped invalid lines: {skipped})", bulkAddNone: "No valid entries found to add.", hideList: "Hide list", showList: "Show list", expandList: "Expand list", collapseList: "Collapse list", filterAllSources: "All sources", navRates: "Exchange rates", ratesColCurrency: "Currency", ratesColRate: "Rate per 1 EUR", ratesBaseNote: "All rates are shown relative to 1 EUR (base currency).", ratesUpdated: "Updated", changePasswordBtn: "Change password", currentPassword: "Current password", newPassword: "New password", newPasswordConfirm: "Confirm new password", changePasswordSubmit: "Change password", passwordMismatch: "The passwords do not match.", passwordChanged: "Password updated.",
-        confirmDuplicate: "A game with this name is already in your library. Add it again anyway?", advFiltersToggle: "Advanced filters", priceMin: "Price from", priceMax: "Price to", dateFrom: "Date from", dateTo: "Date to", resetFilters: "Clear filters", bulkAddResultDup: "Games added: {added} (invalid lines: {skipped}, duplicates: {dup})", bulkAddAllDup: "All pasted games ({dup}) are already in your library, so nothing was added.", navAchievements: "Achievements", achievementsDesc: "Unlock badges as you grow your game library.", achFirstGameT: "First Step", achFirstGameD: "Add your first game to the library.", achCollectorT: "Collector", achCollectorD: "Own {target} games in your library.", achDiversityT: "Multi-Platform", achDiversityD: "Own games from {target} different platforms.", achFinisherT: "Finisher", achFinisherD: "Complete {target} games from your library.", achPhysicalT: "Box Collector", achPhysicalD: "Own {target} physical games.", achInvestorT: "Big Investor", achInvestorD: "Reach a library value of {target}.", achDreamT: "Dream Fulfilled", achDreamD: "Reach at least one savings goal.", achCurrenciesT: "Multi-Currency", achCurrenciesD: "Buy games in {target} different currencies.", achVeteranT: "Collection Veteran", achVeteranD: "Keep your library going for {target}.", achBalancedT: "Balanced Collection", achBalancedD: "Own both digital and physical games in your library.", navRoulette: "What to play?", rouletteDesc: "Can't decide what to play tonight? Roll the dice on your backlog.", rouletteBtn: "Pick a game", rouletteRerollBtn: "Pick another", rouletteEmptyLib: "No games to pick from yet. Add a few first.", rouletteAllDone: "No games are marked Will play. Give some games that status and there will be something to pick from.", roulettePlatformAll: "All sources", navSectionLibrary: "Your library", navSectionTools: "More",
+        confirmDuplicate: "A game with this name is already in your library. Add it again anyway?", advFiltersToggle: "Filters", priceMin: "Price from", priceMax: "Price to", dateFrom: "Date from", dateTo: "Date to", resetFilters: "Clear filters", bulkAddResultDup: "Games added: {added} (invalid lines: {skipped}, duplicates: {dup})", bulkAddAllDup: "All pasted games ({dup}) are already in your library, so nothing was added.", navAchievements: "Achievements", achievementsDesc: "Unlock badges as you grow your game library.", achFirstGameT: "First Step", achFirstGameD: "Add your first game to the library.", achCollectorT: "Collector", achCollectorD: "Own {target} games in your library.", achDiversityT: "Multi-Platform", achDiversityD: "Own games from {target} different platforms.", achFinisherT: "Finisher", achFinisherD: "Complete {target} games from your library.", achPhysicalT: "Box Collector", achPhysicalD: "Own {target} physical games.", achInvestorT: "Big Investor", achInvestorD: "Reach a library value of {target}.", achDreamT: "Dream Fulfilled", achDreamD: "Reach at least one savings goal.", achCurrenciesT: "Multi-Currency", achCurrenciesD: "Buy games in {target} different currencies.", achVeteranT: "Collection Veteran", achVeteranD: "Keep your library going for {target}.", achBalancedT: "Balanced Collection", achBalancedD: "Own both digital and physical games in your library.", navRoulette: "What to play?", rouletteDesc: "Can't decide what to play tonight? Roll the dice on your backlog.", rouletteBtn: "Pick a game", rouletteRerollBtn: "Pick another", rouletteEmptyLib: "No games to pick from yet. Add a few first.", rouletteAllDone: "No games are marked Will play. Give some games that status and there will be something to pick from.", roulettePlatformAll: "All sources", navSectionLibrary: "Your library", navSectionTools: "More",
         navTerms: "Terms & Conditions", navPrivacy: "Privacy Policy", rememberMe: "Remember me", cookieConsentText: "No tracking or ad cookies. Your login and settings are kept in this browser.", cookieAcceptBtn: "OK",
         faqHtml: "<h3>Is it free?</h3><p>Yes. It is a hobby project. You need an account to use it, and the account is free.</p><h3>Can I import my Steam purchases?</h3><p>Two ways. Import from Steam reads the games on your Steam account (the profile and its game details must be public), but Steam does not share purchase dates or prices, so you add those yourself. Smart import lets you paste your Steam purchase history (or any order list) and picks out titles, prices and dates. Either way you review the result before anything is added.</p><h3>I buy in different currencies. Does that work?</h3><p>Yes. Each game keeps the price and currency you paid in. A price in another currency is converted at the rate from the day you add the game, and totals can be shown in more than 20 currencies. Rates come from open.er-api.com, and if that service is down the app uses saved rates.</p><h3>Where is my data stored?</h3><p>In Firebase (Google Cloud), behind access rules, so other users cannot read your library unless you share it. The site administrator can see it for support and abuse handling. You can download everything as JSON at any time.</p><h3>What happens if I delete my account?</h3><p>Everything is removed. The app downloads a backup of your data first, so you can import it again later if you change your mind.</p><h3>Can I switch between light and dark?</h3><p>Yes, with the moon/sun button at the top, or in the account menu on a phone. You can also set your nickname and preferred currency in your account.</p><h3>Can I cheat the ranking?</h3><p>Not easily, but it is not impossible either. Your entry is worked out from your own library in your browser, and obviously broken values are rejected, but a determined person could still fake one. It is a ranking for fun, and entries that look fake can be removed.</p><h3>I found a bug or have an idea.</h3><p>Use Feedback &amp; contact in the footer. The e-mail address is on that page too.</p>",
         yrYearLabel: "Year", yrCompareLabel: "Compare with", yrCompareNone: "— no comparison —", yrAllYearsBtn: "All years", yrCompareHeading: "Year comparison", yrAllYearsHeading: "Spending year by year", yrAvgPrice: "Average game price", yrCompletedLabel: "Completed games", yrVsTitle: "{a} compared with {b}",
@@ -218,12 +218,21 @@ function toggleDrawer(open) {
         else if (!open && wasOpen && $('drawer').contains(document.activeElement)) { const mb = $('menuBtn'); if (mb) mb.focus(); }
     }
 }
-if (desktopNavQuery.addEventListener) desktopNavQuery.addEventListener('change', syncDrawerA11y);
+if (desktopNavQuery.addEventListener) {
+    desktopNavQuery.addEventListener('change', syncDrawerA11y);
+    desktopNavQuery.addEventListener('change', () => { if (currentUser) updateCharts(); });   // a phone turned sideways shows the whole page
+}
 document.addEventListener('DOMContentLoaded', syncDrawerA11y);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleDrawer(false); });
 
+// Spending is a screen of its own on phones. It is the statistics part of the home page, which computers show in full.
+function onSpending() { return document.body.classList.contains('on-spending'); }
+function onHome() { return $('view-home').classList.contains('active') && !onSpending(); }
 function showView(view) {
     try { renderStoredSummary(); } catch (e) {}
+    const tab = view;
+    if (view === 'spending') view = 'home';
+    document.body.classList.toggle('on-spending', tab === 'spending');
     if (view === 'yearreview') ensureCanvasFonts();
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     $('view-' + view).classList.add('active');
@@ -248,7 +257,8 @@ function showView(view) {
     if (view === 'achievements') renderAchievements();
     if (view === 'roulette') { $('rouletteResult').innerHTML = ''; rouletteLastPickIdx = -1; clearInterval(rouletteSpinTimer); renderOldestBacklog(); }
     if (view === 'admin' && isAdmin()) loadAdminPanel();
-    syncTabbar(view);
+    if (tab === 'spending') updateCharts();
+    syncTabbar(tab);
 }
 
 // phone tab bar (signed in) and the round actions under the balance
@@ -263,12 +273,6 @@ function syncTabbar(view) {
 syncTabbar(((document.querySelector('.view.active') || {}).id || 'view-home').replace('view-', ''));
 function tabGo(tab) {
     if (tab === 'more') { toggleDrawer(true); return; }
-    if (tab === 'spending') {
-        if (!$('view-home').classList.contains('active')) showView('home');
-        const c = $('statsCard');
-        if (c) setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
-        return;
-    }
     showView(tab);
 }
 function homeAction(kind) {
@@ -1218,7 +1222,7 @@ function updateAuthUI() {
     updateHomeGate();
     const libWrap = $('navLibraryWrap');
     if (libWrap) libWrap.style.display = logged ? '' : 'none';
-    if (!logged && ['shelf', 'achievements', 'roulette', 'ranking', 'yearreview', 'goals', 'admin'].some(v => $('view-' + v) && $('view-' + v).classList.contains('active'))) showView('home');
+    if (!logged && (onSpending() || ['shelf', 'achievements', 'roulette', 'ranking', 'yearreview', 'goals', 'admin'].some(v => $('view-' + v) && $('view-' + v).classList.contains('active')))) showView('home');
     const navSteam = $('navSteamBtn');
     if (navSteam) navSteam.style.display = logged ? '' : 'none';
     const navRanking = $('navRankingBtn');
@@ -2230,23 +2234,10 @@ function renderSteamUndoNote() {
 
 // every "Import from Steam" button: home page, add form open, panel in view
 function openSteamImport() {
-    if (!$('view-home').classList.contains('active')) showView('home');
+    if (!onHome()) showView('home');
     toggleAddForm(true);
     toggleSteamImport(true);
     setTimeout(() => { const p = $('steamImportPanel'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 160);
-}
-
-// existing libraries that were never compared with Steam get a one-time hint on the home page
-function renderSteamTip() {
-    const tip = $('steamTip');
-    if (!tip) return;
-    let dismissed = false;
-    try { dismissed = localStorage.getItem('steamTipDismissed') === '1'; } catch (e) {}
-    tip.hidden = dismissed || !libraryReady || !games.length || games.some(g => g.steamAppId);
-}
-function dismissSteamTip() {
-    try { localStorage.setItem('steamTipDismissed', '1'); } catch (e) {}
-    renderSteamTip();
 }
 
 function toggleSteamImport(forceState, fromMode) {
@@ -2598,8 +2589,7 @@ let listHidden = false;
 function toggleListHidden() {
     listHidden = !listHidden;
     $('libraryListBody').style.display = listHidden ? 'none' : 'block';
-    $('hideListText').textContent = listHidden ? t('showList') : t('hideList');
-    $('hideListIcon').className = listHidden ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+    $('showListBtn').hidden = !listHidden;
 }
 
 let listExpanded = false;
@@ -2611,9 +2601,6 @@ function toggleListExpand(fromMoreBtn) {
     listExpanded = !listExpanded;
     $('tableWrapper').classList.toggle('expanded', listExpanded);
     $('expandCollapseText').textContent = listExpanded ? t('collapseList') : t('expandList');
-    $('expandCollapseIcon').className = listExpanded
-        ? 'fa-solid fa-down-left-and-up-right-to-center'
-        : 'fa-solid fa-up-right-and-down-left-from-center';
     renderList();
     // collapsing from the bottom of a long list: go back to the top of it, not to the charts below
     if (fromMoreBtn && !listExpanded) $('tableWrapper').scrollIntoView({ block: 'start' });
@@ -2703,10 +2690,20 @@ function renderBacklogHealth() {
 }
 
 function toggleAdvFilters(force) {
-    const panel = $('advFiltersPanel');
-    const show = (force !== undefined) ? force : (panel.style.display !== 'flex');
-    panel.style.display = show ? 'flex' : 'none';
-    if ($('advFiltersIcon')) $('advFiltersIcon').classList.toggle('fa-chevron-up', show);
+    const show = (force !== undefined) ? force : $('advFiltersPanel').hidden;
+    $('advFiltersPanel').hidden = !show;
+    $('libraryListBody').classList.toggle('filters-open', show);   // phones keep the platform, format and sorting menus here too
+    $('advFiltersToggleBtn').setAttribute('aria-expanded', String(show));
+}
+// how many filters narrow the list, shown on the button: on phones they are out of sight when it is closed
+function activeFilters() {
+    const on = (id, empty) => $(id) && $(id).value !== empty;
+    return [on('sourceFilter', 'all'), on('ownershipFilter', 'all'), on('priceMinFilter', '') || on('priceMaxFilter', ''), on('dateFromFilter', '') || on('dateToFilter', '')].filter(Boolean).length;
+}
+function updateFilterCount() {
+    const n = activeFilters();
+    $('filterCount').hidden = !n;
+    $('filterCount').textContent = n || '';
 }
 
 function resetAdvancedFilters() {
@@ -2714,6 +2711,7 @@ function resetAdvancedFilters() {
     if ($('priceMaxFilter')) $('priceMaxFilter').value = '';
     if ($('dateFromFilter')) $('dateFromFilter').value = '';
     if ($('dateToFilter')) $('dateToFilter').value = '';
+    ['sourceFilter', 'ownershipFilter'].forEach(id => { if ($(id)) $(id).value = 'all'; });
     renderList();
 }
 
@@ -3176,7 +3174,6 @@ function renderTable() {
     $('gameList').classList.toggle('one-currency', games.length > 0 && games.every(g => g.currency === curNow));
     renderBacklogHealth();
     renderOnThisDay();
-    renderSteamTip();
     renderFirstRunHello();
     updateMissingBar();
     renderList();
@@ -3246,11 +3243,13 @@ function renderList() {
     if (games.length === 0) {
         tbody.innerHTML = `<tr class="empty-row"><td colspan="9"><div class="empty-state">${t('emptyLib')}</div></td></tr>`;
     } else if (visible.length === 0) {
-        tbody.innerHTML = `<tr class="empty-row"><td colspan="9"><div class="empty-state">${t('noResults')}</div></td></tr>`;
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="9"><div class="empty-state">${t('noResults')}${activeFilters() ? ' <button type="button" class="btn-chip" onclick="resetAdvancedFilters()">Clear filters</button>' : ''}</div></td></tr>`;
     } else {
         // a list like a bank statement: newest first is grouped by month, with the month's total
-        const money = (chf, cur) => amt((chf / (rates[cur] || 1)).toLocaleString(currentLang, { style: 'currency', currency: cur, minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-        const paid = (g) => amt((Number(g.price) || 0).toLocaleString(currentLang, { style: 'currency', currency: g.currency || 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+        // the amount, then the currency, like everywhere else on the page
+        const sum = (n, cur) => `${amt(n.toLocaleString(currentLang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}\u00a0${escapeHtml(cur)}`;
+        const money = (chf, cur) => sum(chf / (rates[cur] || 1), cur);
+        const paid = (g) => sum(Number(g.price) || 0, g.currency || 'EUR');
         const byMonth = sortKey === 'date';
         const monthOf = (g) => hasDate(g) ? g.date.slice(0, 7) : 'none';
         const monthName = (k) => k === 'none' ? 'No date' : new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
@@ -3292,6 +3291,7 @@ function renderList() {
 
     $('gameList').classList.toggle('is-expanded', listExpanded);
     updateListMoreBtn();
+    updateFilterCount();
     updateBulkEditBar();
 }
 
@@ -3554,6 +3554,7 @@ function renderLibraryCheck() {
     try { dismissed = localStorage.getItem('libCheckDismissed') || ''; } catch (e) {}
     if (!total || dismissed === sig) { card.style.display = 'none'; return; }
     card.style.display = '';
+    $('checkTotal').textContent = total;
     const link = (i) => `<button type="button" class="check-link" onclick="editGame(${i})">${escapeHtml(games[i].name || '(no name)')}</button>`;
     const group = (title, items) => {
         if (!items.length) return '';
@@ -3569,6 +3570,12 @@ function renderLibraryCheck() {
         (games.some(isIncomplete) ? `<button type="button" class="btn-chip check-filter" onclick="setOnlyMissing(true)">Show games without a date or price in the list</button>` : '');
 }
 
+// phones show one line with the number of entries; the list opens on demand
+function openLibraryCheck() {
+    $('checkCard').classList.add('is-open');
+    const b = document.querySelector('#checkCard .check-open');
+    if (b) b.setAttribute('aria-expanded', 'true');
+}
 function dismissLibraryCheck() {
     const card = $('checkCard');
     if (!card) return;
@@ -3927,6 +3934,8 @@ function moneyTooltip(isMoney) {
 }
 
 function updateCharts() {
+    // phones: the chart is on the Spending screen, drawn (and its library downloaded) when that opens
+    if (!desktopNavQuery.matches && !onSpending()) return;
     if (typeof Chart === 'undefined') { whenChartReady(updateCharts); return; }
     const type = $('chartType').value;
     const gran = $('chartGranularity').value;
