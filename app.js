@@ -26,18 +26,6 @@ const translations = {
         ctaRegister: "Create a free account",
         ctaHaveAccount: "Log in",
         
-        feat1T: "Purchases",
-        feat1D: "Title, price, store, date, digital or physical. Add games one at a time, or paste a whole list.",
-        feat2T: "Spending",
-        feat2D: "Totals per month and per year, charts, savings goals and a summary of your year.",
-        feat3T: "Currencies",
-        feat3D: "Prices stay as you paid them. Totals can be shown in any of 20+ currencies.",
-        feat4T: "Sync",
-        feat4D: "Your library lives in your account, so it is the same on your phone and your computer.",
-        privHead: "Privacy",
-        priv1: "Your data is not sold and not shared for marketing.",
-        priv2: "It is stored only to run the app and sync your library.",
-        priv3: "You can export or delete everything from your account at any time.",
         landingFootNote: "You need an account to use Backlog Wallet. It is free and setup takes about a minute.",
         
 heroFact4: "Steam, PlayStation, Xbox, Nintendo, GOG, Epic, key stores, physical copies",         whyHead: "Why this exists", whyBody: "I buy more games than I play, and I never knew what I had actually spent. Spreadsheets got tedious, so I built this for myself and then opened it up. It is a small one-person project, and the feedback form goes straight to my inbox.", whyLink: "Send feedback", footerNote: "Built by one person, updated when I get to it.", feedbackMail: "Prefer e-mail?", 
@@ -3124,7 +3112,7 @@ function renderOnThisDay() {
     const todayKey = todayLocal();
     let dismissed = null;
     try { dismissed = localStorage.getItem('onThisDayDismissed'); } catch (e) {}
-    if (dismissed === todayKey) {
+    if (dismissed === todayKey || !$('yearCard').hidden) {   // one message at a time
         banner.style.display = 'none';
         return;
     }
@@ -3164,6 +3152,37 @@ function dismissOnThisDay() {
     try { localStorage.setItem('onThisDayDismissed', todayLocal()); } catch (e) {}
 }
 
+// From 15 December to the end of January the home page points to the year that ends (or has just ended)
+function yearInReviewSeason(now = new Date()) {
+    if (now.getMonth() === 11 && now.getDate() >= 15) return now.getFullYear();
+    return now.getMonth() === 0 ? now.getFullYear() - 1 : 0;
+}
+function renderYearCard() {
+    const card = $('yearCard'), year = yearInReviewSeason();
+    let dismissed = '';
+    try { dismissed = localStorage.getItem('yearCardDismissed') || ''; } catch (e) {}
+    const s = year && dismissed !== String(year) && libraryReady ? yearStats(String(year)) : null;
+    card.hidden = !s || s.count < 3;      // a year with one or two games is not much of a story
+    if (card.hidden) return;
+    const cur = displayCurrency();
+    $('yearCardTitle').textContent = `Your ${year} is ready`;
+    $('yearCardText').textContent = `${s.count} games, ${amt((s.totalChf / (rates[cur] || 1)).toLocaleString(currentLang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }))} ${cur}`;
+}
+function openYearCard(asWrapped) {
+    const year = yearInReviewSeason();
+    showView('yearreview');
+    const sel = $('yearReviewSelect'), cmp = $('yearCompareSelect'), before = String(year - 1);
+    sel.value = String(year);
+    if (cmp && !cmp.dataset.picked && [...cmp.options].some(o => o.value === before)) cmp.value = before;
+    renderYearReview();
+    if (asWrapped) openWrapped();
+}
+function dismissYearCard() {
+    try { localStorage.setItem('yearCardDismissed', String(yearInReviewSeason())); } catch (e) {}
+    $('yearCard').hidden = true;
+    renderOnThisDay();
+}
+
 // everything on the home page that depends on the games
 let shownDay = '';      // the day the page was last drawn on
 function renderTable() {
@@ -3173,6 +3192,7 @@ function renderTable() {
     const curNow = getDisplayCurrency();
     $('gameList').classList.toggle('one-currency', games.length > 0 && games.every(g => g.currency === curNow));
     renderBacklogHealth();
+    renderYearCard();
     renderOnThisDay();
     renderFirstRunHello();
     updateMissingBar();
@@ -6069,33 +6089,17 @@ initPublicShareIfNeeded().then(isPublicShare => {
         ['Cyberpunk 2077', 'not'], ['Pentiment', 'none'], ['Pizza Tower', 'done'], ['Animal Well', 'not'], ['Dredge', 'none'], ['Inscryption', 'not'],
         ['Slay the Spire', 'done'], ['Lies of P', 'none'], ['Sea of Stars', 'not'], ['Metroid Dread', 'not'], ['Alan Wake 2', 'done'], ['Control', 'done']];
     const ST = { done: 'Completed', not: 'Will play', none: 'No status', prog: 'In progress' };
-    const curs = [['59.99', 'USD', 'Paid: USD'], ['55.19', 'EUR', '1 USD = 0.920 EUR'], ['47.99', 'CHF', '1 USD = 0.800 CHF'], ['46.79', 'GBP', '1 USD = 0.780 GBP'], ['238.76', 'PLN', '1 USD = 3.980 PLN']];
 
     // build the scenes
     const rBox = $('storyReceiptItems');
     const rRows = receipt.map(([n, p, s]) => { const r = el('div', 'sr-item', `<span></span><span>${fmt2(p)}</span><small></small>`); r.children[0].textContent = n; r.children[2].textContent = s; rBox.appendChild(r); return r; });
-    const curStates = curs.map(([v, c]) => { const s = el('div', 'story-cur-state', `<b>${v}</b><span>${c}</span>`); $('storyCurStack').appendChild(s); return s; });
-    const curChips = curs.map(([, , label]) => { const c = el('span', '', ''); c.textContent = label; $('storyCurTrack').appendChild(c); return c; });
     const shelfTrack = $('storyShelfTrack');
     const spines = shelf.map(([n, s]) => { const b = el('div', 'story-spine', `<div class="st">${s}</div><div class="tt"></div><div class="dt"></div>`); b.style.background = STORE[s]; b.querySelector('.tt').textContent = n; shelfTrack.appendChild(b); return b; });
     const tileEls = tiles.map(([n, st]) => { const t = el('div', 'story-tile ' + st, `<span></span><small>${ST[st]}</small>`); t.querySelector('span').textContent = n; $('storyTiles').appendChild(t); return t; });
     const deadTiles = tileEls.filter((t, i) => ['not', 'none'].includes(tiles[i][1]));
     const doneTiles = tileEls.filter((t, i) => tiles[i][1] === 'done');
 
-    // purchase calendar for the current year, filled up to this week
-    const now = new Date();
-    const yearStart = new Date(now.getFullYear(), 0, 1);
-    const lastWeek = Math.min(52, Math.floor((now - yearStart) / (7 * 86400000)));
-    $('storyYearTitle').textContent = `${now.getFullYear()}, week by week.`;
-    let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-    const buys = {};
-    for (let k = 0; k < 9; k++) buys[Math.floor(rnd() * (lastWeek + 1)) * 7 + Math.floor(rnd() * 7)] = 9 + rnd() * 50;
-    const heat = $('storyHeat');
-    const cells = [];
-    for (let w = 0; w < 53; w++) for (let d = 0; d < 7; d++) { const c = el('i'); c._w = w; c._v = buys[w * 7 + d] || 0; heat.appendChild(c); cells.push(c); }
-    const heatScroll = $('storyHeatScroll');
     const hero = $('storyHero');
-    const buyCells = cells.filter(c => c._v > 0);           // only these ever change
 
     // write helpers: touch the DOM only when a value really changes
     const setText = (node, v) => { if (node._t !== v) { node._t = v; node.textContent = v; } };
@@ -6104,14 +6108,14 @@ initPublicShareIfNeeded().then(isPublicShare => {
     const q = (v, step) => Math.round(v / step) * step;   // fewer distinct values = fewer repaints
 
     const rTotalEl = $('storyReceiptTotal'), receiptEl = $('storyReceipt'), stepEls = [...$('storySteps').children];
-    const pctEl = $('storyPct'), deadEl = $('storyDead'), yGamesEl = $('storyYGames'), ySpentEl = $('storyYSpent');
+    const pctEl = $('storyPct'), deadEl = $('storyDead');
 
     // The shelf slides with a native scroll-driven CSS animation where the browser has one
     // (Safari 26+, Chrome 115+): it runs with the scroll itself, no script per frame. The script
     // only tells it how far to slide. Older browsers get the same slide from the script below.
     const cssShelf = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()') && CSS.supports('view-timeline-name: --a'));
     if (cssShelf) root.classList.add('story-css-shelf');
-    let shelfMax = 0;
+    let shelfMax = 0, rShown = rRows.length;
     function measureShelf(stage) {
         shelfMax = Math.max(0, shelfTrack.scrollWidth - stage.clientWidth);
         shelfTrack.style.setProperty('--shelf-max', shelfMax + 'px');
@@ -6119,9 +6123,10 @@ initPublicShareIfNeeded().then(isPublicShare => {
 
     const R = {
         receipt(p) {
-            const n = rRows.length, printed = clamp(p * 1.15);
+            // phones leave out the last rows, so the total counts only what is printed
+            const n = rShown, printed = clamp(p * 1.15);
             let total = 0;
-            rRows.forEach((r, i) => {
+            rRows.slice(0, n).forEach((r, i) => {
                 const o = i === 0 ? 1 : q(clamp(printed * n - i + 0.6), 0.05);
                 setStyle(r, 'opacity', String(o));
                 setStyle(r, 'transform', o < 1 ? `translateY(${((1 - o) * 6).toFixed(1)}px)` : '');
@@ -6131,20 +6136,6 @@ initPublicShareIfNeeded().then(isPublicShare => {
             setText(rTotalEl, fmt2(total));
             const step = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
             stepEls.forEach((st, i) => setOn(st, 'on', i === step));
-        },
-        currency(p) {
-            // hold each currency, change only in the middle of each step; no blur (it repaints huge text)
-            const raw = clamp(p * 1.12) * (curStates.length - 1), base = Math.floor(raw);
-            const idx = Math.min(curStates.length - 1, base + ease(clamp((raw - base - 0.35) / 0.3)));
-            curStates.forEach((st, i) => {
-                const d = i - idx, a = Math.abs(d);
-                if (a >= 1) { setStyle(st, 'opacity', '0'); setStyle(st, 'visibility', 'hidden'); return; }
-                setStyle(st, 'visibility', '');
-                setStyle(st, 'opacity', clamp(1 - a * 1.6).toFixed(2));
-                setStyle(st, 'transform', `translate3d(0, ${(d * 55).toFixed(1)}%, 0) scale(${(1 - a * 0.06).toFixed(3)})`);
-            });
-            const on = Math.round(idx);
-            curChips.forEach((c, i) => setOn(c, 'on', i === on));
         },
         shelf(p) {
             if (cssShelf) return;
@@ -6159,22 +6150,6 @@ initPublicShareIfNeeded().then(isPublicShare => {
             });
             setText(pctEl, Math.round(45 * e) + '%');
             setText(deadEl, fmt2(393.16 * e) + ' EUR');
-        },
-        year(p) {
-            const wk = clamp(p * 1.1) * lastWeek;
-            let g = 0, spent = 0;
-            buyCells.forEach(c => {
-                const lit = c._w <= wk;
-                setOn(c, 'lit', lit);
-                setOn(c, 'now', lit && wk - c._w < 1.5);
-                if (lit) { g++; spent += c._v; }
-            });
-            if (heatScroll._wide) {
-                const sl = Math.round(Math.max(0, wk * 16 - heatScroll.clientWidth * 0.7) / 16) * 16;
-                if (heatScroll._sl !== sl) { heatScroll._sl = sl; heatScroll.scrollLeft = sl; }
-            }
-            setText(yGamesEl, String(g));
-            setText(ySpentEl, fmt2(spent));
         }
     };
     const scenes = [...root.querySelectorAll('[data-scene]')].map(s => ({ s, stage: s.querySelector('.story-stage'), fn: R[s.dataset.scene], top: 0, run: 1, p: -1 }));
@@ -6190,6 +6165,7 @@ initPublicShareIfNeeded().then(isPublicShare => {
         root.style.setProperty('--story-top', topPx + 'px');
         active = root.offsetParent !== null;
         if (!active) return;
+        rShown = rRows.filter(r => getComputedStyle(r).display !== 'none').length || rRows.length;
         scenes.forEach(sc => {
             const r = sc.s.getBoundingClientRect();
             sc.top = r.top + scrollY;
@@ -6198,11 +6174,11 @@ initPublicShareIfNeeded().then(isPublicShare => {
         });
         const shelfScene = scenes.find(sc => sc.s.dataset.scene === 'shelf');
         if (shelfScene) measureShelf(shelfScene.stage);
-        heatScroll._wide = heatScroll.scrollWidth > heatScroll.clientWidth;
-        heroH = innerHeight * 0.9;
+        // a hero taller than the screen (phones) starts to fade once its end is in view
+        heroFrom = hero ? Math.max(0, hero.getBoundingClientRect().bottom + scrollY - innerHeight) : 0;
     }
 
-    let heroH = innerHeight * 0.9;
+    let heroFrom = 0;
     function frame() {
         if (!active) return;
         const y = scrollY, vh = innerHeight;
@@ -6216,7 +6192,7 @@ initPublicShareIfNeeded().then(isPublicShare => {
         });
         // the hero drifts up and fades as the first scene comes in
         if (hero) {
-            const h = q(clamp(y / heroH), 0.002);
+            const h = q(clamp((y - heroFrom) / (vh * 0.9)), 0.002);
             if (hero._h !== h) {
                 hero._h = h;
                 hero.style.transform = h ? `translate3d(0, ${(-h * 60).toFixed(1)}px, 0)` : '';
