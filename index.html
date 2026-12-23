@@ -63,7 +63,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 
-    <link rel="stylesheet" href="styles.css?v=137">
+    <link rel="stylesheet" href="styles.css?v=138">
 </head>
 <body class="auth-pending">
     <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -311,7 +311,7 @@
                     <button type="button" class="year-card-main" onclick="openYearCard(true)">Watch it</button>
                     <button type="button" onclick="openYearCard(false)">See the numbers</button>
                 </div>
-                <button type="button" class="year-card-close" onclick="dismissYearCard()" aria-label="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                <button type="button" class="year-card-close" onclick="finishYearCard()" aria-label="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             </div>
             <div id="onThisDayBanner" class="on-this-day-banner" style="display:none;">
                 <span class="otd-icon" aria-hidden="true"><i class="fa-solid fa-clock-rotate-left"></i></span>
@@ -1318,7 +1318,7 @@
     </div>
     <div class="footer-meta">
         <span class="footer-note" data-i18n="footerNote">Built by one person, updated when I get to it.</span>
-        <span class="footer-build">v2.0.0, build 2026-12-23 01:56 UTC+1</span>
+        <span class="footer-build">v2.0.1, build 2026-12-23 07:55 UTC+1</span>
     </div>
 </footer>
 
@@ -1371,7 +1371,7 @@
         <button type="button" class="btn-primary" id="cookieAcceptBtn" onclick="dismissStorageNotice()"></button>
     </div>
 
-    <script src="app.js?v=137" defer></script>
+    <script src="app.js?v=138" defer></script>
     <script>
         // PWA: register the service worker. It blocks nothing if it fails
         // (e.g. an older browser) - the app works normally, just without offline mode.
