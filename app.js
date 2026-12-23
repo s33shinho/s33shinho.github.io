@@ -619,7 +619,7 @@ async function loadCloudData() {
         applyProfile();
         updateUserChip();
         updateAuthUI();
-        if (themeSwitched) writeProfile();
+        if (carryYearCardSeen() || themeSwitched) writeProfile();
         writeOfflineCopy();
     } catch (e) {
         console.error(e);
@@ -888,6 +888,7 @@ async function refreshFromCloud() {
             userProfile = remoteProfile;
             syncBase.profile = JSON.parse(JSON.stringify(userProfile));
             applyProfile(); updateUserChip();
+            renderYearCard(); renderOnThisDay();
         }
         const remoteGoals = Array.isArray(doc.data().wishGoals) ? doc.data().wishGoals : [];
         ensureGoalIds(remoteGoals);
@@ -3157,11 +3158,30 @@ function yearInReviewSeason(now = new Date()) {
     if (now.getMonth() === 11 && now.getDate() >= 15) return now.getFullYear();
     return now.getMonth() === 0 ? now.getFullYear() - 1 : 0;
 }
+function yearCardSeen(year) {
+    let here = '';
+    try { here = localStorage.getItem('yearCardDismissed') || ''; } catch (e) {}
+    return here === String(year) || userProfile.yearCardSeen === String(year);
+}
+// closed in this browser while the account does not know it yet (closed offline, or before it was kept there)
+function carryYearCardSeen() {
+    const year = yearInReviewSeason();
+    if (!year || userProfile.yearCardSeen === String(year) || !yearCardSeen(year)) return false;
+    userProfile.yearCardSeen = String(year);
+    return true;
+}
+// Closed or opened once, the card is done for this year. Kept on the account, so the other devices know it too.
+function finishYearCard() {
+    const year = yearInReviewSeason();
+    if (!year) return;
+    try { localStorage.setItem('yearCardDismissed', String(year)); } catch (e) {}
+    $('yearCard').hidden = true;
+    renderOnThisDay();
+    if (currentUser && userProfile.yearCardSeen !== String(year)) { userProfile.yearCardSeen = String(year); writeProfile(); }
+}
 function renderYearCard() {
     const card = $('yearCard'), year = yearInReviewSeason();
-    let dismissed = '';
-    try { dismissed = localStorage.getItem('yearCardDismissed') || ''; } catch (e) {}
-    const s = year && dismissed !== String(year) && libraryReady ? yearStats(String(year)) : null;
+    const s = year && libraryReady && !yearCardSeen(year) ? yearStats(String(year)) : null;
     card.hidden = !s || s.count < 3;      // a year with one or two games is not much of a story
     if (card.hidden) return;
     const cur = displayCurrency();
@@ -3176,11 +3196,7 @@ function openYearCard(asWrapped) {
     if (cmp && !cmp.dataset.picked && [...cmp.options].some(o => o.value === before)) cmp.value = before;
     renderYearReview();
     if (asWrapped) openWrapped();
-}
-function dismissYearCard() {
-    try { localStorage.setItem('yearCardDismissed', String(yearInReviewSeason())); } catch (e) {}
-    $('yearCard').hidden = true;
-    renderOnThisDay();
+    finishYearCard();
 }
 
 // everything on the home page that depends on the games
@@ -5554,6 +5570,7 @@ function openWrapped() {
     closeWrapped();
     wrappedSlides = buildWrappedSlides($('yearReviewSelect').value || String(new Date().getFullYear()));
     wrappedIndex = 0;
+    if (String(yearInReviewSeason()) === $('yearReviewSelect').value) finishYearCard();
     const still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     const run = wrapRun = {
         t: 0, still, paused: still, held: false, last: 0, raf: 0, from: null, x: WRAP_W / 2, y: 2000, size: '',
