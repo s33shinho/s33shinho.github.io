@@ -63,7 +63,7 @@ fldStatus: "Completion status (optional)", statusNone: "- not set -", statusComp
         granMonth: "Month", granQuarter: "Quarter", granYear: "Year",
         chartCumulative: "Total games owned", chartSources: "Where you bought your games",
         steam: "Steam", keyStore: "Key store", noResults: "Nothing matches those filters.",
-        liveRates: "Live", offlineRates: "Saved rates", suspiciousName: "That title can't be added. Check it and try again.", priceTooHigh: "That price looks too high (the limit is about 2000 CHF). Check it and try again.", navYearReview: "Year in Review", yrTotalSpent: "Total spent", yrGamesLabel: "Games bought", yrPlatformLabel: "Most games from", yrMonthLabel: "Most active month", yrMostExpensive: "Priciest purchase", yrDownloadBtn: "Download as image", yrEmpty: "No games bought in this period.", navRanking: "Ranking", rankingTitle: "Library value ranking", rankingColRank: "Rank", rankingColNickname: "Player", rankingColValue: "Value (EUR)", rankingColGames: "Games", rankingYou: "You", rankingNote: "Each entry is worked out from the library on that account when it is saved. This is a ranking for fun, and entries that look fake can be removed.", anonNickname: "Player", fldOwnership: "Ownership", ownDigital: "Digital", ownPhysical: "Physical", filterAllOwnership: "All formats", chartOptOwnership: "Digital vs physical", bulkBarSelected: "Selected: {n}", bulkSetOwnershipLabel: "Set format:", bulkSetSourceLabel: "Set source:", bulkSetStatusLabel: "Set status:", bulkClearStatus: "Clear status (unset)", bulkNoChange: "— no change —", bulkApplyBtn: "Apply", bulkClearBtn: "Deselect all", bulkSelectAllBtn: "Select all", bulkNoSelection: "No games selected.", bulkApplied: "Updated {n} games.", navGoals: "Savings goals", goalsDesc: "Save up for games you want and track your progress.", goalName: "Game title", goalTargetAmount: "Target amount", goalSavedAmount: "Saved so far", goalAddBtn: "Add goal", goalEmpty: "You don't have any savings goals yet.", goalRemaining: "Remaining", goalReached: "Goal reached!", goalDeleteConfirm: "Delete this goal?", goalUpdateSaved: "Update", navShelf: "Virtual shelf", shelfDesc: "Your library as boxes on a shelf, coloured by store. Games from key stores look like Steam boxes.", shelfEmpty: "Nothing on the shelf yet. Games you add on the Home page show up here as boxes.",
+        liveRates: "Live", offlineRates: "Saved rates", suspiciousName: "That title can't be added. Check it and try again.", priceTooHigh: "That price looks too high (the limit is about 2000 CHF). Check it and try again.", navYearReview: "Year in Review", yrTotalSpent: "Total spent", yrGamesLabel: "Games bought", yrPlatformLabel: "Most games from", yrMonthLabel: "Most active month", yrMostExpensive: "Priciest purchase", yrDownloadBtn: "Save picture", yrEmpty: "No games bought in this period.", navRanking: "Ranking", rankingTitle: "Library value ranking", rankingColRank: "Rank", rankingColNickname: "Player", rankingColValue: "Value (EUR)", rankingColGames: "Games", rankingYou: "You", rankingNote: "Each entry is worked out from the library on that account when it is saved. This is a ranking for fun, and entries that look fake can be removed.", anonNickname: "Player", fldOwnership: "Ownership", ownDigital: "Digital", ownPhysical: "Physical", filterAllOwnership: "All formats", chartOptOwnership: "Digital vs physical", bulkBarSelected: "Selected: {n}", bulkSetOwnershipLabel: "Set format:", bulkSetSourceLabel: "Set source:", bulkSetStatusLabel: "Set status:", bulkClearStatus: "Clear status (unset)", bulkNoChange: "— no change —", bulkApplyBtn: "Apply", bulkClearBtn: "Deselect all", bulkSelectAllBtn: "Select all", bulkNoSelection: "No games selected.", bulkApplied: "Updated {n} games.", navGoals: "Savings goals", goalsDesc: "Save up for games you want and track your progress.", goalName: "Game title", goalTargetAmount: "Target amount", goalSavedAmount: "Saved so far", goalAddBtn: "Add goal", goalEmpty: "You don't have any savings goals yet.", goalRemaining: "Remaining", goalReached: "Goal reached!", goalDeleteConfirm: "Delete this goal?", goalUpdateSaved: "Update", navShelf: "Virtual shelf", shelfDesc: "Your library as boxes on a shelf, coloured by store. Games from key stores look like Steam boxes.", shelfEmpty: "Nothing on the shelf yet. Games you add on the Home page show up here as boxes.",
         searchPh: "Search games...", exportCsv: "Export CSV",
         tabLogin: "Log in", tabRegister: "Create account", tabReset: "Reset password",
         email: "E-mail", password: "Password", loginBtn: "Log in", registerBtn: "Create account", resetBtn: "Send reset link", logoutBtn: "Log out",
@@ -2758,7 +2758,7 @@ function renderGoals() {
                 </span>
                 <div class="goal-card-actions">
                     <input type="number" step="0.01" min="0" inputmode="decimal" ${amountsHidden ? `placeholder="${AMOUNT_MASK}"` : `value="${saved}"`} id="goalSavedInput-${idx}" aria-label="${t('goalSavedAmount')}">
-                    <button type="button" class="btn-tool" style="width:auto; padding:0 10px;" onclick="updateGoalSaved(${idx})"><span>${t('goalUpdateSaved')}</span></button>
+                    <button type="button" class="btn-tool" style="width:auto; padding:0 12px;" onclick="updateGoalSaved(${idx})"><span>${t('goalUpdateSaved')}</span></button>
                     <button type="button" class="del" onclick="deleteGoal(${idx})" aria-label="Delete"><i class="fa-solid fa-trash"></i></button>
                 </div>
             </div>`;
@@ -3782,7 +3782,11 @@ function updateStats() {
     const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
     const y = String(now.getFullYear());
     $('statTotal').textContent = games.length;
-    $('statYear').textContent = games.filter(g => (g.date || '').startsWith(y)).length;
+    // a year or month without a purchase yet shows the one before it instead of a zero
+    const boughtIn = (year) => games.filter(g => (g.date || '').startsWith(year)).length;
+    const lastY = String(now.getFullYear() - 1), boughtThisYear = boughtIn(y), showLastYear = !boughtThisYear && boughtIn(lastY) > 0;
+    $('statYear').textContent = showLastYear ? boughtIn(lastY) : boughtThisYear;
+    $('statYearLabel').textContent = showLastYear ? `Bought in ${lastY}` : 'Bought this year';
 
     // games not played through: same rule as "Sitting in games you have not played through"
     const unplayed = games.filter(isWaiting).length;
@@ -3804,13 +3808,24 @@ function updateStats() {
     const rate = rates[spentCurrency] || 1;
     const spentEl = $('statSpentMonth');
     if (spentEl) {
-        spentEl.textContent = amt((spentThisMonth / rate).toLocaleString(currentLang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + ' ' + spentCurrency;
+        const lastMonthChf = games.filter(g => (g.date || '').startsWith(prevYm)).reduce((s, g) => s + gameChf(g), 0);
+        const money = (chf) => amt((chf / rate).toLocaleString(currentLang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + ' ' + spentCurrency;
+        const showLastMonth = !games.some(inMonth) && lastMonthChf > 0;
+        spentEl.textContent = money(showLastMonth ? lastMonthChf : spentThisMonth);
+        $('statMonthLabel').textContent = showLastMonth ? `Spent in ${WRAP_MONTHS[prevDate.getMonth()]}` : 'Spent this month';
+        // phones: the same facts in a line under the library value, without the zeros
+        const count = (n, text) => `<span><b>${n}</b> ${text}</span>`;
+        const library = [count(games.length, games.length === 1 ? 'game' : 'games')], lately = [];
+        if (unplayed) library.push(count(unplayed, 'not played through'));
+        if (boughtThisYear) lately.push(count(boughtThisYear, 'this year'));
+        if (spentThisMonth > 0) lately.push(count(money(spentThisMonth), 'this month'));
+        $('summaryLine').innerHTML = [library, lately].filter(r => r.length).map(r => `<span class="summary-row">${r.join(' ')}</span>`).join(' ');
     }
     const spentTrendEl = $('statSpentMonthTrend');
     if (spentTrendEl) {
         spentTrendEl.className = 'trend';
         spentTrendEl.style.color = '';
-        if (spentPrevSoFar > 0) {
+        if (spentPrevSoFar > 0 && games.some(inMonth)) {
             const pct = Math.round(((spentThisMonth - spentPrevSoFar) / spentPrevSoFar) * 100);
             if (pct === 0) spentTrendEl.textContent = 'Same as last month so far';
             else {
@@ -3974,11 +3989,11 @@ function updateCharts() {
     if (!desktopNavQuery.matches && !onSpending()) return;
     if (typeof Chart === 'undefined') { whenChartReady(updateCharts); return; }
     const type = $('chartType').value;
-    const gran = $('chartGranularity').value;
-    $('chartGranularity').style.display = (type === 'sources' || type === 'ownership' || type === 'yoy') ? 'none' : '';
+    const gran = document.querySelector('input[name="chartPeriod"]:checked').value;
+    $('chartPeriod').hidden = type === 'sources' || type === 'ownership' || type === 'yoy';
 
     if (mainChart) mainChart.destroy();
-    try { const sel = $('chartType'); $('mainChart').setAttribute('aria-label', 'Chart: ' + sel.options[sel.selectedIndex].text + ($('chartGranularity').style.display !== 'none' ? ' (per ' + gran + ')' : '')); } catch (e) {}
+    try { const sel = $('chartType'); $('mainChart').setAttribute('aria-label', 'Chart: ' + sel.options[sel.selectedIndex].text + (!$('chartPeriod').hidden ? ' (per ' + gran + ')' : '')); } catch (e) {}
     const ctx = $('mainChart');
     const gridColor = cssVar('--border');
 
@@ -4884,6 +4899,8 @@ function initYearReview() {
     const prevMain = sel.value;
     sel.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('') + `<option value="all">${t('yrAllTime')}</option>`;
     if (years.includes(prevMain) || prevMain === 'all') sel.value = prevMain;
+    // early in January there is nothing to review in the new year yet
+    else if (years[1] && !games.some(g => (g.date || '').startsWith(currentYear))) sel.value = years[1];
 
     const cmp = $('yearCompareSelect');
     if (cmp) {
@@ -6045,10 +6062,10 @@ async function loadAdminPanel() {
         rows.forEach(r => {
             const tr = document.createElement('tr');
             tr.innerHTML = `<td>${escapeHtml(r.nick)}</td><td style="white-space:nowrap;">${r.registeredLabel}</td><td>${r.uGamesLen}</td><td>${r.userChf.toFixed(2)}</td><td>${r.banned ? 'Banned' : 'Active'}</td>
-                <td style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-                    <button type="button" class="btn-tool" style="width:auto; padding:4px 10px;" data-uid="${escapeHtml(r.uid)}" onclick="showAdminUserDetail(this.dataset.uid)"><i class="fa-solid fa-eye"></i></button>
-                    <button type="button" class="btn-tool" style="width:auto; padding:4px 10px;" data-uid="${escapeHtml(r.uid)}" onclick="${r.banned ? 'unbanUser(this.dataset.uid)' : 'openBanModal(this.dataset.uid)'}">${r.banned ? 'Unban' : 'Ban'}</button>
-                    <button type="button" class="btn-danger-ghost" style="width:auto; padding:4px 10px;" data-uid="${escapeHtml(r.uid)}" onclick="deleteUserRecords(this.dataset.uid)"><i class="fa-solid fa-trash"></i></button>
+                <td style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+                    <button type="button" class="btn-tool" style="width:auto; padding:4px 12px;" data-uid="${escapeHtml(r.uid)}" onclick="showAdminUserDetail(this.dataset.uid)"><i class="fa-solid fa-eye"></i></button>
+                    <button type="button" class="btn-tool" style="width:auto; padding:4px 12px;" data-uid="${escapeHtml(r.uid)}" onclick="${r.banned ? 'unbanUser(this.dataset.uid)' : 'openBanModal(this.dataset.uid)'}">${r.banned ? 'Unban' : 'Ban'}</button>
+                    <button type="button" class="btn-danger-ghost" style="width:auto; padding:4px 12px;" data-uid="${escapeHtml(r.uid)}" onclick="deleteUserRecords(this.dataset.uid)"><i class="fa-solid fa-trash"></i></button>
                 </td>`;
             usersTbody.appendChild(tr);
         });
@@ -6107,17 +6124,17 @@ function showAdminUserDetail(uid) {
         platformCounts[src] = (platformCounts[src] || 0) + 1;
     });
     const platformChips = Object.entries(platformCounts).sort((a, b) => b[1] - a[1])
-        .map(([src, count]) => `<span class="source-txt ${platformMeta(src).cls}" style="margin-right:8px; display:inline-block; margin-bottom:6px;">${escapeHtml(src)}: ${count}</span>`)
+        .map(([src, count]) => `<span class="source-txt ${platformMeta(src).cls}" style="margin-right:8px; display:inline-block; margin-bottom:8px;">${escapeHtml(src)}: ${count}</span>`)
         .join('') || '<span style="color:var(--text-dim);">No games</span>';
 
     let banInfoHtml = '';
     if (banned) {
         const until = d.banUntil ? new Date(d.banUntil) : null;
         const untilLabel = until ? until.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : 'Permanent';
-        banInfoHtml = `<div style="margin-bottom:16px; padding:12px 14px; background:var(--bg-input); border:1px solid var(--err); border-radius:8px;">
+        banInfoHtml = `<div style="margin-bottom:16px; padding:12px 16px; background:var(--bg-input); border:1px solid var(--err); border-radius:8px;">
             <strong style="color:var(--err);"><i class="fa-solid fa-ban"></i> Account banned</strong><br>
-            <span style="font-size:13px;">Reason: ${escapeHtml(d.banReason || '(no reason given)')}</span><br>
-            <span style="font-size:13px; color:var(--text-dim);">Until: ${untilLabel}</span>
+            <span style="font-size:var(--t-sm);">Reason: ${escapeHtml(d.banReason || '(no reason given)')}</span><br>
+            <span style="font-size:var(--t-sm); color:var(--text-dim);">Until: ${untilLabel}</span>
         </div>`;
     }
 
@@ -6130,19 +6147,19 @@ function showAdminUserDetail(uid) {
     $('adminModalBody').innerHTML = `
         ${banInfoHtml}
         <div class="stats-row" style="margin-bottom:16px;">
-            <div class="stat-tile"><div class="stat-label">UID</div><div class="stat-value" style="font-size:12px; word-break:break-all;">${escapeHtml(uid)}</div></div>
-            <div class="stat-tile"><div class="stat-label">Registered</div><div class="stat-value" style="font-size:14px;">${registeredLabel}</div></div>
-            <div class="stat-tile"><div class="stat-label">Theme</div><div class="stat-value" style="font-size:16px;">${escapeHtml(String(theme))}</div></div>
-            <div class="stat-tile"><div class="stat-label">Status</div><div class="stat-value" style="font-size:16px;">${banned ? 'Banned' : 'Active'}</div></div>
+            <div class="stat-tile"><div class="stat-label">UID</div><div class="stat-value" style="font-size:var(--t-xs); word-break:break-all;">${escapeHtml(uid)}</div></div>
+            <div class="stat-tile"><div class="stat-label">Registered</div><div class="stat-value" style="font-size:var(--t-sm);">${registeredLabel}</div></div>
+            <div class="stat-tile"><div class="stat-label">Theme</div><div class="stat-value" style="font-size:var(--t-md);">${escapeHtml(String(theme))}</div></div>
+            <div class="stat-tile"><div class="stat-label">Status</div><div class="stat-value" style="font-size:var(--t-md);">${banned ? 'Banned' : 'Active'}</div></div>
             <div class="stat-tile stat-hero"><div class="stat-label">Library value</div><div class="stat-value">${totalChf.toFixed(2)} <small>CHF</small></div></div>
         </div>
         <h4 class="acc-h">Platforms</h4>
-        <div style="margin-bottom:18px;">${platformChips}</div>
+        <div style="margin-bottom:16px;">${platformChips}</div>
         <h4 class="acc-h">Games on this account (${uGames.length})</h4>
         <div class="table-container" style="max-height:300px;">
             <table><thead><tr><th>Title</th><th>Platform</th><th>Date</th><th>Price</th></tr></thead><tbody>${rows}</tbody></table>
         </div>
-        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+        <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap;">
             ${banned
                 ? `<button type="button" class="btn-tool" data-uid="${escapeHtml(uid)}" onclick="unbanUser(this.dataset.uid); closeAdminUserModal();">Unban account</button>`
                 : `<button type="button" class="btn-danger-ghost" data-uid="${escapeHtml(uid)}" onclick="closeAdminUserModal(); openBanModal(this.dataset.uid);">Ban account</button>`}
