@@ -3069,17 +3069,24 @@ html[data-theme="light"] { --seg-on: #fff; }
     .stats-card .chart-controls select, .stats-card .seg { width: 100%; height: 44px; }
     .chart-foot { justify-content: flex-start; padding: 0 16px 16px; }
 
-    /* the bar floats above the page; the list shows through it */
-    body:not(.signed-out):not(.auth-pending) { --bar-bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) - 8px)); --bar-space: calc(var(--bar-bottom) + 64px); }
+    /* In a browser the bar stands on the bottom edge, in the colour of the page: Safari then fills the space behind
+       its own floating address bar with that colour. A floating bar would hang above it with the list showing in between. */
+    body:not(.signed-out):not(.auth-pending) { --bar-bottom: 0px; --bar-space: 68px; }
     body:not(.signed-out):not(.auth-pending) .tabbar {
+        padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+        border-top: 1px solid var(--border); background: var(--bg-app); -webkit-backdrop-filter: none; backdrop-filter: none;
+    }
+    /* Installed on the home screen there is no address bar: here it floats, clear of the line at the bottom of the iPhone screen */
+    html.installed body:not(.signed-out):not(.auth-pending) { --bar-bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) - 12px)); --bar-space: calc(var(--bar-bottom) + 64px); }
+    html.installed body:not(.signed-out):not(.auth-pending) .tabbar {
         left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: var(--bar-bottom);
         max-width: 480px; margin: 0 auto; padding: 4px; border: 1px solid var(--bar-line, rgba(255,255,255,.10)); border-radius: 32px;
         background: color-mix(in srgb, var(--bg-input) 82%, transparent); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px);
     }
     html[data-theme="light"] { --bar-line: rgba(20,24,40,.08); }
-    html[data-theme="light"] body:not(.signed-out):not(.auth-pending) .tabbar { background: color-mix(in srgb, #fff 86%, transparent); box-shadow: 0 8px 24px rgba(20,24,40,.10); }
+    html.installed[data-theme="light"] body:not(.signed-out):not(.auth-pending) .tabbar { background: color-mix(in srgb, #fff 86%, transparent); box-shadow: 0 8px 24px rgba(20,24,40,.10); }
     .tabbar button { flex: 1 1 0; min-width: 0; min-height: 54px !important; padding: 4px 0 !important; border-radius: 28px; align-content: center; }
-    .tabbar button.on { background: color-mix(in srgb, var(--steam-blue) 14%, transparent); }
+    html.installed .tabbar button.on { background: color-mix(in srgb, var(--steam-blue) 14%, transparent); }
     body:not(.signed-out):not(.auth-pending) main.main-wrap { padding-bottom: calc(var(--bar-space) + 16px) !important; }
     body:not(.signed-out):not(.auth-pending) .toast, body:not(.signed-out):not(.auth-pending) .storage-note { bottom: calc(var(--bar-space) + 8px); }
 

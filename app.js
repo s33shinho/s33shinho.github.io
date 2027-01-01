@@ -98,6 +98,8 @@ let selectedGames = new Set();
 let wishGoals = [];
 let currentUser = null;
 let userProfile = { nickname: '', currency: '', theme: '' };
+// opened from the home screen, without the browser around it
+document.documentElement.classList.toggle('installed', navigator.standalone === true || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches));
 
 // Hide amounts (like in a banking app): every money figure on screen goes through amt().
 // The choice is kept only in this browser.

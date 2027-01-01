@@ -51,6 +51,7 @@ async function shoot(browser, { file, w, h, scale, theme, view, mobile }) {
         return fs.existsSync(f) ? r.fulfill({ contentType: TYPES[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: '' });
     });
     const page = await ctx.newPage();
+    await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { get: () => true }));     // as installed: the bar floats
     await page.addInitScript((today) => { const Real = Date, off = today - Real.now(); window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + off); } static now() { return Real.now() + off; } }; }, TODAY);
     await page.addInitScript(() => { const s = localStorage; s.setItem('storageNoticeSeen', '1'); const now = new Date(); s.setItem('yearCardDismissed', String(now.getFullYear() - (now.getMonth() === 0 ? 1 : 0))); s.setItem('onThisDayDismissed', new Date().toISOString().slice(0, 10)); });
     await page.goto('https://backlogwallet.com/');
