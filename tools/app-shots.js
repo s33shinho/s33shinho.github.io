@@ -21,7 +21,9 @@ const LIB = [
     ['Red Dead Redemption 2', 'Steam', 23.99, 548, 'not_completed'], ['Portal 2', 'Steam', 1.95, 590, 'completed'], ['Dead Cells', 'Nintendo', 12.49, 641, 'completed'],
     ['Ori and the Will of the Wisps', 'Xbox', 9.89, 702, 'completed'], ['Subnautica', 'Epic Games', 14.99, 766, 'not_completed']
 ];
-const day = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+// the pictures always show the same day: late in the year and in the month, so every figure has something to show
+const TODAY = Date.parse('2026-12-23T12:00:00Z');
+const day = (n) => new Date(TODAY - n * 86400000).toISOString().slice(0, 10);
 const games = LIB.map(([name, source, price, ago, status], i) => ({ id: 'g' + i, name, source, ownership: source === 'Nintendo' ? 'physical' : 'digital', date: day(ago), price, currency: 'EUR', priceChf: price * 0.94, status }));
 
 // stands in for Firebase: one signed-in account that holds the library above
@@ -49,6 +51,7 @@ async function shoot(browser, { file, w, h, scale, theme, view, mobile }) {
         return fs.existsSync(f) ? r.fulfill({ contentType: TYPES[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: '' });
     });
     const page = await ctx.newPage();
+    await page.addInitScript((today) => { const Real = Date, off = today - Real.now(); window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + off); } static now() { return Real.now() + off; } }; }, TODAY);
     await page.addInitScript(() => { const s = localStorage; s.setItem('storageNoticeSeen', '1'); const now = new Date(); s.setItem('yearCardDismissed', String(now.getFullYear() - (now.getMonth() === 0 ? 1 : 0))); s.setItem('onThisDayDismissed', new Date().toISOString().slice(0, 10)); });
     await page.goto('https://backlogwallet.com/');
     await page.waitForTimeout(1500);

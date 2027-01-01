@@ -54,7 +54,6 @@
 
     <meta name="referrer" content="strict-origin">
     <link rel="preload" href="vendor/fonts/Onest-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="vendor/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
@@ -63,7 +62,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 
-    <link rel="stylesheet" href="styles.css?v=138">
+    <link rel="stylesheet" href="styles.css?v=139">
 </head>
 <body class="auth-pending">
     <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -282,7 +281,7 @@
                         <i class="fa-solid fa-envelope-circle-check gate-icon gate-icon-warn"></i>
                         <h3 class="gate-title" data-i18n="verifyGateTitle">Confirm your email address</h3>
                         <p style="max-width:480px; margin:0 auto 20px; color:var(--text-main); line-height:1.6;" data-i18n="verifyGateBody">We've sent a confirmation link to your email. Click it, then come back here and check again.</p>
-                        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
                             <button type="button" class="btn-primary" style="width:auto; padding:0 20px;" onclick="recheckVerification()"><span data-i18n="recheckVerifyBtn">Check again</span></button>
                             <button type="button" class="btn-tool" style="width:auto; padding:0 20px;" onclick="resendVerificationEmail()"><span data-i18n="resendVerifyBtn">Resend email</span></button>
                             <button type="button" class="btn-tool" style="width:auto; padding:0 20px;" onclick="doLogout()"><span data-i18n="logoutBtn">Log out</span></button>
@@ -296,7 +295,7 @@
                     <div class="card-body gate-body">
                         <i class="fa-solid fa-ban gate-icon gate-icon-err"></i>
                         <h3 class="gate-title" data-i18n="banGateTitle">This account has been suspended</h3>
-                        <p style="max-width:480px; margin:0 auto 6px; color:var(--text-main); line-height:1.6;"><strong data-i18n="banGateReasonLabel">Reason</strong>: <span id="banGateReason"></span></p>
+                        <p style="max-width:480px; margin:0 auto 8px; color:var(--text-main); line-height:1.6;"><strong data-i18n="banGateReasonLabel">Reason</strong>: <span id="banGateReason"></span></p>
                         <p style="max-width:480px; margin:0 auto 20px; color:var(--text-dim); line-height:1.6;" id="banGateUntil"></p>
                         <p style="max-width:480px; margin:0 auto 20px; color:var(--text-main); line-height:1.6;" data-i18n="banGateContact">If you believe this is a mistake, please get in touch through Feedback &amp; contact (linked in the footer).</p>
                         <button type="button" class="btn-tool" style="width:auto; padding:0 20px;" onclick="dismissBanGate()"><span data-i18n="banGateBackBtn">Back to home page</span></button>
@@ -348,19 +347,20 @@
                     <option value="BRL">BRL</option>
                     </select> <button type="button" class="amt-eye" id="amtEyeBtn" onclick="toggleAmounts()" aria-pressed="false" aria-label="Hide amounts" title="Hide amounts"><i class="fa-solid fa-eye"></i></button></div>
                     <span class="summary-value"><span id="totalAmount">0.00</span></span>
+                    <p class="summary-line" id="summaryLine"></p>
                 </div>
                 <div class="summary-stats">
                     <div><span class="summary-num"><b id="statTotal">0</b></span><small data-i18n="statTotalGames">Games total</small></div>
                     <div><span class="summary-num"><b id="statUnplayed">0</b> <span class="trend" id="statUnplayedNote"></span></span><small data-i18n="statUnplayed">Not played through</small></div>
-                    <div><span class="summary-num"><b id="statYear">0</b></span><small data-i18n="statThisYear">Bought this year</small></div>
-                    <div><span class="summary-num"><b id="statSpentMonth">0</b> <span class="trend" id="statSpentMonthTrend"></span></span><small data-i18n="statSpentThisMonth">Spent this month</small></div>
+                    <div><span class="summary-num"><b id="statYear">0</b></span><small id="statYearLabel">Bought this year</small></div>
+                    <div><span class="summary-num"><b id="statSpentMonth">0</b> <span class="trend" id="statSpentMonthTrend"></span></span><small id="statMonthLabel">Spent this month</small></div>
                 </div>
             </div>
 
             <div class="home-actions" role="group" aria-label="Quick actions">
-                <button type="button" class="home-act primary" onclick="homeAction('add')"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span>Add</span></button>
-                <button type="button" class="home-act" onclick="homeAction('photo')" aria-label="Add from a photo or screenshot"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg></i><span>Photo</span></button>
-                <button type="button" class="home-act" onclick="homeAction('steam')" aria-label="Import from Steam"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i><span>Steam</span></button>
+                <button type="button" class="home-act primary" onclick="homeAction('add')"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg></i><span>Add</span></button>
+                <button type="button" class="home-act" onclick="homeAction('photo')" aria-label="Add from a photo or screenshot"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg></i><span>Photo</span></button>
+                <button type="button" class="home-act" onclick="homeAction('steam')" aria-label="Import from Steam"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></i><span>Steam</span></button>
             </div>
             </div>
 
@@ -387,7 +387,7 @@
             <div class="card add-card">
                 <div class="card-head">
                     <span><span data-i18n="addGame">Add game</span></span>
-                    <span class="add-head-actions"><button type="button" class="btn-chip" id="addFormToggleBtn" onclick="toggleAddForm()">
+                    <span class="add-head-actions"><button type="button" class="btn-chip fa-xmark" id="addFormToggleBtn" onclick="toggleAddForm()">
                         <span id="addFormToggleText" data-i18n="addFormShow">Add a game</span> <i class="fa-solid fa-chevron-down" id="addFormToggleIcon"></i>
                     </button>
                     <button type="button" class="btn-chip" id="steamHeadBtn" onclick="openSteamImport()">Import from Steam</button></span>
@@ -495,12 +495,12 @@
                                 <span class="ocr-or">or paste the text below</span>
                             </div>
                             <p class="ocr-status" id="smartOcrStatus" role="status" aria-live="polite" hidden></p>
-                            <textarea id="smartImportTextarea" aria-label="Paste text to import games from" rows="6" style="height:auto; padding:10px; resize:vertical; font-family:var(--font-mono); font-size:12px; line-height:1.5;" placeholder="12 Mar, 2024   Hollow Knight   $14.99"></textarea>
-                            <div style="display:flex; gap:8px; margin-top:10px;">
+                            <textarea id="smartImportTextarea" aria-label="Paste text to import games from" rows="6" style="height:auto; padding:12px; resize:vertical; font-family:var(--font-mono); font-size:var(--t-xs); line-height:1.5;" placeholder="12 Mar, 2024   Hollow Knight   $14.99"></textarea>
+                            <div style="display:flex; gap:8px; margin-top:12px;">
                                 <button type="button" class="btn-primary" style="width:auto; padding:0 16px;" onclick="runSmartImportParse()"><span data-i18n="smartImportParseBtn">Find purchases</span></button>
                                 <button type="button" class="btn-tool" style="width:auto;" onclick="toggleSmartImport(false)"><span data-i18n="cancelBtn">Cancel</span></button>
                             </div>
-                            <div id="smartImportPreviewWrap" style="display:none; margin-top:14px;">
+                            <div id="smartImportPreviewWrap" style="display:none; margin-top:16px;">
                                 <p class="hltb-note" data-i18n="smartImportPreviewNote">Check each row and untick anything that isn't a game. Wallet top-ups and refunds are already unticked. Every field can be edited.</p>
                                 <div style="overflow-x:auto;">
                                     <table class="smart-import-table">
@@ -521,8 +521,8 @@
                         </div>
                         <div id="bulkAddPanel" class="add-panel" role="tabpanel" style="display:none;">
                             <p class="add-panel-text" id="bulkAddHintText" data-i18n="bulkAddHint">Paste one game per line, in the format: Title;Price;Currency;Source;Date (YYYY-MM-DD). Only the title and price are required: without the rest, your default currency and store are used and the date stays empty.</p>
-                            <textarea id="bulkAddTextarea" aria-label="Paste one game per line" rows="6" style="height:auto; padding:10px; resize:vertical; font-family:var(--font-mono); font-size:12px; line-height:1.5;" placeholder="Hollow Knight;54.99;PLN;Steam;2024-03-12"></textarea>
-                            <div style="display:flex; gap:8px; margin-top:10px;">
+                            <textarea id="bulkAddTextarea" aria-label="Paste one game per line" rows="6" style="height:auto; padding:12px; resize:vertical; font-family:var(--font-mono); font-size:var(--t-xs); line-height:1.5;" placeholder="Hollow Knight;54.99;PLN;Steam;2024-03-12"></textarea>
+                            <div style="display:flex; gap:8px; margin-top:12px;">
                                 <button type="button" class="btn-primary" style="width:auto; padding:0 16px;" onclick="submitBulkAdd()"><span data-i18n="bulkAddSubmit">Add all</span></button>
                                 <button type="button" class="btn-tool" style="width:auto;" onclick="toggleBulkAdd(false)"><span data-i18n="cancelBtn">Cancel</span></button>
                             </div>
@@ -597,15 +597,15 @@
                         <button type="button" class="btn-chip" onclick="exportCSV()"><span data-i18n="exportCsv">Export CSV</span></button>
                     </div>
                 </div>
-                <div id="bulkEditBar" style="display:none; align-items:center; flex-wrap:wrap; gap:10px; padding:10px 12px; margin-bottom:10px; background:var(--bg-input, rgba(255,255,255,0.04)); border:1px solid var(--border); border-radius:8px;">
+                <div id="bulkEditBar" style="display:none; align-items:center; flex-wrap:wrap; gap:12px; padding:12px 12px; margin-bottom:12px; background:var(--bg-input, rgba(255,255,255,0.04)); border:1px solid var(--border); border-radius:8px;">
                     <strong id="bulkSelectedCount" style="color:var(--steam-blue); white-space:nowrap;"></strong>
-                    <span data-i18n="bulkSetOwnershipLabel" style="color:var(--text-dim); font-size:13px;">Set format:</span>
+                    <span data-i18n="bulkSetOwnershipLabel" style="color:var(--text-dim); font-size:var(--t-sm);">Set format:</span>
                     <select id="bulkOwnershipSelect" aria-label="Set format for selected games" style="width:auto; min-width:130px;">
                         <option value="" data-i18n-opt="bulkNoChange">— no change —</option>
                         <option value="digital" data-i18n-opt="ownDigital">Digital</option>
                         <option value="physical" data-i18n-opt="ownPhysical">Physical</option>
                     </select>
-                    <span data-i18n="bulkSetSourceLabel" style="color:var(--text-dim); font-size:13px;">Set source:</span>
+                    <span data-i18n="bulkSetSourceLabel" style="color:var(--text-dim); font-size:var(--t-sm);">Set source:</span>
                     <select id="bulkSourceSelect" aria-label="Set source for selected games" style="width:auto; min-width:140px;">
                         <option value="" data-i18n-opt="bulkNoChange">— no change —</option>
                         <option value="Steam">Steam</option>
@@ -616,7 +616,7 @@
                         <option value="Epic Games">Epic Games</option>
                         <option value="Kluczykarnia" data-i18n-opt="keyStore">Key store</option>
                     </select>
-                    <span data-i18n="bulkSetStatusLabel" style="color:var(--text-dim); font-size:13px;">Set status:</span>
+                    <span data-i18n="bulkSetStatusLabel" style="color:var(--text-dim); font-size:var(--t-sm);">Set status:</span>
                     <select id="bulkStatusSelect" aria-label="Set status for selected games" style="width:auto; min-width:160px;">
                         <option value="" data-i18n-opt="bulkNoChange">— no change —</option>
                         <option value="completed" data-i18n-opt="statusCompleted">Completed</option>
@@ -669,7 +669,6 @@
                 <div class="card-head">
                     <span><span data-i18n="chartsTitle">Statistics</span></span>
                     <div class="chart-controls">
-                        <button type="button" class="btn-chip" onclick="exportMainChart()" title="Download PNG"><i class="fa-solid fa-download"></i> <span data-i18n="chartDownloadPng">Download PNG</span></button>
                         <select id="chartType" aria-label="Chart type" onchange="updateCharts()">
                             <option value="spend" data-i18n-opt="chartOptSpend">Spending over time</option>
                             <option value="purchases" data-i18n-opt="chartOptPurchases">Purchases over time</option>
@@ -679,16 +678,17 @@
                             <option value="ownership" data-i18n-opt="chartOptOwnership">Digital vs physical</option>
                             <option value="yoy" data-i18n-opt="chartOptYoy">Spending, year over year</option>
                         </select>
-                        <select id="chartGranularity" aria-label="Chart period" onchange="updateCharts()">
-                            <option value="month" data-i18n-opt="granMonth">Month</option>
-                            <option value="quarter" data-i18n-opt="granQuarter">Quarter</option>
-                            <option value="year" data-i18n-opt="granYear">Year</option>
-                        </select>
+                        <div class="seg" id="chartPeriod" role="radiogroup" aria-label="Chart period">
+                            <label><input type="radio" name="chartPeriod" value="month" checked onchange="updateCharts()"><span>Month</span></label>
+                            <label><input type="radio" name="chartPeriod" value="quarter" onchange="updateCharts()"><span>Quarter</span></label>
+                            <label><input type="radio" name="chartPeriod" value="year" onchange="updateCharts()"><span>Year</span></label>
+                        </div>
                     </div>
                 </div>
                 <div class="chart-area">
                     <canvas id="mainChart" role="img" aria-label="Chart of your game spending"></canvas>
                 </div>
+                <div class="chart-foot"><button type="button" class="btn-chip" onclick="exportMainChart()"><i class="fa-solid fa-download"></i> <span data-i18n="chartDownloadPng">Download PNG</span></button></div>
             </div>
             <div class="home-more">
             <div class="card more-card" id="habitsCard">
@@ -757,22 +757,22 @@
                             <div class="input-group" id="passGroup">
                                 <label for="authPass" data-i18n="password">Password</label>
                                 <div class="auth-pass"><input type="password" id="authPass" autocomplete="current-password" minlength="6"><button type="button" class="auth-peek" id="authPeek" aria-pressed="false" aria-label="Show password" onclick="toggleAuthPeek()">Show</button></div>
-                                <p class="auth-note" id="regPassHint" data-i18n="regPassHint" style="display:none; margin-top:6px;">Use at least 8 characters.</p>
+                                <p class="auth-note" id="regPassHint" data-i18n="regPassHint" style="display:none; margin-top:8px;">Use at least 8 characters.</p>
                             </div>
                             <div class="input-group" id="regConsentGroup" style="display:none;">
-                                <input type="checkbox" id="regConsent" style="width:auto; height:auto; margin-top:3px;">
-                                <label for="regConsent" style="text-transform:none; font-size:13px; color:var(--text-light); line-height:1.45;"><span data-i18n="regConsentPre">I am at least 16 years old and I accept the</span> <a href="#" style="color:var(--steam-blue); text-decoration:underline;" onclick="showView('terms'); return false;" data-i18n="navTerms">Terms &amp; Conditions</a> <span data-i18n="regConsentAnd">and the</span> <a href="#" style="color:var(--steam-blue); text-decoration:underline;" onclick="showView('privacy'); return false;" data-i18n="navPrivacy">Privacy Policy</a>.</label>
+                                <input type="checkbox" id="regConsent" style="width:auto; height:auto; margin-top:4px;">
+                                <label for="regConsent" style="text-transform:none; font-size:var(--t-sm); color:var(--text-light); line-height:1.45;"><span data-i18n="regConsentPre">I am at least 16 years old and I accept the</span> <a href="#" style="color:var(--steam-blue); text-decoration:underline;" onclick="showView('terms'); return false;" data-i18n="navTerms">Terms &amp; Conditions</a> <span data-i18n="regConsentAnd">and the</span> <a href="#" style="color:var(--steam-blue); text-decoration:underline;" onclick="showView('privacy'); return false;" data-i18n="navPrivacy">Privacy Policy</a>.</label>
                             </div>
                             <div class="input-group" id="rememberGroup">
                                 <input type="checkbox" id="rememberMe" style="width:auto; height:auto;" checked>
-                                <label for="rememberMe" style="text-transform:none; font-size:13px; color:var(--text-light);" data-i18n="rememberMe">Remember me</label>
+                                <label for="rememberMe" style="text-transform:none; font-size:var(--t-sm); color:var(--text-light);" data-i18n="rememberMe">Remember me</label>
                             </div>
                             <div class="auth-actions">
                                 <button type="submit" class="btn-primary" id="authSubmitBtn"><span data-i18n="loginBtn">Log in</span></button>
                                 <button type="button" class="auth-link auth-forgot" onclick="setAuthMode('reset')">Forgot password?</button>
                             </div>
                         </form>
-                        <p class="auth-note" style="margin-top:14px;" id="authNote" data-i18n="authNoteGuest">An account is required to use Backlog Wallet. It is free, and your library is the same on every device.</p>
+                        <p class="auth-note" style="margin-top:16px;" id="authNote" data-i18n="authNoteGuest">An account is required to use Backlog Wallet. It is free, and your library is the same on every device.</p>
                     </div>
                     <div id="loggedInPanel" class="logged-in-panel" style="display:none;">
                         <div class="acc-greeting"><span data-i18n="accSignedInAs">Signed in as</span>: <strong id="loggedEmail"></strong></div>
@@ -788,7 +788,7 @@
                         </button>
                         <div id="changePasswordPanel" style="display:none; width:100%;">
                             <div class="auth-msg" id="changePasswordMsg"></div>
-                            <form id="changePasswordForm" class="auth-form" style="margin-top:10px;">
+                            <form id="changePasswordForm" class="auth-form" style="margin-top:12px;">
                                 <div class="input-group">
                                     <label for="currentPassword" data-i18n="currentPassword">Current password</label>
                                     <input type="password" id="currentPassword" required autocomplete="current-password" minlength="6">
@@ -807,7 +807,7 @@
                         <div class="acc-block">
                             <h4 class="acc-h" data-i18n="accProfileHead">Profile</h4>
                             <div class="auth-msg" id="profileMsg"></div>
-                            <form id="profileForm" class="auth-form" style="margin-top:6px;">
+                            <form id="profileForm" class="auth-form" style="margin-top:8px;">
                                 <div class="input-group">
                                     <label for="profNickname" data-i18n="fldNickname">Nickname</label>
                                     <input type="text" id="profNickname" maxlength="32" autocomplete="nickname" data-i18n-ph="nicknamePh" placeholder="e.g. GamerPL">
@@ -838,14 +838,14 @@
                         <div class="acc-block">
                             <h4 class="acc-h" data-i18n="accShareHead">Share your library</h4>
                             <p class="auth-note" data-i18n="accShareNote">Turn this on to get a public, read-only link. Anyone with the link sees your nickname and your games with their store, purchase date and status. Prices, the value of your library and your e-mail are not shown.</p>
-                            <div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; color:var(--text-light);">
+                            <div style="display:flex; align-items:center; gap:12px; margin-top:12px;">
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:var(--t-sm); color:var(--text-light);">
                                     <input type="checkbox" id="publicShareToggle" aria-label="Share my library with a public link" onchange="togglePublicShare(this.checked)" style="width:auto; height:auto;">
                                     <span data-i18n="accShareEnable">Share publicly</span>
                                 </label>
                             </div>
                             <div id="publicShareLinkBox" style="display:none; margin-top:12px; gap:8px; flex-wrap:wrap; align-items:center;">
-                                <input type="text" id="publicShareLink" aria-label="Public link to your library" readonly style="flex:1; min-width:200px; font-family:var(--font-mono); font-size:12px;">
+                                <input type="text" id="publicShareLink" aria-label="Public link to your library" readonly style="flex:1; min-width:200px; font-family:var(--font-mono); font-size:var(--t-xs);">
                                 <button type="button" class="btn-tool" onclick="copyPublicShareLink()"><span data-i18n="copyLinkBtn">Copy link</span></button>
                             </div>
                         </div>
@@ -853,8 +853,8 @@
                         <div class="acc-block">
                             <h4 class="acc-h" data-i18n="accRankHead">Public ranking</h4>
                             <p class="auth-note" data-i18n="accRankNote">Optional.</p>
-                            <div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; color:var(--text-light);">
+                            <div style="display:flex; align-items:center; gap:12px; margin-top:12px;">
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:var(--t-sm); color:var(--text-light);">
                                     <input type="checkbox" id="rankingToggle" aria-label="Take part in the ranking" onchange="toggleRanking(this.checked)" style="width:auto; height:auto;">
                                     <span data-i18n="accRankEnable">Show me in the ranking</span>
                                 </label>
@@ -870,13 +870,13 @@
                         <div class="acc-block">
                             <h4 class="acc-h" data-i18n="accDataHead">Your data &amp; privacy (GDPR)</h4>
                             <p class="auth-note" data-i18n="accDataNote">You are in control of your data. Export a full copy at any time, or permanently delete your account and everything stored with it.</p>
-                            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+                            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;">
                                 <button type="button" class="btn-tool" onclick="exportMyData()"><span data-i18n="exportDataBtn">Export my data (JSON)</span></button>
                                 <button type="button" class="btn-tool" onclick="$('importFileInput').click()"><span data-i18n="importDataBtn">Import data (JSON)</span></button>
                                 <input type="file" id="importFileInput" aria-label="Choose a backup file to import" accept="application/json,.json" style="display:none;" onchange="handleImportFile(event)">
                                 <button type="button" class="btn-danger-ghost" onclick="deleteMyAccount()"><i class="fa-solid fa-trash"></i> <span data-i18n="deleteAccountBtn">Delete account and all data</span></button>
                             </div>
-                            <p class="auth-note" style="margin-top:10px; font-size:12px;" data-i18n="importDataNote">Import a JSON file previously downloaded with "Download my data" (e.g. from another account or as a backup restore). Games are added to your current library. Games with a name that is already there are skipped.</p>
+                            <p class="auth-note" style="margin-top:12px; font-size:var(--t-xs);" data-i18n="importDataNote">Import a JSON file previously downloaded with "Download my data" (e.g. from another account or as a backup restore). Games are added to your current library. Games with a name that is already there are skipped.</p>
                         </div>
                     </div>
                 </div>
@@ -918,7 +918,7 @@
                             <tbody></tbody>
                         </table>
                     </div>
-                    <p class="auth-note" style="margin-top:12px; font-size:12px;"><span data-i18n="ratesUpdated">Updated</span>: <span id="ratesUpdatedTime">-</span></p>
+                    <p class="auth-note" style="margin-top:12px; font-size:var(--t-xs);"><span data-i18n="ratesUpdated">Updated</span>: <span id="ratesUpdatedTime">-</span></p>
                 </div>
             </div>
         </section>
@@ -968,7 +968,7 @@
                         <button type="button" class="btn-tool" style="width:auto;" onclick="showAllYearsChart()"><span data-i18n="yrAllYearsBtn">All years</span></button>
                         <button type="button" class="btn-tool" style="width:auto;" onclick="openWrapped()"><span data-i18n="yrWrappedBtn">View as Wrapped</span></button>
                         <button type="button" class="btn-tool" style="width:auto;" onclick="openReceipt($('yearReviewSelect').value)">Receipt</button>
-                        <button type="button" class="btn-tool" style="width:auto;" onclick="downloadYearReviewImage()"><span data-i18n="yrDownloadBtn">Download as image</span></button>
+                        <button type="button" class="btn-tool" style="width:auto;" onclick="downloadYearReviewImage()"><span data-i18n="yrDownloadBtn">Save picture</span></button>
                     </div>
                     <div class="yr-top">
                     <div id="yearReviewCard" class="year-wrap-card">
@@ -983,7 +983,7 @@
                         </div>
                         <div class="year-wrap-highlight" id="yrExpensive"></div>
                     </div>
-                    <div id="yrHeatmapWrap" style="margin-top:22px;">
+                    <div id="yrHeatmapWrap" style="margin-top:20px;">
                         <div class="section-heading"><span data-i18n="yrHeatmapHeading">Purchase activity</span></div>
                         <div id="yrHeatmap" class="purchase-heatmap"></div>
                         <div id="yrHeatmapDetail" class="heatmap-day-detail"></div>
@@ -998,7 +998,7 @@
                         </div>
                     </div>
                     </div>
-                    <div id="yrCompareWrap" style="display:none; margin-top:22px;">
+                    <div id="yrCompareWrap" style="display:none; margin-top:20px;">
                         <div class="section-heading"><span data-i18n="yrCompareHeading">Year comparison</span></div>
                         <div class="yr-cmp-grid">
                             <div class="yr-cmp-col" id="yrCmpColA"></div>
@@ -1006,7 +1006,7 @@
                         </div>
                         <div class="yr-verdict" id="yrVerdict"></div>
                     </div>
-                    <div id="yrAllYearsWrap" style="display:none; margin-top:22px;">
+                    <div id="yrAllYearsWrap" style="display:none; margin-top:20px;">
                         <div class="section-heading" style="display:flex; justify-content:space-between; align-items:center;"><span data-i18n="yrAllYearsHeading">Spending year by year</span><button type="button" class="btn-chip" onclick="exportChartPng(yearsChartInstance, 'backlog-wallet-years.png')"><i class="fa-solid fa-download"></i> <span data-i18n="chartDownloadPng">Download PNG</span></button></div>
                         <div class="chart-area" style="height:280px; padding:0;"><canvas id="yearsChart" role="img" aria-label="Chart of spending per year"></canvas></div>
                     </div>
@@ -1021,7 +1021,7 @@
                     <span><span data-i18n="navGoals">Savings goals</span></span>
                 </div>
                 <div class="card-body">
-                    <p class="auth-note" data-i18n="goalsDesc" style="margin-bottom:14px;">Save up for games you want and track your progress.</p>
+                    <p class="auth-note" data-i18n="goalsDesc" style="margin-bottom:16px;">Save up for games you want and track your progress.</p>
                     <form id="addGoalForm" class="form-grid">
                         <div class="input-group span-2">
                             <label for="goalName" data-i18n="goalName">Game title</label>
@@ -1065,7 +1065,7 @@
                             <button type="submit" class="btn-primary" style="min-width:110px;"><span data-i18n="goalAddBtn">Add goal</span></button>
                         </div>
                     </form>
-                    <div id="goalsList" style="margin-top:20px; display:flex; flex-direction:column; gap:14px;"></div>
+                    <div id="goalsList" style="margin-top:20px; display:flex; flex-direction:column; gap:16px;"></div>
                     <p id="goalsEmptyMsg" class="auth-note" style="display:none; margin-top:12px;" data-i18n="goalEmpty">You don't have any savings goals yet.</p>
                 </div>
             </div>
@@ -1075,7 +1075,7 @@
             <div class="card">
                 <div class="card-head">
                     <span><span data-i18n="navShelf">Virtual shelf</span></span>
-                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
                         <select id="shelfOwnershipFilter" aria-label="Filter shelf by format" onchange="renderShelf()" style="width:auto; min-width:140px;">
                             <option value="all" data-i18n-opt="filterAllOwnership">All formats</option>
                             <option value="digital" data-i18n-opt="ownDigital">Digital</option>
@@ -1094,7 +1094,7 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <p class="auth-note" data-i18n="shelfDesc" style="margin-bottom:14px;">Your library as boxes on a shelf, coloured by the store you bought each game in.</p>
+                    <p class="auth-note" data-i18n="shelfDesc" style="margin-bottom:16px;">Your library as boxes on a shelf, coloured by the store you bought each game in.</p>
                     <div id="shelfWrap" class="shelf-wrap"></div>
                     <p id="shelfEmptyMsg" class="auth-note" style="display:none; margin-top:12px;" data-i18n="shelfEmpty">Nothing on the shelf yet. Games you add on the Home page show up here as boxes.</p>
                 </div>
@@ -1107,7 +1107,7 @@
                     <span><span data-i18n="navAchievements">Achievements</span></span>
                 </div>
                 <div class="card-body">
-                    <p class="auth-note" data-i18n="achievementsDesc" style="margin-bottom:14px;">Unlock badges as you grow your game library.</p>
+                    <p class="auth-note" data-i18n="achievementsDesc" style="margin-bottom:16px;">Unlock badges as you grow your game library.</p>
                     <p class="ach-summary" id="achSummary"></p>
                     <div id="achievementsList"></div>
                 </div>
@@ -1121,7 +1121,7 @@
                 </div>
                 <div class="card-body">
                     <p class="auth-note" data-i18n="rouletteDesc" style="margin-bottom:16px;">Can't decide what to play tonight? Roll the dice on your backlog.</p>
-                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-bottom:18px;">
+                    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; margin-bottom:16px;">
                         <div class="input-group" style="width:auto; min-width:170px;">
                             <label for="roulettePlatformFilter" data-i18n="source">Source</label>
                             <select id="roulettePlatformFilter" onchange="renderOldestBacklog()">
@@ -1157,7 +1157,7 @@
                         <div class="stat-tile"><div class="stat-label"><i class="fa-solid fa-gamepad"></i> Total games added (all users)</div><div class="stat-value"><span id="adminStatTotalGames">-</span></div></div>
                         <div class="stat-tile"><div class="stat-label"><i class="fa-solid fa-users"></i> Accounts</div><div class="stat-value"><span id="adminStatUsers">-</span></div></div>
                         <div class="stat-tile"><div class="stat-label"><i class="fa-solid fa-coins"></i> Avg. game price (EUR)</div><div class="stat-value"><span id="adminStatAvgPrice">-</span></div></div>
-                        <div class="stat-tile"><div class="stat-label"><i class="fa-solid fa-chart-pie"></i> Steam vs other stores</div><div class="stat-value" style="font-size:16px;"><span id="adminStatSourceSplit">-</span></div></div>
+                        <div class="stat-tile"><div class="stat-label"><i class="fa-solid fa-chart-pie"></i> Steam vs other stores</div><div class="stat-value" style="font-size:var(--t-md);"><span id="adminStatSourceSplit">-</span></div></div>
                     </div>
 
                     <div class="acc-block">
@@ -1167,7 +1167,7 @@
                             <div class="stat-tile"><div class="stat-label">This month</div><div class="stat-value"><span id="adminVisitsMonth">-</span></div></div>
                             <div class="stat-tile"><div class="stat-label">This year</div><div class="stat-value"><span id="adminVisitsYear">-</span></div></div>
                         </div>
-                        <p class="auth-note" style="margin-top:8px; font-size:12px;">These figures are history: the counter was switched off on 15 Nov 2026. Current traffic is in Cloudflare (Web Analytics).</p>
+                        <p class="auth-note" style="margin-top:8px; font-size:var(--t-xs);">These figures are history: the counter was switched off on 15 Nov 2026. Current traffic is in Cloudflare (Web Analytics).</p>
                     </div>
 
                     <div class="acc-block">
@@ -1193,12 +1193,12 @@
                     <div class="acc-block">
                         <button type="button" class="btn-tool" onclick="loadAdminPanel()"><i class="fa-solid fa-rotate"></i> Refresh data</button>
                         <button type="button" class="btn-tool" style="margin-top:8px;" onclick="forceSyncLeaderboard()"><i class="fa-solid fa-ranking-star"></i> Force leaderboard sync (all accounts)</button>
-                        <p class="auth-note" style="margin-top:8px; font-size:12px;">Use this if the leaderboard is missing accounts that have not signed in since the last site update.</p>
+                        <p class="auth-note" style="margin-top:8px; font-size:var(--t-xs);">Use this if the leaderboard is missing accounts that have not signed in since the last site update.</p>
                         <button type="button" class="btn-tool" style="margin-top:8px;" onclick="purgeNicknameEmails()"><i class="fa-solid fa-eraser"></i> Remove e-mails from nickname records</button>
                         <button type="button" class="btn-tool" style="margin-top:8px;" onclick="migrateSharedLibraries()"><i class="fa-solid fa-rotate"></i> Create public library records</button>
                         <button type="button" class="btn-tool" style="margin-top:8px;" onclick="backupAllData()"><i class="fa-solid fa-download"></i> Download full backup (JSON)</button>
-                        <p class="auth-note" style="margin-top:6px; font-size:12px;">The backup file contains all users' data. Keep it private and delete old copies.</p>
-                        <p class="auth-note" style="margin-top:8px; font-size:12px;">Older accounts still have their e-mail stored next to the nickname until they sign in. This clears all of them at once.</p>
+                        <p class="auth-note" style="margin-top:8px; font-size:var(--t-xs);">The backup file contains all users' data. Keep it private and delete old copies.</p>
+                        <p class="auth-note" style="margin-top:8px; font-size:var(--t-xs);">Older accounts still have their e-mail stored next to the nickname until they sign in. This clears all of them at once.</p>
                     </div>
                 </div>
             </div>
@@ -1236,7 +1236,7 @@
                         <option value="90">90 days</option>
                     </select>
                 </div>
-                <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+                <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap;">
                     <button type="button" class="btn-danger-ghost" onclick="confirmBanUser()"><i class="fa-solid fa-ban"></i> Confirm ban</button>
                     <button type="button" class="btn-tool" onclick="closeBanModal()">Cancel</button>
                 </div>
@@ -1255,16 +1255,16 @@
                         </div>
                         <div class="input-group span-2">
                             <label for="feedbackMessage" data-i18n="feedbackMessage">Message</label>
-                            <textarea id="feedbackMessage" rows="7" maxlength="2000" required style="height:auto; padding:10px; resize:vertical; line-height:1.5;"></textarea>
+                            <textarea id="feedbackMessage" rows="7" maxlength="2000" required style="height:auto; padding:12px; resize:vertical; line-height:1.5;"></textarea>
                         </div>
                         <div style="position:absolute; left:-9999px;" aria-hidden="true">
                             <input type="checkbox" id="feedbackBot" tabindex="-1" autocomplete="off">
                         </div>
                         <div class="input-group span-2" style="flex-direction:row; gap:12px; align-items:center; flex-wrap:wrap;">
-                            <button type="submit" id="feedbackSubmit" class="btn-primary" style="width:auto; padding:0 22px;"><span data-i18n="feedbackSend">Send</span></button>
+                            <button type="submit" id="feedbackSubmit" class="btn-primary" style="width:auto; padding:0 20px;"><span data-i18n="feedbackSend">Send</span></button>
                             <div id="feedbackMsg" class="auth-msg" role="status"></div>
                         </div>
-                        <p class="auth-note span-2" data-i18n="feedbackNote" style="font-size:12px;">Messages are delivered by email through Web3Forms. Please don't include sensitive personal data.</p>
+                        <p class="auth-note span-2" data-i18n="feedbackNote" style="font-size:var(--t-xs);">Messages are delivered by email through Web3Forms. Please don't include sensitive personal data.</p>
                     </form>
                     <p class="contact-line"><span data-i18n="feedbackMail">Prefer e-mail?</span> <a href="mailto:info@backlogwallet.com">info@backlogwallet.com</a></p>
                 </div>
@@ -1295,11 +1295,11 @@
 
     
 <nav class="tabbar" id="tabbar" aria-label="Main">
-    <button type="button" data-tab="home" onclick="tabGo('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
-    <button type="button" data-tab="shelf" onclick="tabGo('shelf')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><path d="M16.5 5.5l3.5 1-3.5 13-3.4-1"/></svg><span>Shelf</span></button>
-    <button type="button" data-tab="spending" onclick="tabGo('spending')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-11"/></svg><span>Spending</span></button>
-    <button type="button" data-tab="roulette" onclick="tabGo('roulette')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r=".8"/><circle cx="17.5" cy="13.5" r=".8"/></svg><span>Play next</span></button>
-    <button type="button" data-tab="more" onclick="tabGo('more')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>More</span></button>
+    <button type="button" data-tab="home" onclick="tabGo('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></button>
+    <button type="button" data-tab="shelf" onclick="tabGo('shelf')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span>Shelf</span></button>
+    <button type="button" data-tab="spending" onclick="tabGo('spending')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></svg><span>Spending</span></button>
+    <button type="button" data-tab="roulette" onclick="tabGo('roulette')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></svg><span>Play next</span></button>
+    <button type="button" data-tab="more" onclick="tabGo('more')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg><span>More</span></button>
 </nav>
 
 <footer class="site-footer" id="siteFooter">
@@ -1318,7 +1318,7 @@
     </div>
     <div class="footer-meta">
         <span class="footer-note" data-i18n="footerNote">Built by one person, updated when I get to it.</span>
-        <span class="footer-build">v2.0.1, build 2026-12-23 07:55 UTC+1</span>
+        <span class="footer-build">v2.1.0, build 2027-01-01 17:36 UTC+1</span>
     </div>
 </footer>
 
@@ -1371,7 +1371,7 @@
         <button type="button" class="btn-primary" id="cookieAcceptBtn" onclick="dismissStorageNotice()"></button>
     </div>
 
-    <script src="app.js?v=138" defer></script>
+    <script src="app.js?v=139" defer></script>
     <script>
         // PWA: register the service worker. It blocks nothing if it fails
         // (e.g. an older browser) - the app works normally, just without offline mode.
